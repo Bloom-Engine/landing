@@ -170,9 +170,17 @@
     "metaDescription": "News, design notes, and progress updates from the Bloom Engine team.",
     "back": "← Back to blog",
     "tag": {
-      "update": "Update"
+      "update": "Update",
+      "experiment": "Experiment"
     },
     "posts": {
+      "one-racing-game-six-ways": {
+        "title": "One racing game, six ways: Three.js, Bloom and Bevy, built by the same agent",
+        "dateLabel": "November 26, 2026",
+        "author": "The Bloom team",
+        "excerpt": "We wrote one spec and one asset set for a small arcade racer and had the same coding agent build it six times: Three.js, a native Three.js port, Bloom native, a hybrid, a real-world port and Bevy. Here is what each cost and where each hurt.",
+        "lede": "Same game, same assets, same agent, six stacks. Bloom native finished fastest with the smallest app. Porting a Three.js game touched two lines of it. three.js's own WebGPU renderer compiles correctly but runs about 10× too slow. And on the web, Three.js is still ahead of us. All code and logs are public."
+      },
       "where-bloom-stands": {
         "title": "Where Bloom stands: design choices, progress, and what comes next",
         "dateLabel": "April 26, 2026",

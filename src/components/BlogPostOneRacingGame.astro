@@ -1,0 +1,307 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { tFor, localePath, type Locale } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = tFor(locale);
+
+const slug = "one-racing-game-six-ways";
+const k = (key: string) => t(`blog.posts.${slug}.${key}`);
+
+const title = `${k("title")} — Bloom Engine`;
+const description = k("excerpt");
+const repo = "https://github.com/Bloom-Engine/racer-experiment";
+const img = `/blog/${slug}`;
+---
+
+<Layout title={title} description={description} locale={locale} pathWithoutLocale={`/blog/${slug}`}>
+  <article class="post">
+    <header class="post-header">
+      <div class="container post-header-inner">
+        <a href={localePath(locale, "/blog")} class="back-link">{t("blog.back")}</a>
+        <div class="post-meta">
+          <span class="post-tag">{t("blog.tag.experiment")}</span>
+          <time datetime="2026-11-26">{k("dateLabel")}</time>
+          <span class="dot">&middot;</span>
+          <span>{k("author")}</span>
+        </div>
+        <h1>{k("title")}</h1>
+        <p class="lede">{k("lede")}</p>
+      </div>
+    </header>
+
+    <div class="container post-body">
+      <figure class="shots">
+        <div class="shot-pair">
+          <img src={`${img}/threejs-race.png`} alt="The Three.js build mid-race in Chrome: red car at 228 km/h, minimap and lap counter" loading="lazy" width="1000" height="557" />
+          <img src={`${img}/bloom-race.png`} alt="The Bloom build's finish screen: YOU WIN, with lap times for all four cars" loading="lazy" width="1000" height="557" />
+        </div>
+        <figcaption>Same game, same assets. Left: arm A1, Three.js in Chrome. Right: arm B, Bloom's own APIs (here its WebAssembly build).</figcaption>
+      </figure>
+
+      <h2>Why we did this</h2>
+      <p>
+        "Is Bloom good?" is not a useful question on its own. The useful one is: if you sit down to build a real
+        game, how far does each stack get you, and where does it hurt? So we wrote one spec for a small arcade
+        racer and built it six times. Every build had the same 12-point Definition of Done and the same assets,
+        and the same coding agent (Claude Opus 5.5 in Claude Code) did all the work.
+      </p>
+      <p>
+        Using an agent instead of a person was deliberate. It does not get tired, it does not already know our
+        engine, and it writes down every wrong turn. The weakness is just as real: the result says as much about
+        how well each stack's docs and error messages guide an agent as about the stack itself. Keep that in mind
+        for everything below.
+      </p>
+
+      <h2>The setup</h2>
+      <ul>
+        <li>
+          <strong>One asset set</strong>, generated entirely by script and released as CC0. It has a coupé with four
+          colour variants and a 2.2 km circuit with a hairpin, a fast sweeper, an S-section and a hill. It also has
+          scenery, a sky, synthesised audio, UI icons and a manifest describing every node, spawn point and
+          checkpoint. Every file passes the Khronos glTF validator with zero errors.
+        </li>
+        <li>
+          <strong>One spec</strong>, word for word in every prompt. It asks for 3 laps against 3 AI cars, nitro,
+          drifting, no wall tunnelling at top speed, auto-reset and anti-shortcut checkpoints. It also asks for two
+          cameras, keyboard plus multi-touch plus gamepad input, engine audio that follows the revs, a full HUD with
+          a minimap, and a best lap that survives a restart. The target is 55 fps or better on an iPhone 12-class
+          phone.
+        </li>
+        <li>
+          <strong>Six arms</strong>, each in a fresh folder with only the docs for its own stack:
+          <ul>
+            <li><strong>A1</strong>: Three.js + TypeScript in the browser.</li>
+            <li><strong>A2</strong>: the finished A1 game compiled to a native app with Perry, on Bloom's Three.js bridge, changing as little as possible.</li>
+            <li><strong>B</strong>: Bloom's own APIs (wgpu rendering, Jolt physics, audio, 2D UI), in TypeScript compiled by Perry.</li>
+            <li><strong>C</strong>: a hybrid, with Three.js on the bridge for rendering and Bloom for physics, input, audio, HUD and storage.</li>
+            <li><strong>D</strong>: the A2 treatment applied to a real open-source Three.js project, Bruno Simon's <a href="https://github.com/brunosimon/folio-2025">folio-2025</a>.</li>
+            <li><strong>E</strong>: Bevy 0.20.1 with avian3d physics, in Rust.</li>
+          </ul>
+        </li>
+      </ul>
+      <p>
+        Each agent kept notes and a friction or port log as it worked. Everything is public in
+        <a href={repo}>Bloom-Engine/racer-experiment</a>: the prompts, the code for every arm, the logs, the
+        benchmarks and the asset generator.
+      </p>
+
+      <figure class="shots single">
+        <img src={`${img}/start-grid.jpg`} alt="Four cars in red, blue, yellow and black on the start grid under the START FINISH gantry" loading="lazy" width="1200" height="675" />
+        <figcaption>The shared asset set, rendered from its own glTF files. Every arm started from exactly this.</figcaption>
+      </figure>
+
+      <h2>Bloom native was the shortest road to a finished game</h2>
+      <p>
+        Arm B finished its game in <strong>1 h 28 min</strong> of wall-clock time. The hybrid needed about
+        2 h 14 min of active time, and Bevy about 3 h 09 min. B also produced the smallest app (71 MB on macOS,
+        76 MB on iOS, against 131 / 130 MB for Bevy) and had the fastest edit loop: a one-line change rebuilt in
+        <strong>5.4 s</strong>. Bevy needed 10–12 s on its dev profile and almost 6 minutes in release. The hybrid
+        needed about 2.5 minutes, because Perry recompiles all of three.js on every build. On an iPhone 16 Pro,
+        B held a steady 60 fps (the vsync cap) through a full race on its Low preset.
+      </p>
+      <p>
+        It was not free. B logged 29 friction entries, the most of any arm, though 9 of them come from a
+        WebAssembly port it built on top of the brief. It also used the most input tokens: 61.7M, against about
+        37–44M for the other native arms. The top items on its wish list are things we should have had already:
+      </p>
+      <ul>
+        <li>a way to get triangles out of a loaded glTF for colliders;</li>
+        <li>engine sources that pass strict <code>tsc</code>;</li>
+        <li>an iOS packaging flow that does not need hand-made provisioning profiles;</li>
+        <li>a body-mass setter and a per-substep physics callback.</li>
+      </ul>
+
+      <h2>Porting a normal Three.js game touched two lines of it</h2>
+      <p>
+        Arm A2 took A1's finished browser game and made it a native macOS and iOS app. The port log has 17
+        entries and 428 changed lines, and <strong>only 2 of those lines are in the game</strong>. The rest are
+        adapters (222) and build and packaging (204). Physics, AI, camera and game state compiled and ran
+        unchanged.
+      </p>
+      <p>
+        The interesting part is where the frame time went. On the iPhone the port first ran at <strong>38.4
+        fps</strong>, and the cause was not the 3D scene. It was the HUD: A1 used ordinary DOM and CSS, and the
+        bridge's page engine spent 14–17 ms per frame on about 10,200 draw calls of HUD decoration at 3× scale. A
+        phone profile (Low preset, a flat HUD stylesheet, page updates at 30 Hz) brought it to
+        <strong>59.5–59.8 fps</strong>. A second bug was quieter. Our Web Audio emulation kept every scheduled
+        <code>AudioParam</code> event forever, and the game slid from 57 to 35 fps after about three minutes.
+        Both are bridge problems, and both are fixable without touching anyone's game.
+      </p>
+
+      <h2>The same bridge gaps, three times</h2>
+      <p>
+        A2, the hybrid and the folio port hit the same holes in the bridge. <code>Points</code>, <code>Sprite</code>,
+        <code>Line</code> and <code>InstancedMesh</code> are not drawn. Normal and ORM maps are dropped. The
+        equirectangular sky background is missing, and the 2D canvas is incomplete. The games still ran, but
+        particles, speed lines and skid marks quietly went missing, and each agent lost time finding out why. The
+        hybrid's top request was not a feature at all but a <strong>feature matrix in the bridge README</strong>,
+        so you know what works before you start.
+      </p>
+
+      <h2>A real-world port is a different animal</h2>
+      <p>
+        folio-2025 is not a racing game. It is a rich open-world portfolio built on three.js's WebGPU renderer and
+        TSL node materials, with Rapier physics, GSAP, Howler and a pile of custom shaders. That made it a good
+        stress test. The agent wrote an inventory of every dependency first, with a prediction for each. It then
+        ported the game with <strong>zero lines of game code changed</strong>, using an ~820-line Rapier-to-Jolt
+        facade, patched copies of three libraries and a staged asset pipeline.
+      </p>
+      <p>
+        It also found Perry bugs that no small test had caught. GSAP failed with
+        <code>TypeError: value is not a function</code>, and Howler hit a temporal-dead-zone error. The worst one
+        was silent: spreading an array into the constructor of an imported class passed the whole array as one
+        argument, so every TSL colour in the game came out white. Most of folio's look comes from shaders (grass,
+        water, foliage, GPU particles, post-processing), and that does not survive a renderer that cannot run TSL.
+        The inventory's predictions held for the big items but missed GSAP, Howler and <code>seedrandom</code>.
+        The agent's log stops before its final summary, so treat D as a map of what breaks, not a finished port.
+      </p>
+
+      <h2>Can three.js run its own WebGPU renderer on Bloom?</h2>
+      <p>
+        That question decides how we bring Three.js to Bloom. Either we keep re-implementing three's renderer in
+        the bridge, or we give three a <code>navigator.gpu</code> backed by wgpu and let it render itself. A spike
+        compiled about 90,000 lines of unmodified three.js r187 (WebGPU renderer, TSL, compute, post-processing)
+        with Perry and ran it against a recording fake GPU. The answer is in two parts:
+      </p>
+      <ul>
+        <li>
+          <strong>Correct.</strong> After two Perry fixes, the generated WGSL and every byte uploaded to the GPU
+          were identical to the same code running in Node.
+        </li>
+        <li>
+          <strong>Too slow.</strong> Perry used 3.4–5.0 ms of CPU per frame against 0.33–0.37 ms in Node, about
+          10–12× slower. About 62% of that time went to runtime slow paths. A missing-property lookup on a deep
+          class chain costs 39.8 ns in Perry against 0.7 ns in Node.
+        </li>
+      </ul>
+      <p>
+        So the route is viable, and the blocker is now Perry's runtime, not our engine.
+      </p>
+
+      <h2>On the web, Three.js is still ahead</h2>
+      <p>
+        We also raced Bloom's WebAssembly build of arm B against A1 in Chrome on an M1 Max, over 5 interleaved
+        rounds. Both held 120 fps, and in the median run neither dropped a frame past 25 ms. On everything else
+        Bloom lost:
+      </p>
+      <ul>
+        <li>it loaded in <strong>3.44 s against 0.56 s</strong>;</li>
+        <li>it used 4.28 ms of page CPU per frame against 2.00 ms;</li>
+        <li>it used about 380 MB more memory during a race.</li>
+      </ul>
+      <p>
+        The builds do not render identical effects, so this compares the apps as built, not the engines in
+        isolation. Even so, Bloom on the web is not where it needs to be yet.
+      </p>
+
+      <h2>Bevy: solid, and heavy</h2>
+      <p>
+        The Bevy arm built a complete game too: about 5,800 lines of Rust in 16 modules, passing its own scripted
+        checks for every gameplay item on macOS. Its costs were build time and size. A clean release build took 11 min 27 s, the
+        binary was 95 MB with default features, and the agent spent about 75 minutes waiting on the compiler.
+        Most of its 14 friction entries were API renames between Bevy versions and ECS access conflicts reported
+        without system names. It was never run on a real phone; the only mobile number is 59.2 fps in the iOS
+        simulator.
+      </p>
+
+      <h2>The numbers</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th></th><th>A1 Three.js web</th><th>A2 port</th><th>B Bloom</th><th>C hybrid</th><th>E Bevy</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Agent time</th><td>not recorded</td><td>≈2 h 38</td><td>1 h 28</td><td>≈2 h 14</td><td>≈3 h 09</td></tr>
+            <tr><th>Model calls</th><td>62</td><td>165</td><td>186</td><td>138</td><td>163</td></tr>
+            <tr><th>Input tokens</th><td>12.0M</td><td>36.3M</td><td>61.7M</td><td>37.4M</td><td>≈44.2M</td></tr>
+            <tr><th>Output tokens</th><td>175k</td><td>112k</td><td>184k</td><td>156k</td><td>≈214k</td></tr>
+            <tr><th>One-line rebuild</th><td>–</td><td>≈16 s</td><td>5.4 s</td><td>≈2.5 min</td><td>10–12 s dev</td></tr>
+            <tr><th>Clean release build</th><td>–</td><td>≈2 min</td><td>267 s</td><td>≈2.5 min</td><td>11 min 27 s</td></tr>
+            <tr><th>macOS app</th><td>36.5 MB web</td><td>94 MB</td><td>71 MB</td><td>≈100 MB</td><td>131 MB</td></tr>
+            <tr><th>iOS app</th><td>–</td><td>103 MB</td><td>76 MB</td><td>≈107 MB</td><td>130 MB</td></tr>
+            <tr><th>iPhone 16 Pro</th><td>–</td><td>59.5–59.8 fps*</td><td>60 fps</td><td>59.96 fps avg</td><td>not run</td></tr>
+            <tr><th>Friction / port-log entries</th><td>–</td><td>17</td><td>29</td><td>16</td><td>14</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        * With the phone profile; 38.4 fps without it. A2's time excludes a 19-minute wait for us; C's excludes
+        68 minutes waiting for a locked iPhone. B's clean build excludes the 282 s one-off engine build. Sources
+        for every cell are linked from the <a href={repo}>repository README</a>.
+      </p>
+
+      <h2>What this does not show</h2>
+      <ul>
+        <li><strong>One run per arm.</strong> These are anecdotes with numbers attached, not statistics.</li>
+        <li><strong>No iPhone 12-class phone was tested.</strong> All phone numbers come from an iPhone 16 Pro, Bevy's from the simulator.</li>
+        <li><strong>Nobody tested multi-touch or gamepads with real hands,</strong> and the Bevy arm's audio was never listened to.</li>
+        <li><strong>The toolchain moved during the experiment.</strong> The hybrid pinned an older Perry because the newer one miscompiled three.js.</li>
+        <li><strong>We make Bloom.</strong> We published every log and the full code so you can check our reading of them.</li>
+      </ul>
+
+      <h2>What this tells us to fix</h2>
+      <ul>
+        <li>A bridge feature matrix, and drawing for <code>Points</code>, <code>Sprite</code>, <code>Line</code>, <code>InstancedMesh</code>, normal maps and the sky background.</li>
+        <li>A faster page engine for HUDs, and an <code>AudioParam</code> event history that gets pruned.</li>
+        <li>glTF mesh introspection for colliders, strict-<code>tsc</code>-clean engine sources, and an iOS packaging flow with no manual steps.</li>
+        <li>In Perry: the spread-constructor and TDZ bugs, incremental builds that do not recompile three.js, and the property-lookup slow paths that block three's own WebGPU renderer.</li>
+        <li>A faster-loading, leaner WebAssembly build.</li>
+      </ul>
+      <p>
+        Clone <a href={repo}>the repository</a>, run any arm, rerun <code>make assets</code>, or point your own
+        agent at the same prompts and tell us what you get.
+      </p>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .post-header {
+    padding: clamp(3rem, 6vw, 5rem) 0 2.5rem;
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(60rem 22rem at 15% -40%, rgba(76, 175, 80, 0.16), transparent 70%),
+      var(--bg-deep);
+  }
+  .post-header-inner > * { max-width: 820px; }
+  .back-link { display: inline-block; font-size: 0.875rem; font-weight: 700; color: var(--accent); margin-bottom: 1.5rem; }
+  .post-meta { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; font-size: 0.8125rem; color: var(--text-2); margin-bottom: 1rem; }
+  .post-tag { padding: 0.15rem 0.55rem; background: var(--accent-soft); color: var(--accent); border-radius: 999px; font-size: 0.6875rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+  .post-meta .dot { opacity: 0.5; }
+  .post-header h1 { font-size: clamp(2rem, 4vw, 2.875rem); margin-bottom: 1.25rem; line-height: 1.12; }
+  .lede { font-size: 1.1875rem; color: var(--text-2); line-height: 1.6; max-width: 640px; }
+  .post-body > * { max-width: 760px; }
+  .post-body { padding-top: 3rem; padding-bottom: 5rem; }
+  .post-body h2 { font-size: 1.375rem; margin: 2.5rem 0 0.75rem; }
+  .post-body p { color: var(--text); margin-bottom: 1.1rem; font-size: 1.0625rem; line-height: 1.75; }
+  .post-body ul { margin: 0 0 1.25rem 1.25rem; color: var(--text); }
+  .post-body ul ul { margin: 0.5rem 0 0 1.25rem; }
+  .post-body li { margin-bottom: 0.6rem; line-height: 1.7; }
+  .post-body a { color: var(--accent); }
+  .post-body code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.875rem; }
+  .post-body strong { color: var(--text); }
+  .shots { margin: 0 0 2.5rem; }
+  .shots.single { margin: 1.5rem 0 2rem; }
+  .post-body > .shots { max-width: 980px; }
+  .shot-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .shots img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line-strong); display: block; }
+  .shots figcaption { font-size: 0.875rem; color: var(--text-2); margin-top: 0.6rem; }
+  .table-wrap { overflow-x: auto; margin: 0.5rem 0 1rem; }
+  .post-body > .table-wrap { max-width: 900px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.875rem; min-width: 640px; }
+  th, td { padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  thead th { color: var(--text-2); font-weight: 700; border-bottom: 1px solid var(--line-strong); }
+  tbody th { color: var(--text-2); font-weight: 600; white-space: nowrap; }
+  td { color: var(--text); font-variant-numeric: tabular-nums; }
+  .note { font-size: 0.875rem !important; color: var(--text-2) !important; line-height: 1.6 !important; }
+  @media (max-width: 640px) {
+    .post-header h1 { font-size: 1.75rem; }
+    .lede { font-size: 1.0625rem; }
+    .shot-pair { grid-template-columns: 1fr; }
+  }
+</style>
