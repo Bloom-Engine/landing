@@ -97,10 +97,11 @@ const img = `/blog/${slug}`;
         <figcaption>The shared asset set, rendered from its own glTF files. Every arm started from exactly this.</figcaption>
       </figure>
 
-      <h2>Bloom native was the shortest road to a finished game</h2>
+      <h2>Bloom native was the shortest road to a finished native game</h2>
       <p>
-        Arm B finished its game in <strong>1 h 28 min</strong> of wall-clock time. The hybrid needed about
-        2 h 14 min of active time, and Bevy about 3 h 09 min. B also produced the smallest app (71 MB on macOS,
+        Arm B finished its game in <strong>1 h 13 min</strong> of working time (wall-clock time minus the time
+        the agent sat waiting for us). On the same basis the hybrid needed 2 h 12 min and Bevy 2 h 25 min. (The
+        browser-only Three.js build, A1, took 33 min, but it is not a native app.) B also produced the smallest app (71 MB on macOS,
         76 MB on iOS, against 131 / 130 MB for Bevy) and had the fastest edit loop: a one-line change rebuilt in
         <strong>5.4 s</strong>. Bevy needed 10–12 s on its dev profile, and 5 min 46 s for the same one-line
         change in a release build, because thin LTO re-optimises the whole program. The hybrid
@@ -110,7 +111,7 @@ const img = `/blog/${slug}`;
       <p>
         It was not free. B logged 29 friction entries, the most of any arm, though 9 of them come from a
         WebAssembly port it built on top of the brief. It also used the most input tokens: 61.7M, against about
-        37–44M for the other native arms. The top items on its wish list are things we should have had already:
+        36–44M for the other native arms. The top items on its wish list are things we should have had already:
       </p>
       <ul>
         <li>a way to get triangles out of a loaded glTF for colliders;</li>
@@ -220,13 +221,13 @@ const img = `/blog/${slug}`;
             <tr><th></th><th>A1 Three.js web</th><th>A2 port</th><th>B Bloom</th><th>C hybrid</th><th>E Bevy</th></tr>
           </thead>
           <tbody>
-            <tr><th>Agent time</th><td>not recorded</td><td>≈2 h 38</td><td>1 h 28</td><td>≈2 h 14</td><td>≈3 h 09</td></tr>
+            <tr><th>Agent working time†</th><td>33 min</td><td>2 h 38</td><td>1 h 13</td><td>2 h 12</td><td>2 h 25</td></tr>
             <tr><th>Model calls</th><td>62</td><td>165</td><td>186</td><td>138</td><td>163</td></tr>
             <tr><th>Input tokens</th><td>12.0M</td><td>36.3M</td><td>61.7M</td><td>37.4M</td><td>≈44.2M</td></tr>
             <tr><th>Output tokens</th><td>175k</td><td>112k</td><td>184k</td><td>156k</td><td>≈214k</td></tr>
             <tr><th>One-line rebuild</th><td>–</td><td>≈16 s</td><td>5.4 s</td><td>≈2.5 min</td><td>10–12 s dev / 5:46 release</td></tr>
-            <tr><th>Clean release build</th><td>–</td><td>≈2 min</td><td>267 s</td><td>≈2.5 min</td><td>11 min 27 s</td></tr>
-            <tr><th>macOS app</th><td>36.5 MB web</td><td>94 MB</td><td>71 MB</td><td>≈100 MB</td><td>131 MB</td></tr>
+            <tr><th>Clean release build</th><td>–</td><td>≈2 min first native build‡</td><td>267 s</td><td>≈2.5 min</td><td>11 min 27 s</td></tr>
+            <tr><th>macOS app</th><td>36.5 MB web</td><td>94 MB</td><td>71 MB</td><td>52 MB binary + 48 MB assets (no .app built)</td><td>131 MB</td></tr>
             <tr><th>iOS app</th><td>–</td><td>103 MB</td><td>76 MB</td><td>≈107 MB</td><td>130 MB</td></tr>
             <tr><th>iPhone 16 Pro</th><td>–</td><td>59.5–59.8 fps*</td><td>60 fps</td><td>59.96 fps avg</td><td>not run</td></tr>
             <tr><th>Friction / port-log entries</th><td>–</td><td>17</td><td>29</td><td>16</td><td>14</td></tr>
@@ -234,9 +235,13 @@ const img = `/blog/${slug}`;
         </table>
       </div>
       <p class="note">
-        * With the full phone profile (Low preset, flat HUD stylesheet, 30 Hz page updates); 38.4 fps without it.
-        Arm D is not in the table: its port is unfinished and it has no time or token record. A2's time excludes a 19-minute wait for us; C's excludes
-        68 minutes waiting for a locked iPhone. B's clean build excludes the 282 s one-off engine build. Sources
+        * With the full phone profile (Low preset, flat HUD stylesheet, 30 Hz page updates); 38.4 fps without it.<br />
+        Arm D is not in the table: its port is unfinished and it has no time or token record.<br />
+        † From the first prompt to the agent's last message before we asked it to log its effort, minus every
+        stretch where it was waiting for us. Raw wall-clock times: A1 33 min (no waits), A2 2 h 57, B 1 h 27, C 3 h 20 (68 min of it
+        waiting for us to unlock an iPhone), E 2 h 56.<br />
+        ‡ What A2's port log measured: the first native build, not labelled as a release build, excluding the
+        one-off ≈26 min build of Perry itself. B's clean build excludes the 282 s one-off engine build. Sources
         for every cell are linked from the <a href={repo}>repository README</a>.
       </p>
 
@@ -251,11 +256,19 @@ const img = `/blog/${slug}`;
       </ul>
 
       <h2>What this tells us to fix</h2>
+      <h3>Fixing now</h3>
       <ul>
-        <li>A bridge feature matrix, and drawing for <code>Points</code>, <code>Sprite</code>, <code>Line</code>, <code>InstancedMesh</code>, normal maps and the sky background.</li>
-        <li>A faster page engine for HUDs, and an <code>AudioParam</code> event history that gets pruned.</li>
+        <li>A bridge feature matrix, so you know what works before you start.</li>
+        <li>An <code>AudioParam</code> event history that gets pruned.</li>
+        <li>In Perry: the spread-constructor and TDZ bugs.</li>
+        <li>In Perry: incremental builds that do not recompile three.js.</li>
+      </ul>
+      <h3>Bigger, no date yet</h3>
+      <ul>
+        <li>Drawing for <code>Points</code>, <code>Sprite</code>, <code>Line</code>, <code>InstancedMesh</code>, normal maps and the sky background.</li>
+        <li>A faster page engine for HUDs.</li>
         <li>glTF mesh introspection for colliders, strict-<code>tsc</code>-clean engine sources, and an iOS packaging flow with no manual steps.</li>
-        <li>In Perry: the spread-constructor and TDZ bugs, incremental builds that do not recompile three.js, and the property-lookup slow paths that block three's own WebGPU renderer.</li>
+        <li>In Perry: the property-lookup slow paths that block three's own WebGPU renderer.</li>
         <li>A faster-loading, leaner WebAssembly build.</li>
       </ul>
       <p>
@@ -284,6 +297,7 @@ const img = `/blog/${slug}`;
   .post-body > * { max-width: 760px; }
   .post-body { padding-top: 3rem; padding-bottom: 5rem; }
   .post-body h2 { font-size: 1.375rem; margin: 2.5rem 0 0.75rem; }
+  .post-body h3 { font-size: 1.0625rem; margin: 1.5rem 0 0.5rem; color: var(--text); }
   .post-body p { color: var(--text); margin-bottom: 1.1rem; font-size: 1.0625rem; line-height: 1.75; }
   .post-body ul { margin: 0 0 1.25rem 1.25rem; color: var(--text); }
   .post-body ul ul { margin: 0.5rem 0 0 1.25rem; }
