@@ -47,8 +47,10 @@ const img = `/blog/${slug}`;
       <p>
         "Is Bloom good?" is not a useful question on its own. The useful one is: if you sit down to build a real
         game, how far does each stack get you, and where does it hurt? So we wrote one spec for a small arcade
-        racer and built it six times. Every build had the same 12-point Definition of Done and the same assets,
-        and the same coding agent (Claude Opus 5.5 in Claude Code) did all the work.
+        racer and built it five times. Every build had the same 12-point Definition of Done and the same assets,
+        and all five reached a playable 3-lap race. A sixth arm tried the same native port on a real open-source
+        Three.js project; that port is <strong>unfinished</strong>. The same coding agent (Claude Opus 5.5 in
+        Claude Code) did all the work.
       </p>
       <p>
         Using an agent instead of a person was deliberate. It does not get tired, it does not already know our
@@ -79,7 +81,7 @@ const img = `/blog/${slug}`;
             <li><strong>A2</strong>: the finished A1 game compiled to a native app with Perry, on Bloom's Three.js bridge, changing as little as possible.</li>
             <li><strong>B</strong>: Bloom's own APIs (wgpu rendering, Jolt physics, audio, 2D UI), in TypeScript compiled by Perry.</li>
             <li><strong>C</strong>: a hybrid, with Three.js on the bridge for rendering and Bloom for physics, input, audio, HUD and storage.</li>
-            <li><strong>D</strong>: the A2 treatment applied to a real open-source Three.js project, Bruno Simon's <a href="https://github.com/brunosimon/folio-2025">folio-2025</a>.</li>
+            <li><strong>D</strong>: the A2 treatment applied to a real open-source Three.js project, Bruno Simon's <a href="https://github.com/brunosimon/folio-2025">folio-2025</a>. Unfinished: see below.</li>
             <li><strong>E</strong>: Bevy 0.20.1 with avian3d physics, in Rust.</li>
           </ul>
         </li>
@@ -100,7 +102,8 @@ const img = `/blog/${slug}`;
         Arm B finished its game in <strong>1 h 28 min</strong> of wall-clock time. The hybrid needed about
         2 h 14 min of active time, and Bevy about 3 h 09 min. B also produced the smallest app (71 MB on macOS,
         76 MB on iOS, against 131 / 130 MB for Bevy) and had the fastest edit loop: a one-line change rebuilt in
-        <strong>5.4 s</strong>. Bevy needed 10–12 s on its dev profile and almost 6 minutes in release. The hybrid
+        <strong>5.4 s</strong>. Bevy needed 10–12 s on its dev profile, and 5 min 46 s for the same one-line
+        change in a release build, because thin LTO re-optimises the whole program. The hybrid
         needed about 2.5 minutes, because Perry recompiles all of three.js on every build. On an iPhone 16 Pro,
         B held a steady 60 fps (the vsync cap) through a full race on its Low preset.
       </p>
@@ -128,7 +131,8 @@ const img = `/blog/${slug}`;
         fps</strong>, and the cause was not the 3D scene. It was the HUD: A1 used ordinary DOM and CSS, and the
         bridge's page engine spent 14–17 ms per frame on about 10,200 draw calls of HUD decoration at 3× scale. A
         phone profile (Low preset, a flat HUD stylesheet, page updates at 30 Hz) brought it to
-        <strong>59.5–59.8 fps</strong>. A second bug was quieter. Our Web Audio emulation kept every scheduled
+        <strong>59.5–59.8 fps</strong>. None of the three was enough alone: the Low preset by itself gave 43.9 fps,
+        and Low plus 30 Hz page updates gave 49.4. A second bug was quieter. Our Web Audio emulation kept every scheduled
         <code>AudioParam</code> event forever, and the game slid from 57 to 35 fps after about three minutes.
         Both are bridge problems, and both are fixable without touching anyone's game.
       </p>
@@ -202,8 +206,8 @@ const img = `/blog/${slug}`;
       <h2>Bevy: solid, and heavy</h2>
       <p>
         The Bevy arm built a complete game too: about 5,800 lines of Rust in 16 modules, passing its own scripted
-        checks for every gameplay item on macOS. Its costs were build time and size. A clean release build took 11 min 27 s, the
-        binary was 95 MB with default features, and the agent spent about 75 minutes waiting on the compiler.
+        checks for every gameplay item on macOS. Its costs were build time and size. A clean macOS release build
+        (empty target directory, Bevy's default features) took 11 min 27 s, the binary was 95 MB, and the agent spent about 75 minutes waiting on the compiler.
         Most of its 14 friction entries were API renames between Bevy versions and ECS access conflicts reported
         without system names. It was never run on a real phone; the only mobile number is 59.2 fps in the iOS
         simulator.
@@ -220,7 +224,7 @@ const img = `/blog/${slug}`;
             <tr><th>Model calls</th><td>62</td><td>165</td><td>186</td><td>138</td><td>163</td></tr>
             <tr><th>Input tokens</th><td>12.0M</td><td>36.3M</td><td>61.7M</td><td>37.4M</td><td>≈44.2M</td></tr>
             <tr><th>Output tokens</th><td>175k</td><td>112k</td><td>184k</td><td>156k</td><td>≈214k</td></tr>
-            <tr><th>One-line rebuild</th><td>–</td><td>≈16 s</td><td>5.4 s</td><td>≈2.5 min</td><td>10–12 s dev</td></tr>
+            <tr><th>One-line rebuild</th><td>–</td><td>≈16 s</td><td>5.4 s</td><td>≈2.5 min</td><td>10–12 s dev / 5:46 release</td></tr>
             <tr><th>Clean release build</th><td>–</td><td>≈2 min</td><td>267 s</td><td>≈2.5 min</td><td>11 min 27 s</td></tr>
             <tr><th>macOS app</th><td>36.5 MB web</td><td>94 MB</td><td>71 MB</td><td>≈100 MB</td><td>131 MB</td></tr>
             <tr><th>iOS app</th><td>–</td><td>103 MB</td><td>76 MB</td><td>≈107 MB</td><td>130 MB</td></tr>
@@ -230,13 +234,15 @@ const img = `/blog/${slug}`;
         </table>
       </div>
       <p class="note">
-        * With the phone profile; 38.4 fps without it. A2's time excludes a 19-minute wait for us; C's excludes
+        * With the full phone profile (Low preset, flat HUD stylesheet, 30 Hz page updates); 38.4 fps without it.
+        Arm D is not in the table: its port is unfinished and it has no time or token record. A2's time excludes a 19-minute wait for us; C's excludes
         68 minutes waiting for a locked iPhone. B's clean build excludes the 282 s one-off engine build. Sources
         for every cell are linked from the <a href={repo}>repository README</a>.
       </p>
 
       <h2>What this does not show</h2>
       <ul>
+        <li><strong>Arm D is unfinished.</strong> The folio port's log stops before its summary and never says whether the game is playable. Read it as a map of what breaks, not a result.</li>
         <li><strong>One run per arm.</strong> These are anecdotes with numbers attached, not statistics.</li>
         <li><strong>No iPhone 12-class phone was tested.</strong> All phone numbers come from an iPhone 16 Pro, Bevy's from the simulator.</li>
         <li><strong>Nobody tested multi-touch or gamepads with real hands,</strong> and the Bevy arm's audio was never listened to.</li>
