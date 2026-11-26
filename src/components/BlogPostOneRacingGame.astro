@@ -197,7 +197,10 @@ const img = `/blog/${slug}`;
       <ul>
         <li>it loaded in <strong>3.44 s against 0.56 s</strong>;</li>
         <li>it used 4.28 ms of page CPU per frame against 2.00 ms;</li>
-        <li>it used about 380 MB more memory during a race.</li>
+        <li>Chrome as a whole used <strong>78.4% of one CPU core at idle against 35.1%</strong>, and 78.1% against
+          55.6% during a race (summed over all of Chrome's processes; an empty Chrome tab uses 3.4%);</li>
+        <li>Chrome's total phys_footprint across all its processes was about 380 MB higher during a race (1,378 MB
+          against 994 MB, medians).</li>
       </ul>
       <p>
         The builds do not render identical effects, so this compares the apps as built, not the engines in
