@@ -19,7 +19,10 @@ const gallery = [
   { name: "Chesslings", url: "https://www.chesslings.app", image: "/games/chesslings/space.webp", width: 1440, height: 900, altKey: "showcase.chesslings.alt", statusKey: "showcase.outNow" },
   { name: "Bloom Jump", url: "https://apps.apple.com/us/app/bloom-jump/id6761447092", image: "/games/bloom-jump/gameplay.webp", width: 1510, height: 944, altKey: "home.game.alt", statusKey: "showcase.outNow" },
   { name: "Jonah: The Deep", url: "https://playjonah.com", image: "/games/jonah/avenue.webp", width: 1200, height: 675, altKey: "home.game.altJonahCity", statusKey: "showcase.jonah.badge" },
-  { name: "Chesslings", url: "https://www.chesslings.app", image: "/games/chesslings/title.webp", width: 1440, height: 900, altKey: "home.game.altChesslingsTitle", statusKey: "showcase.outNow" },
+  { name: "Mills Nine Men's Morris", url: "https://apps.apple.com/us/app/mills-nine-mens-morris/id6837903526", image: "/games/mills/mill.webp", width: 1600, height: 900, altKey: "showcase.mills.alt", statusKey: "showcase.outNow" },
+  { name: "Jade Garden Mahjong", url: "https://apps.apple.com/us/app/jade-garden-mahjong/id6838162937", image: "/games/jade-garden/play.webp", width: 1600, height: 1000, altKey: "showcase.jadeGarden.alt", statusKey: "showcase.outNow" },
+  { name: "Orakel: Card Prophecy", url: "https://apps.apple.com/us/app/orakel-card-prophecy/id6838509512", image: "/games/orakel/play.webp", width: 1600, height: 992, altKey: "showcase.orakel.alt", statusKey: "showcase.outNow" },
+  { name: "tuichess", url: "https://apps.apple.com/us/app/tuichess/id6831127773", image: "/games/tuichess/game.webp", width: 1600, height: 1199, altKey: "showcase.tuichess.alt", statusKey: "showcase.outNow" },
 ];
 
 const platforms = [
@@ -33,100 +36,181 @@ const platforms = [
   { name: "Android", api: "Vulkan / OpenGL ES" },
   { name: "Web", api: "WebGPU / WebGL" },
 ];
+
+const pipeline = tList<{ title: string; desc: string }>("home.pipeline.items");
+const backends = ["Metal", "DirectX 12", "Vulkan", "WebGPU"];
+const github = "https://github.com/Bloom-Engine/engine";
+const installCmd = "npm install @bloomengine/engine";
+const heroShot = gallery[0];
+
+const githubIcon = "M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z";
+
+// 24px stroke icons, one per engine module.
+const moduleIcons: Record<string, string> = {
+  core: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
+  shapes: '<circle cx="8.5" cy="15.5" r="5"/><rect x="11" y="3.5" width="9.5" height="9.5" rx="1.5"/>',
+  textures: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
+  text: '<path d="M4 7V5h16v2M12 5v14M9 19h6"/>',
+  audio: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+  models: '<path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/>',
+  math: '<path d="M4 4v16h16"/><path d="m8 16 9-9M12 7h5v5"/>',
+  physics: '<circle cx="7" cy="7" r="3.5"/><path d="M10.5 9.5c3 2.5 5 6.5 5.5 11.5M3 21h18"/>',
+  scene: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>',
+  mobile: '<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',
+  world: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  vfx: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
+  quality: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+};
 ---
 
 <Layout title={t("home.title")} locale={locale} pathWithoutLocale="/">
   <!-- Hero -->
   <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
     <div class="container hero-inner">
       <div class="hero-content">
-        <p class="hero-badge">{t("home.heroBadge")} · 0.5 preview</p>
+        <p class="hero-badge"><span class="pulse" aria-hidden="true"></span>{t("home.heroBadge")} · 0.5 preview</p>
         <h1>{t("home.heroTitlePrefix")}<span class="highlight">{t("home.heroTitleHighlight")}</span></h1>
         <p class="hero-desc">{t("home.heroDesc")}</p>
         <div class="hero-actions">
-          <a href="/docs" class="btn btn-primary">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <a href="/docs#quick-start" class="btn btn-primary">
             {t("home.getStarted")}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a href="https://github.com/Bloom-Engine/engine" target="_blank" rel="noopener" class="btn btn-secondary">
+          <a href={github} target="_blank" rel="noopener" class="btn btn-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={githubIcon} /></svg>
             {t("home.viewOnGithub")}
           </a>
         </div>
+        <div class="install">
+          <span class="install-prompt" aria-hidden="true">$</span>
+          <code>{installCmd}</code>
+          <button type="button" class="install-copy" data-copy={installCmd} data-copied={t("home.install.copied")}>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            <span data-copy-label>{t("home.install.copy")}</span>
+          </button>
+        </div>
       </div>
-      <div class="hero-code">
-        <div class="code-window">
+
+      <div class="hero-stage">
+        <a href={localePath(locale, "/showcase")} class="hero-shot">
+          <img src={heroShot.image} alt={t(heroShot.altKey)} width={heroShot.width} height={heroShot.height} fetchpriority="high" />
+          <span class="hero-shot-caption">
+            <span class="tag">{t("home.game.badge")}</span>
+            <span class="hero-shot-name">{heroShot.name}</span>
+          </span>
+        </a>
+        <div class="code-window hero-code">
           <div class="code-header">
-            <span class="code-dot" style="background: #FF5F57"></span>
-            <span class="code-dot" style="background: #FEBC2E"></span>
-            <span class="code-dot" style="background: #28C840"></span>
             <span class="code-title">main.ts</span>
           </div>
-          <pre><code><span class="kw">import</span> {"{"} initWindow, windowShouldClose,
-         beginDrawing, endDrawing,
+          <pre><code><span class="kw">import</span> {"{"} initWindow, runGame,
          clearBackground, drawText,
          Colors {"}"} <span class="kw">from</span> <span class="str">"@bloomengine/engine"</span>;
 
 initWindow(<span class="num">800</span>, <span class="num">450</span>, <span class="str">"My Game"</span>);
 
-<span class="kw">while</span> (!windowShouldClose()) {"{"}
-  beginDrawing();
+runGame((dt) => {"{"}
   clearBackground(Colors.<span class="prop">SNOW</span>);
   drawText(<span class="str">"Hello, Bloom!"</span>,
     <span class="num">190</span>, <span class="num">200</span>, <span class="num">20</span>, Colors.<span class="prop">DARKGRAY</span>);
-  endDrawing();
-{"}"}</code></pre>
+{"}"});</code></pre>
         </div>
       </div>
     </div>
+
+    <!-- Proof -->
+    <div class="container">
+      <dl class="proof-cards">
+        <div class="proof-card">
+          <dd><span class="proof-number">9</span></dd>
+          <dt class="proof-label">{t("home.proof.targetPlatforms")}</dt>
+        </div>
+        <div class="proof-card">
+          <dd><span class="proof-number">13</span></dd>
+          <dt class="proof-label">{t("home.proof.modules")}</dt>
+        </div>
+        <div class="proof-card">
+          <dd><span class="proof-number">1</span></dd>
+          <dt class="proof-label">{t("home.proof.codebase")}</dt>
+        </div>
+        <div class="proof-card">
+          <dd><span class="proof-number">0</span></dd>
+          <dt class="proof-label">{t("home.proof.runtimeOverhead")}</dt>
+        </div>
+      </dl>
+    </div>
   </section>
 
-  <!-- Proof -->
-  <section class="proof">
-    <div class="container proof-inner">
-      <div class="proof-cards">
-        <div class="proof-card">
-          <span class="proof-number">0</span>
-          <span class="proof-label">{t("home.proof.runtimeOverhead")}</span>
+  <!-- Built with Bloom -->
+  <section class="section game">
+    <div class="container">
+      <div class="section-head split-head" data-reveal>
+        <div>
+          <p class="eyebrow">{t("home.game.badge")}</p>
+          <h2>{t("home.game.title")}</h2>
+          <p>{t("home.game.desc")}</p>
         </div>
-        <div class="proof-card">
-          <span class="proof-number">9</span>
-          <span class="proof-label">{t("home.proof.targetPlatforms")}</span>
-        </div>
-        <div class="proof-card">
-          <span class="proof-number">13</span>
-          <span class="proof-label">{t("home.proof.modules")}</span>
-        </div>
-        <div class="proof-card">
-          <span class="proof-number">1</span>
-          <span class="proof-label">{t("home.proof.codebase")}</span>
-        </div>
+        <a href={localePath(locale, "/showcase")} class="btn btn-secondary">
+          {t("home.game.cta")}
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="game-gallery" data-reveal>
+        {gallery.map((g) => (
+          <a href={g.url} target="_blank" rel="noopener" class={`game-tile${g.feature ? " game-tile-feature" : ""}`}>
+            <img src={g.image} alt={t(g.altKey)} width={g.width} height={g.height} loading="lazy" decoding="async" />
+            <span class="game-tile-caption">
+              <span class="game-tile-name">{g.name}</span>
+              <span class="game-tile-status">{t(g.statusKey)}</span>
+            </span>
+          </a>
+        ))}
       </div>
     </div>
   </section>
 
   <!-- Why Bloom -->
-  <section class="why">
+  <section class="section section-alt why">
     <div class="container">
-      <h2 class="section-title">{t("home.why.title")}</h2>
-      <p class="section-desc">{t("home.why.desc")}</p>
+      <div class="section-head" data-reveal>
+        <h2>{t("home.why.title")}</h2>
+        <p>{t("home.why.desc")}</p>
+      </div>
+
+      <ol class="pipeline" data-reveal>
+        {pipeline.map((step, i) => (
+          <li class="pipeline-step">
+            <span class="pipeline-index">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{step.title}</h3>
+            <p>{step.desc}</p>
+            {i === pipeline.length - 1 && (
+              <ul class="pipeline-backends">
+                {backends.map((b) => <li>{b}</li>)}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ol>
+
       <div class="why-grid">
-        <div class="why-card">
+        <div class="why-card" data-reveal>
           <div class="why-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
           </div>
           <h3>{t("home.why.simpleApi.title")}</h3>
           <p>{t("home.why.simpleApi.desc")}</p>
         </div>
-        <div class="why-card">
+        <div class="why-card" data-reveal style="--reveal-delay: 80ms">
           <div class="why-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           </div>
           <h3>{t("home.why.trueNative.title")}</h3>
           <p>{t("home.why.trueNative.desc")}</p>
         </div>
-        <div class="why-card">
+        <div class="why-card" data-reveal style="--reveal-delay: 160ms">
           <div class="why-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           </div>
           <h3>{t("home.why.shipEverywhere.title")}</h3>
           <p>{t("home.why.shipEverywhere.desc")}</p>
@@ -135,30 +219,14 @@ initWindow(<span class="num">800</span>, <span class="num">450</span>, <span cla
     </div>
   </section>
 
-  <!-- Modules -->
-  <section class="modules">
-    <div class="container">
-      <h2 class="section-title">{t("home.modules.title")}</h2>
-      <p class="section-desc">{t("home.modules.desc")}</p>
-      <div class="modules-grid">
-        {modules.map((m) => (
-          <div class="module-card">
-            <div class={`module-icon ${m.id}`}></div>
-            <h3>{m.title}</h3>
-            <p>{m.desc}</p>
-            <code class="module-import">@bloomengine/engine/{m.id}</code>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- Platforms -->
-  <section class="platforms">
+  <section class="section platforms">
     <div class="container">
-      <h2 class="section-title">{t("home.platforms.title")}</h2>
-      <p class="section-desc">{t("home.platforms.desc")}</p>
-      <div class="platform-grid">
+      <div class="section-head" data-reveal>
+        <h2>{t("home.platforms.title")}</h2>
+        <p>{t("home.platforms.desc")}</p>
+      </div>
+      <div class="platform-grid" data-reveal>
         {platforms.map((p) => (
           <div class="platform-card">
             <div class="platform-name">{p.name}</div>
@@ -169,40 +237,17 @@ initWindow(<span class="num">800</span>, <span class="num">450</span>, <span cla
     </div>
   </section>
 
-  <!-- Built with Bloom -->
-  <section class="game">
-    <div class="container">
-      <div class="game-head">
-        <p class="hero-badge">{t("home.game.badge")}</p>
-        <h2>{t("home.game.title")}</h2>
-        <p class="game-desc">{t("home.game.desc")}</p>
-      </div>
-      <div class="game-gallery">
-        {gallery.map((g) => (
-          <a href={g.url} target="_blank" rel="noopener" class={`game-tile${g.feature ? " game-tile-feature" : ""}`}>
-            <img src={g.image} alt={t(g.altKey)} width={g.width} height={g.height} loading="lazy" />
-            <span class="game-tile-caption">
-              <span class="game-tile-name">{g.name}</span>
-              <span class="game-tile-status">{t(g.statusKey)}</span>
-            </span>
-          </a>
-        ))}
-      </div>
-      <div class="game-actions">
-        <a href={localePath(locale, "/showcase")} class="btn btn-primary">{t("home.game.cta")}</a>
-      </div>
-    </div>
-  </section>
-
   <!-- What's new -->
-  <section class="whatsnew">
+  <section class="section section-alt whatsnew">
     <div class="container">
-      <h2 class="section-title">{t("home.whatsnew.title")}</h2>
-      <p class="section-desc">{t("home.whatsnew.desc")}</p>
-      <div class="whatsnew-grid">
+      <div class="section-head" data-reveal>
+        <h2>{t("home.whatsnew.title")}</h2>
+        <p>{t("home.whatsnew.desc")}</p>
+      </div>
+      <div class="whatsnew-grid" data-reveal>
         {whatsnew.map((c) => (
           <div class="whatsnew-card">
-            <span class="whatsnew-tag">{c.tag}</span>
+            <span class="tag whatsnew-tag">{c.tag}</span>
             <h3>{c.title}</h3>
             <p>{c.desc}</p>
           </div>
@@ -211,19 +256,52 @@ initWindow(<span class="num">800</span>, <span class="num">450</span>, <span cla
     </div>
   </section>
 
-  <!-- Code Examples -->
-  <section class="examples">
+  <!-- Modules -->
+  <section class="section modules">
     <div class="container">
-      <h2 class="section-title">{t("home.examples.title")}</h2>
-      <p class="section-desc">{t("home.examples.desc")}</p>
+      <div class="section-head" data-reveal>
+        <h2>{t("home.modules.title")}</h2>
+        <p>{t("home.modules.desc")}</p>
+      </div>
+      <div class="modules-grid" data-reveal>
+        {modules.map((m) => (
+          <a href={`/docs#${m.id}`} class="module-card">
+            <span class="module-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={moduleIcons[m.id] ?? ""} />
+            </span>
+            <span class="module-body">
+              <span class="module-top">
+                <h3>{m.title}</h3>
+                <code class="module-import">@bloomengine/engine/{m.id}</code>
+              </span>
+              <span class="module-desc">{m.desc}</span>
+            </span>
+          </a>
+        ))}
+        <a href="/docs" class="module-card module-card-more">
+          <span class="module-body">
+            <span class="module-top">
+              <h3>{t("home.modules.reference")}</h3>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Code Examples -->
+  <section class="section section-alt examples">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>{t("home.examples.title")}</h2>
+        <p>{t("home.examples.desc")}</p>
+      </div>
       <div class="examples-grid">
-        <div class="example-card">
-          <h3>{t("home.examples.shapes")}</h3>
-          <div class="code-window small">
+        <div class="example-card" data-reveal>
+          <div class="code-window">
             <div class="code-header">
-              <span class="code-dot" style="background: #FF5F57"></span>
-              <span class="code-dot" style="background: #FEBC2E"></span>
-              <span class="code-dot" style="background: #28C840"></span>
+              <span class="code-title">{t("home.examples.shapes")}</span>
             </div>
             <pre><code><span class="kw">import</span> {"{"} drawRect, drawCircle,
          checkCollisionRecs {"}"} <span class="kw">from</span> <span class="str">"@bloomengine/engine/shapes"</span>;
@@ -236,13 +314,10 @@ drawCircle(<span class="num">400</span>, <span class="num">300</span>, <span cla
 {"}"}</code></pre>
           </div>
         </div>
-        <div class="example-card">
-          <h3>{t("home.examples.camera")}</h3>
-          <div class="code-window small">
+        <div class="example-card" data-reveal style="--reveal-delay: 80ms">
+          <div class="code-window">
             <div class="code-header">
-              <span class="code-dot" style="background: #FF5F57"></span>
-              <span class="code-dot" style="background: #FEBC2E"></span>
-              <span class="code-dot" style="background: #28C840"></span>
+              <span class="code-title">{t("home.examples.camera")}</span>
             </div>
             <pre><code><span class="kw">const</span> camera: Camera3D = {"{"}
   position: {"{"} x: <span class="num">10</span>, y: <span class="num">10</span>, z: <span class="num">10</span> {"}"},
@@ -263,14 +338,21 @@ endMode3D();</code></pre>
 
   <!-- CTA -->
   <section class="cta">
-    <div class="container cta-inner">
-      <h2>{t("home.cta.title")}</h2>
-      <p>{t("home.cta.desc")}</p>
-      <div class="hero-actions">
-        <a href="https://github.com/Bloom-Engine/engine" target="_blank" rel="noopener" class="btn btn-primary">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          {t("home.cta.button")}
-        </a>
+    <div class="container">
+      <div class="cta-inner" data-reveal>
+        <img src="/favicon.svg" alt="" width="56" height="56" class="cta-logo" />
+        <h2>{t("home.cta.title")}</h2>
+        <p>{t("home.cta.desc")}</p>
+        <div class="hero-actions">
+          <a href="/docs#quick-start" class="btn btn-primary">
+            {t("home.getStarted")}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href={github} target="_blank" rel="noopener" class="btn btn-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={githubIcon} /></svg>
+            {t("home.cta.button")}
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -279,38 +361,94 @@ endMode3D();</code></pre>
 <style>
   /* Hero */
   .hero {
-    padding: 5rem 0 4rem;
-    background: linear-gradient(180deg, var(--bloom-light) 0%, var(--bloom-white) 100%);
+    position: relative;
+    padding: clamp(3rem, 6vw, 5.5rem) 0 0;
+    overflow: clip;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(52rem 30rem at 82% 8%, rgba(76, 175, 80, 0.2), transparent 65%),
+      radial-gradient(40rem 26rem at 0% 0%, rgba(76, 175, 80, 0.08), transparent 70%),
+      linear-gradient(180deg, var(--bg-deep), var(--bg) 85%);
+  }
+
+  .hero-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(232, 240, 233, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232, 240, 233, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(70rem 34rem at 70% 0%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(70rem 34rem at 70% 0%, #000 20%, transparent 75%);
   }
 
   .hero-inner {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
     align-items: center;
   }
 
   .hero-badge {
-    display: inline-block;
-    padding: 0.25rem 0.75rem;
-    background: rgba(76, 175, 80, 0.1);
-    color: var(--bloom-green-dark);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.35rem 0.8rem 0.35rem 0.7rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--accent);
     border-radius: 999px;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+
+  .pulse {
+    position: relative;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .pulse::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    animation: pulse 2.4s ease-out infinite;
+  }
+
+  @keyframes pulse {
+    from { transform: scale(0.5); opacity: 0.9; }
+    to { transform: scale(1.6); opacity: 0; }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 4.9vw, 3.875rem);
   }
 
   .highlight {
-    color: var(--bloom-green);
+    color: var(--accent);
   }
 
   .hero-desc {
-    font-size: 1.125rem;
-    color: rgba(27, 42, 30, 0.7);
-    margin: 1.25rem 0 2rem;
-    max-width: 520px;
-    line-height: 1.7;
+    max-width: 34rem;
+    margin: 1.5rem 0 2rem;
+    font-size: 1.1875rem;
+    line-height: 1.65;
+    color: var(--text-2);
   }
 
   .hero-actions {
@@ -319,261 +457,192 @@ endMode3D();</code></pre>
     flex-wrap: wrap;
   }
 
-  /* Code Window */
-  .code-window {
-    background: #0D1A10;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  }
-
-  .code-header {
-    display: flex;
+  .install {
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 12px 16px;
-    background: rgba(255, 255, 255, 0.05);
+    gap: 0.75rem;
+    max-width: 100%;
+    margin-top: 1.25rem;
+    padding: 0.35rem 0.4rem 0.35rem 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: var(--code-bg);
   }
 
-  .code-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-  }
-
-  .code-title {
-    margin-left: auto;
-    font-size: 0.75rem;
-    color: rgba(255, 255, 255, 0.4);
+  .install-prompt {
     font-family: var(--font-mono);
+    color: var(--accent);
+    user-select: none;
   }
 
-  .code-window pre {
-    padding: 1.25rem 1.5rem;
+  .install code {
+    color: var(--text);
+    font-size: 0.875rem;
+    white-space: nowrap;
     overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .install-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 34px;
+    padding: 0 0.7rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 7px;
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  .install-copy:hover,
+  .install-copy.copied {
+    color: var(--accent);
+    border-color: var(--accent-line);
+  }
+
+  /* Hero stage: a shipped game with the code window laid over it */
+  .hero-stage {
+    position: relative;
+    padding-bottom: 9.5rem;
+  }
+
+  .hero-shot {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(232, 240, 233, 0.14);
+    background: var(--surface);
+    box-shadow:
+      0 50px 100px -30px rgba(0, 0, 0, 0.85),
+      0 0 120px -30px rgba(76, 175, 80, 0.35);
+  }
+
+  .hero-shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    transition: transform 1.2s var(--ease);
+  }
+
+  .hero-shot:hover img {
+    transform: scale(1.03);
+  }
+
+  .hero-shot-caption {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.35rem 0.8rem 0.35rem 0.35rem;
+    border-radius: 9px;
+    background: rgba(8, 17, 10, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(232, 240, 233, 0.12);
+  }
+
+  .hero-shot-name {
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .hero-code {
+    position: absolute;
+    left: -2.5rem;
+    bottom: 0;
+    width: min(26rem, 80%);
+    background: rgba(10, 21, 12, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.9);
+  }
+
+  .hero-code pre {
+    padding: 1rem 1.15rem;
     line-height: 1.6;
   }
 
-  .code-window code {
-    color: #E8F0E9;
-    font-size: 0.8125rem;
+  .hero-code code {
+    font-size: 0.75rem;
   }
-
-  .code-window .kw { color: #B39DDB; }
-  .code-window .str { color: #66BB6A; }
-  .code-window .num { color: #FFD54F; }
-  .code-window .prop { color: #FF8A65; }
-  .code-window .cmt { color: #5A7A5E; }
 
   /* Proof */
-  .proof {
-    padding: 3rem 0;
-    background: var(--bloom-white);
-  }
-
   .proof-cards {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    border-top: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-strong);
   }
 
   .proof-card {
-    text-align: center;
-    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem 1.5rem;
+    border-left: 1px solid var(--line-strong);
+  }
+
+  .proof-card:first-child {
+    border-left: 0;
+    padding-left: 0;
   }
 
   .proof-number {
     display: block;
     font-family: var(--font-heading);
-    font-size: 2.5rem;
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
     font-weight: 800;
-    color: var(--bloom-green);
+    letter-spacing: -0.03em;
+    color: var(--text);
     line-height: 1;
+    font-variant-numeric: tabular-nums;
   }
 
   .proof-label {
-    display: block;
-    margin-top: 0.5rem;
-    font-size: 0.875rem;
-    color: rgba(27, 42, 30, 0.6);
-    font-weight: 600;
-  }
-
-  /* Why */
-  .why {
-    padding: 5rem 0;
-  }
-
-  .section-title {
-    text-align: center;
-    margin-bottom: 0.75rem;
-  }
-
-  .section-desc {
-    text-align: center;
-    max-width: 600px;
-    margin: 0 auto 3rem;
-    color: rgba(27, 42, 30, 0.65);
-    font-size: 1.0625rem;
-  }
-
-  .why-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-  }
-
-  .why-card {
-    padding: 2rem;
-    border-radius: 12px;
-    background: var(--bloom-light);
-    transition: transform 0.2s;
-  }
-
-  .why-card:hover {
-    transform: translateY(-2px);
-  }
-
-  .why-icon {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(76, 175, 80, 0.1);
-    color: var(--bloom-green);
-    border-radius: 10px;
-    margin-bottom: 1rem;
-  }
-
-  .why-card h3 {
-    margin-bottom: 0.5rem;
-  }
-
-  .why-card p {
-    color: rgba(27, 42, 30, 0.65);
-    font-size: 0.9375rem;
-  }
-
-  /* Modules */
-  .modules {
-    padding: 5rem 0;
-    background: var(--bloom-light);
-  }
-
-  .modules-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.25rem;
-  }
-
-  .module-card {
-    background: var(--bloom-white);
-    padding: 1.5rem;
-    border-radius: 12px;
-    border: 1px solid rgba(27, 42, 30, 0.06);
-    transition: border-color 0.2s, transform 0.2s;
-  }
-
-  .module-card:hover {
-    border-color: var(--bloom-green);
-    transform: translateY(-2px);
-  }
-
-  .module-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-    margin-bottom: 1rem;
-  }
-
-  .module-icon.core { background: rgba(76, 175, 80, 0.15); }
-  .module-icon.shapes { background: rgba(255, 138, 101, 0.15); }
-  .module-icon.textures { background: rgba(255, 213, 79, 0.15); }
-  .module-icon.text { background: rgba(179, 157, 219, 0.15); }
-  .module-icon.audio { background: rgba(180, 212, 231, 0.15); }
-  .module-icon.models { background: rgba(184, 175, 166, 0.15); }
-  .module-icon.math { background: rgba(76, 175, 80, 0.1); }
-  .module-icon.physics { background: rgba(255, 138, 101, 0.1); }
-  .module-icon.scene { background: rgba(179, 157, 219, 0.1); }
-
-  .module-card h3 {
-    font-size: 1.125rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .module-card p {
-    font-size: 0.875rem;
-    color: rgba(27, 42, 30, 0.6);
-    margin-bottom: 0.75rem;
-  }
-
-  .module-import {
-    display: inline-block;
-    padding: 0.2rem 0.5rem;
-    background: #0D1A10;
-    color: var(--bloom-green-light);
-    border-radius: 4px;
+    margin-top: 0.6rem;
+    font-family: var(--font-mono);
     font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    line-height: 1.5;
   }
 
-  /* Platforms */
-  .platforms {
-    padding: 5rem 0;
+  /* Section heads with an action on the right */
+  .split-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    max-width: none;
   }
 
-  .platform-grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 1rem;
+  .split-head > div {
+    max-width: 720px;
   }
 
-  .platform-card {
-    text-align: center;
-    padding: 2rem 1rem;
-    border-radius: 12px;
-    background: var(--bloom-light);
-    transition: transform 0.2s;
+  .split-head .eyebrow {
+    margin-bottom: 0.9rem;
   }
 
-  .platform-card:hover {
-    transform: translateY(-2px);
-  }
-
-  .platform-name {
-    font-family: var(--font-heading);
-    font-weight: 800;
-    font-size: 1.125rem;
-    margin-bottom: 0.25rem;
-  }
-
-  .platform-api {
-    font-size: 0.8125rem;
-    color: var(--bloom-green-dark);
-    font-weight: 600;
+  .split-head .btn {
+    flex-shrink: 0;
   }
 
   /* Built with Bloom */
-  .game {
-    padding: 5rem 0;
-    background: var(--bloom-light);
-  }
-
-  .game-head {
-    text-align: center;
-    max-width: 640px;
-    margin: 0 auto 2.5rem;
-  }
-
-  .game-head h2 {
-    margin-bottom: 1rem;
-  }
-
-  .game-desc {
-    color: rgba(27, 42, 30, 0.7);
-    line-height: 1.7;
-  }
-
   .game-gallery {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -585,11 +654,11 @@ endMode3D();</code></pre>
     grid-column: span 2;
     display: block;
     aspect-ratio: 16 / 10;
-    border-radius: 12px;
+    border-radius: var(--radius);
     overflow: hidden;
-    background: var(--bloom-dark);
-    box-shadow: 0 18px 36px -16px rgba(0, 0, 0, 0.35);
-    transition: transform 0.2s;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    transition: border-color 0.25s, transform 0.35s var(--ease), box-shadow 0.35s;
   }
 
   .game-tile-feature {
@@ -599,7 +668,9 @@ endMode3D();</code></pre>
   }
 
   .game-tile:hover {
+    border-color: var(--accent-line);
     transform: translateY(-3px);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
   }
 
   .game-tile img {
@@ -607,11 +678,11 @@ endMode3D();</code></pre>
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.4s;
+    transition: transform 0.8s var(--ease);
   }
 
   .game-tile:hover img {
-    transform: scale(1.03);
+    transform: scale(1.04);
   }
 
   .game-tile-caption {
@@ -621,126 +692,359 @@ endMode3D();</code></pre>
     align-items: baseline;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 2.5rem 1rem 0.85rem;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0));
+    padding: 3rem 1.1rem 0.9rem;
+    background: linear-gradient(to top, rgba(4, 10, 6, 0.9), rgba(4, 10, 6, 0));
     color: #fff;
   }
 
   .game-tile-name {
-    font-weight: 700;
-    font-size: 0.9375rem;
+    font-weight: 800;
+    font-size: 1rem;
   }
 
   .game-tile-feature .game-tile-name {
-    font-size: 1.25rem;
+    font-size: 1.375rem;
+    letter-spacing: -0.01em;
   }
 
   .game-tile-status {
+    font-family: var(--font-mono);
     font-size: 0.6875rem;
-    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    opacity: 0.8;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.8);
     white-space: nowrap;
   }
 
-  .game-actions {
+  /* Pipeline */
+  .pipeline {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .pipeline-step {
+    position: relative;
+    padding: 1.75rem 1.75rem 1.9rem;
+    border-left: 1px solid var(--line-strong);
+  }
+
+  .pipeline-step:first-child {
+    border-left: 0;
+  }
+
+  /* Chevron joining one step to the next */
+  .pipeline-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 2.1rem;
+    right: -7px;
+    z-index: 1;
+    width: 12px;
+    height: 12px;
+    background: var(--surface);
+    border-top: 1px solid var(--accent);
+    border-right: 1px solid var(--accent);
+    transform: rotate(45deg);
+  }
+
+  .pipeline-index {
+    display: block;
+    margin-bottom: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+
+  .pipeline-step h3 {
+    margin-bottom: 0.4rem;
+    font-size: 1.25rem;
+  }
+
+  .pipeline-step p {
+    color: var(--text-2);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .pipeline-backends {
+    list-style: none;
     display: flex;
-    justify-content: center;
-    margin-top: 2.5rem;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
   }
 
-  /* What's new */
-  .whatsnew {
-    padding: 5rem 0;
+  .pipeline-backends li {
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--text-2);
   }
 
-  .whatsnew-grid {
+  /* Why */
+  .why-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1.25rem;
   }
 
+  .why-card {
+    padding: 1.75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .why-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 10px;
+  }
+
+  .why-card h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  .why-card p {
+    color: var(--text-2);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
+  /* Platforms */
+  .platform-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .platform-card {
+    padding: 1.5rem 1rem 1.6rem;
+    border-left: 1px solid var(--line-strong);
+    transition: background 0.2s;
+  }
+
+  .platform-card:first-child {
+    border-left: 0;
+  }
+
+  .platform-card:hover {
+    background: var(--surface-2);
+  }
+
+  .platform-name {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.35rem;
+  }
+
+  .platform-api {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.5;
+    color: var(--accent);
+  }
+
+  /* What's new */
+  .whatsnew-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--line-strong);
+    overflow: hidden;
+  }
+
   .whatsnew-card {
     padding: 1.75rem;
-    border-radius: 12px;
-    background: var(--bloom-light);
-    border: 1px solid rgba(27, 42, 30, 0.06);
-    transition: border-color 0.2s, transform 0.2s;
+    background: var(--surface);
+    transition: background 0.2s;
   }
 
   .whatsnew-card:hover {
-    border-color: var(--bloom-green);
-    transform: translateY(-2px);
+    background: var(--surface-2);
   }
 
   .whatsnew-tag {
-    display: inline-block;
-    padding: 0.15rem 0.55rem;
-    background: rgba(76, 175, 80, 0.12);
-    color: var(--bloom-green-dark);
-    border-radius: 999px;
-    font-size: 0.6875rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 0.75rem;
+    margin-bottom: 1rem;
   }
 
   .whatsnew-card h3 {
-    font-size: 1.0625rem;
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.45rem;
   }
 
   .whatsnew-card p {
-    color: rgba(27, 42, 30, 0.65);
+    color: var(--text-2);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
+  /* Modules */
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--line-strong);
+    overflow: hidden;
+  }
+
+  .module-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--surface);
+    color: var(--text);
+    transition: background 0.2s;
+  }
+
+  .module-card:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+
+  .module-icon {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line-strong);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--accent);
+    transition: border-color 0.2s;
+  }
+
+  .module-card:hover .module-icon {
+    border-color: var(--accent-line);
+  }
+
+  .module-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .module-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .module-card h3 {
+    font-size: 1.0625rem;
+  }
+
+  .module-desc {
+    color: var(--text-2);
     font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .module-import {
+    font-size: 0.6875rem;
+    color: var(--text-3);
+    white-space: nowrap;
+  }
+
+  .module-card-more {
+    align-items: center;
+    color: var(--accent);
+  }
+
+  .module-card-more .module-top {
+    align-items: center;
+  }
+
+  .module-card-more h3 {
+    color: var(--accent);
+  }
+
+  .module-card-more svg {
+    transition: transform 0.25s var(--ease);
+  }
+
+  .module-card-more:hover {
+    color: var(--accent);
+  }
+
+  .module-card-more:hover svg {
+    transform: translateX(4px);
   }
 
   /* Examples */
-  .examples {
-    padding: 5rem 0;
-    background: var(--bloom-light);
-  }
-
   .examples-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: start;
   }
 
-  .example-card h3 {
-    margin-bottom: 1rem;
-    font-size: 1rem;
-  }
-
-  .code-window.small pre {
-    padding: 1rem 1.25rem;
-  }
-
-  .code-window.small code {
-    font-size: 0.75rem;
+  .examples {
+    border-bottom: 0;
+    padding-bottom: clamp(3rem, 6vw, 4.5rem);
   }
 
   /* CTA */
   .cta {
-    padding: 5rem 0;
-    background: var(--bloom-dark);
-    color: var(--bloom-white);
+    padding: 0 0 var(--section-y);
+    background: var(--bg-deep);
   }
 
   .cta-inner {
+    position: relative;
+    padding: clamp(3rem, 7vw, 5.5rem) 1.5rem;
     text-align: center;
+    border: 1px solid var(--line-strong);
+    border-radius: 24px;
+    overflow: hidden;
+    background:
+      radial-gradient(40rem 20rem at 50% 0%, rgba(76, 175, 80, 0.22), transparent 70%),
+      var(--surface);
   }
 
-  .cta-inner h2 {
-    color: var(--bloom-white);
+  .cta-logo {
+    display: block;
+    margin: 0 auto 1.5rem;
+    filter: drop-shadow(0 0 30px rgba(76, 175, 80, 0.55));
   }
 
   .cta-inner p {
-    color: rgba(255, 255, 255, 0.6);
+    color: var(--text-2);
+    font-size: 1.125rem;
     margin: 1rem auto 2rem;
-    max-width: 480px;
+    max-width: 520px;
   }
 
   .cta .hero-actions {
@@ -748,14 +1052,81 @@ endMode3D();</code></pre>
   }
 
   /* Responsive */
-  @media (max-width: 768px) {
-    .hero {
-      padding: 3rem 0 2rem;
+  @media (max-width: 1100px) {
+    .platform-grid {
+      grid-template-columns: repeat(3, 1fr);
     }
 
+    .platform-card:nth-child(3n + 1) {
+      border-left: 0;
+    }
+
+    .platform-card:nth-child(n + 4) {
+      border-top: 1px solid var(--line-strong);
+    }
+  }
+
+  @media (max-width: 1024px) {
     .hero-inner {
-      grid-template-columns: 1fr;
-      gap: 2rem;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-stage {
+      max-width: 720px;
+    }
+
+    .hero-code {
+      left: 1.25rem;
+    }
+
+    .pipeline {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pipeline-step:nth-child(odd) {
+      border-left: 0;
+    }
+
+    .pipeline-step:nth-child(n + 3) {
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .pipeline-step:nth-child(even)::after {
+      display: none;
+    }
+
+    .whatsnew-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero-stage {
+      padding-bottom: 0;
+    }
+
+    .hero-code {
+      position: static;
+      width: auto;
+      margin-top: 1rem;
+    }
+
+    .proof-cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .proof-card:nth-child(odd) {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .proof-card:nth-child(n + 3) {
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .split-head {
+      flex-direction: column;
+      align-items: flex-start;
     }
 
     .game-gallery {
@@ -784,41 +1155,66 @@ endMode3D();</code></pre>
       font-size: 0.875rem;
     }
 
-    .proof-cards {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .why-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .platform-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
+    .why-grid,
+    .modules-grid,
     .examples-grid {
       grid-template-columns: 1fr;
     }
 
+    .module-card-more {
+      padding-block: 1.5rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .pipeline,
     .whatsnew-grid {
       grid-template-columns: 1fr;
     }
-  }
 
-  @media (max-width: 1024px) {
-    .whatsnew-grid {
-      grid-template-columns: repeat(2, 1fr);
+    .pipeline-step {
+      border-left: 0;
     }
-  }
 
-  @media (max-width: 480px) {
+    .pipeline-step:nth-child(n + 2) {
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .pipeline-step::after {
+      display: none;
+    }
+
     .platform-grid {
       grid-template-columns: repeat(2, 1fr);
     }
 
-    .proof-cards {
-      grid-template-columns: 1fr;
+    .platform-card:nth-child(n) {
+      border-left: 1px solid var(--line-strong);
+      border-top: 1px solid var(--line-strong);
     }
 
+    .platform-card:nth-child(odd) {
+      border-left: 0;
+    }
+
+    .platform-card:nth-child(-n + 2) {
+      border-top: 0;
+    }
+
+    .platform-card:last-child {
+      grid-column: span 2;
+    }
+
+    .hero-actions .btn {
+      flex: 1 1 100%;
+    }
+
+    .install {
+      display: flex;
+    }
+
+    .install code {
+      flex: 1;
+    }
   }
 </style>

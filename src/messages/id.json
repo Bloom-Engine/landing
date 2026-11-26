@@ -8,7 +8,8 @@
     "docs": "Dokumentasi",
     "blog": "Blog",
     "github": "GitHub",
-    "toggleMenu": "Buka/tutup menu"
+    "toggleMenu": "Buka/tutup menu",
+    "skip": "Lompat ke konten"
   },
   "footer": {
     "tagline": "Game native dari TypeScript.",
@@ -28,6 +29,7 @@
     "heroDesc": "Tulis TypeScript dan rilis game native tanpa browser tertanam atau C++. Bloom mengompilasi game kamu secara ahead-of-time dan menjalankannya di Metal, DirectX 12, Vulkan dan WebGPU — satu codebase, sembilan target, rendering PBR sungguhan dan physics siap pakai.",
     "getStarted": "Mulai Sekarang",
     "viewOnGithub": "Lihat di GitHub",
+    "install": { "copy": "Salin", "copied": "Tersalin" },
     "proof": {
       "runtimeOverhead": "Overhead runtime",
       "targetPlatforms": "Platform target",
@@ -50,8 +52,17 @@
         "desc": "macOS, Windows, Linux, iOS, tvOS, watchOS, visionOS, Android dan Web dari satu codebase."
       }
     },
+    "pipeline": {
+      "items": [
+        { "title": "TypeScript", "desc": "Game Anda, ditulis dengan fungsi dan data sederhana." },
+        { "title": "Perry", "desc": "Mengompilasinya lebih dulu. Tidak ada runtime JavaScript yang ikut dalam game Anda." },
+        { "title": "Inti Rust", "desc": "Renderer wgpu dan fisika Jolt di balik C ABI yang stabil." },
+        { "title": "Biner native", "desc": "Satu build per platform, atau WebAssembly untuk web." }
+      ]
+    },
     "modules": {
       "title": "Semua yang kamu butuhkan",
+      "reference": "Referensi API lengkap",
       "desc": "Tiga belas subsistem modular, masing-masing bisa diimpor secara terpisah. Pakai hanya yang kamu butuhkan.",
       "items": [
         { "id": "core", "title": "Core", "desc": "Pembuatan window, game loop, penanganan input, timing, dan kontrol frame." },
@@ -130,6 +141,22 @@
       "desc": "Penceritaan ulang Kitab Yunus secara sinematik untuk keluarga dan orang dewasa — dari panggilan, melewati badai dan kedalaman laut, hingga Niniwe. Pemandu bernarasi membantu pemain yang lebih muda.",
       "alt": "Jonah: The Deep — Yunus dilemparkan ke laut di tengah badai",
       "badge": "Hadir Q1 2027"
+    },
+    "mills": {
+      "desc": "Nine Men's Morris, salah satu game strategi tertua di dunia, di atas meja 3D yang tenang — batu marmer dan oniks, papan kayu kenari, dan cahaya lilin. Empat tingkat komputer atau dua pemain di satu perangkat. Gratis, tanpa iklan.",
+      "alt": "Papan Mills dengan satu baris tiga yang lengkap"
+    },
+    "jadeGarden": {
+      "desc": "Mahjong solitaire yang menenangkan di taman teh yang sunyi — 60 papan buatan tangan dalam empat musim, semuanya bisa diselesaikan, dengan petunjuk, acak, dan urungkan tanpa batas.",
+      "alt": "Papan ubin Jade Garden Mahjong"
+    },
+    "orakel": {
+      "desc": "Game kartu trick-taking tentang ramalan: ramalkan dengan tepat berapa trik yang akan Anda menangkan, lalu buktikan. Bermain melawan komputer atau bersama teman lewat kode ruangan.",
+      "alt": "Meja kartu Orakel di tengah ronde"
+    },
+    "tuichess": {
+      "desc": "Catur di papan kayu 3D melawan engine tuichess — sepuluh tingkat, dari permainan pertama yang santai hingga lawan yang kuat. Berjalan offline, tanpa iklan dan tanpa akun.",
+      "alt": "Papan catur 3D tuichess"
     },
     "cta": {
       "title": "Membangun sesuatu dengan Bloom?",

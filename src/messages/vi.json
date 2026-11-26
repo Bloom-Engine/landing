@@ -8,7 +8,8 @@
     "docs": "Tài liệu",
     "blog": "Blog",
     "github": "GitHub",
-    "toggleMenu": "Bật/tắt menu"
+    "toggleMenu": "Bật/tắt menu",
+    "skip": "Chuyển đến nội dung"
   },
   "footer": {
     "tagline": "Game native từ TypeScript.",
@@ -28,6 +29,7 @@
     "heroDesc": "Viết TypeScript và xuất bản game native không cần trình duyệt nhúng hay C++. Bloom biên dịch game của bạn trước thời gian chạy và chạy trên Metal, DirectX 12, Vulkan và WebGPU — một codebase, chín nền tảng, kết xuất PBR thực thụ và vật lý có sẵn.",
     "getStarted": "Bắt đầu",
     "viewOnGithub": "Xem trên GitHub",
+    "install": { "copy": "Sao chép", "copied": "Đã sao chép" },
     "proof": {
       "runtimeOverhead": "Chi phí runtime",
       "targetPlatforms": "Nền tảng đích",
@@ -50,8 +52,17 @@
         "desc": "macOS, Windows, Linux, iOS, tvOS, watchOS, visionOS, Android và Web từ một codebase."
       }
     },
+    "pipeline": {
+      "items": [
+        { "title": "TypeScript", "desc": "Trò chơi của bạn, viết bằng các hàm và dữ liệu đơn giản." },
+        { "title": "Perry", "desc": "Biên dịch trước. Trò chơi của bạn không kèm theo runtime JavaScript nào." },
+        { "title": "Lõi Rust", "desc": "Bộ kết xuất wgpu và vật lý Jolt phía sau một C ABI ổn định." },
+        { "title": "Tệp nhị phân gốc", "desc": "Một bản dựng cho mỗi nền tảng, hoặc WebAssembly cho web." }
+      ]
+    },
     "modules": {
       "title": "Mọi thứ bạn cần",
+      "reference": "Tài liệu API đầy đủ",
       "desc": "Mười ba hệ thống con dạng module, mỗi cái có thể import độc lập. Chỉ dùng những gì bạn cần.",
       "items": [
         { "id": "core", "title": "Core", "desc": "Tạo cửa sổ, vòng lặp game, xử lý đầu vào, định thời và điều khiển khung hình." },
@@ -130,6 +141,22 @@
       "desc": "Một trò chơi kể lại Sách Giô-na theo phong cách điện ảnh cho gia đình và người lớn — từ lời kêu gọi, qua cơn bão và vực sâu, đến thành Ni-ni-ve. Người dẫn chuyện giúp đỡ người chơi nhỏ tuổi.",
       "alt": "Jonah: The Deep — Giô-na bị ném xuống biển giữa cơn bão",
       "badge": "Ra mắt quý 1 năm 2027"
+    },
+    "mills": {
+      "desc": "Cờ Nine Men's Morris, một trong những trò chơi chiến thuật lâu đời nhất thế giới, trên một mặt bàn 3D yên tĩnh — quân cờ bằng đá cẩm thạch và mã não, bàn cờ gỗ óc chó và ánh nến. Bốn cấp độ máy hoặc hai người chơi trên cùng một thiết bị. Miễn phí, không quảng cáo.",
+      "alt": "Bàn cờ Mills với một hàng ba quân hoàn chỉnh"
+    },
+    "jadeGarden": {
+      "desc": "Trò mạt chược xếp hình thư thái trong một vườn trà yên tĩnh — 60 màn thủ công trải qua bốn mùa, màn nào cũng giải được, với gợi ý, xáo bài và hoàn tác không giới hạn.",
+      "alt": "Bàn bài của Jade Garden Mahjong"
+    },
+    "orakel": {
+      "desc": "Trò chơi bài ăn nước về lời tiên tri: đoán chính xác bạn sẽ ăn bao nhiêu nước, rồi chứng minh điều đó. Chơi với đối thủ máy hoặc với bạn bè qua mã phòng.",
+      "alt": "Bàn bài Orakel giữa ván"
+    },
+    "tuichess": {
+      "desc": "Cờ vua trên bàn cờ gỗ 3D đấu với engine tuichess — mười cấp độ, từ những ván đầu thư giãn đến một đối thủ mạnh. Chạy ngoại tuyến, không quảng cáo, không cần tài khoản.",
+      "alt": "Bàn cờ vua 3D của tuichess"
     },
     "cta": {
       "title": "Đã dựng thứ gì đó với Bloom?",

@@ -11,6 +11,8 @@
     "test": "npm run check:docs && npm run check:snippets && npm run build"
   },
   "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/nunito": "^5.3.0",
     "astro": "^5.7.10"
   },
   "devDependencies": {

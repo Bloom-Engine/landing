@@ -120,19 +120,22 @@ initWindow(<span class="num">800</span>, <span class="num">450</span>, <span cla
 
 <style>
   .post-header {
-    padding: 4rem 0 2.5rem;
-    background: var(--bloom-light);
+    padding: clamp(3rem, 6vw, 5rem) 0 2.5rem;
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(60rem 22rem at 15% -40%, rgba(76, 175, 80, 0.16), transparent 70%),
+      var(--bg-deep);
   }
 
-  .post-header-inner {
-    max-width: 760px;
+  .post-header-inner > * {
+    max-width: 820px;
   }
 
   .back-link {
     display: inline-block;
     font-size: 0.875rem;
     font-weight: 700;
-    color: var(--bloom-green-dark);
+    color: var(--accent);
     margin-bottom: 1.5rem;
   }
 
@@ -142,14 +145,14 @@ initWindow(<span class="num">800</span>, <span class="num">450</span>, <span cla
     gap: 0.75rem;
     flex-wrap: wrap;
     font-size: 0.8125rem;
-    color: rgba(27, 42, 30, 0.6);
+    color: var(--text-2);
     margin-bottom: 1rem;
   }
 
   .post-tag {
     padding: 0.15rem 0.55rem;
-    background: rgba(76, 175, 80, 0.12);
-    color: var(--bloom-green-dark);
+    background: var(--accent-soft);
+    color: var(--accent);
     border-radius: 999px;
     font-size: 0.6875rem;
     font-weight: 800;
@@ -162,20 +165,23 @@ initWindow(<span class="num">800</span>, <span class="num">450</span>, <span cla
   }
 
   .post-header h1 {
-    font-size: 2.25rem;
-    margin-bottom: 1rem;
-    line-height: 1.25;
+    font-size: clamp(2rem, 4vw, 2.875rem);
+    margin-bottom: 1.25rem;
+    line-height: 1.12;
   }
 
   .lede {
     font-size: 1.1875rem;
-    color: rgba(27, 42, 30, 0.75);
+    color: var(--text-2);
     line-height: 1.6;
     max-width: 640px;
   }
 
-  .post-body {
+  .post-body > * {
     max-width: 760px;
+  }
+
+  .post-body {
     padding-top: 3rem;
     padding-bottom: 5rem;
   }
@@ -190,15 +196,15 @@ initWindow(<span class="num">800</span>, <span class="num">450</span>, <span cla
   }
 
   .post-body p {
-    color: rgba(27, 42, 30, 0.85);
+    color: var(--text);
     margin-bottom: 1.1rem;
-    font-size: 1rem;
+    font-size: 1.0625rem;
     line-height: 1.75;
   }
 
   .post-body ul {
     margin: 0 0 1.25rem 1.25rem;
-    color: rgba(27, 42, 30, 0.85);
+    color: var(--text);
   }
 
   .post-body li {
@@ -207,19 +213,20 @@ initWindow(<span class="num">800</span>, <span class="num">450</span>, <span cla
   }
 
   .post-body code {
-    background: rgba(27, 42, 30, 0.06);
+    background: var(--surface-2);
     padding: 0.1rem 0.35rem;
     border-radius: 4px;
     font-size: 0.875rem;
   }
 
   .post-body strong {
-    color: var(--bloom-dark);
+    color: var(--text);
   }
 
   .snippet {
-    background: #0D1A10;
-    color: #E8F0E9;
+    background: var(--code-bg);
+    border: 1px solid var(--line-strong);
+    color: #D6E2D8;
     padding: 1.25rem 1.5rem;
     border-radius: 12px;
     overflow-x: auto;
@@ -235,10 +242,6 @@ initWindow(<span class="num">800</span>, <span class="num">450</span>, <span cla
     font-size: inherit;
   }
 
-  .snippet .kw { color: #B39DDB; }
-  .snippet .str { color: #66BB6A; }
-  .snippet .num { color: #FFD54F; }
-  .snippet .prop { color: #FF8A65; }
 
   @media (max-width: 640px) {
     .post-header h1 {

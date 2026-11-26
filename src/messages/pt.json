@@ -8,7 +8,8 @@
     "docs": "Documentação",
     "blog": "Blog",
     "github": "GitHub",
-    "toggleMenu": "Alternar menu"
+    "toggleMenu": "Alternar menu",
+    "skip": "Ir para o conteúdo"
   },
   "footer": {
     "tagline": "Jogos nativos a partir de TypeScript.",
@@ -28,6 +29,7 @@
     "heroDesc": "Escreva TypeScript e publique jogos nativos sem navegador incorporado nem C++. A Bloom compila seu jogo ahead-of-time e o executa em Metal, DirectX 12, Vulkan e WebGPU — uma única base de código, nove alvos, renderização PBR de verdade e física prontos para uso.",
     "getStarted": "Começar",
     "viewOnGithub": "Ver no GitHub",
+    "install": { "copy": "Copiar", "copied": "Copiado" },
     "proof": {
       "runtimeOverhead": "Overhead de runtime",
       "targetPlatforms": "Plataformas-alvo",
@@ -50,8 +52,17 @@
         "desc": "macOS, Windows, Linux, iOS, tvOS, watchOS, visionOS, Android e Web a partir de uma única base de código."
       }
     },
+    "pipeline": {
+      "items": [
+        { "title": "TypeScript", "desc": "Seu jogo, escrito com funções e dados simples." },
+        { "title": "Perry", "desc": "Compila tudo antecipadamente. Nenhum runtime de JavaScript acompanha o seu jogo." },
+        { "title": "Núcleo em Rust", "desc": "Um renderizador wgpu e física Jolt por trás de uma ABI C estável." },
+        { "title": "Binário nativo", "desc": "Um build por plataforma, ou WebAssembly para a web." }
+      ]
+    },
     "modules": {
       "title": "Tudo o que você precisa",
+      "reference": "Referência completa da API",
       "desc": "Treze subsistemas modulares, cada um importável de forma independente. Use somente o que você precisa.",
       "items": [
         { "id": "core", "title": "Core", "desc": "Criação de janela, game loop, tratamento de input, temporização e controle de frame." },
@@ -130,6 +141,22 @@
       "desc": "Uma releitura cinematográfica do Livro de Jonas para famílias e adultos — do chamado, passando pela tempestade e pelas profundezas, até Nínive. Um narrador guia os jogadores mais jovens.",
       "alt": "Jonah: The Deep — Jonas lançado ao mar na tempestade",
       "badge": "Chega no 1º trimestre de 2027"
+    },
+    "mills": {
+      "desc": "Trilha, um dos jogos de estratégia mais antigos do mundo, em uma mesa 3D tranquila — pedras de mármore e ônix, um tabuleiro de nogueira e luz de velas. Quatro níveis contra o computador ou dois jogadores no mesmo aparelho. Grátis e sem anúncios.",
+      "alt": "Tabuleiro de trilha com uma linha de três completa"
+    },
+    "jadeGarden": {
+      "desc": "Um mahjong solitário tranquilo em um calmo jardim de chá — 60 tabuleiros feitos à mão em quatro estações, todos com solução, com dicas, embaralhamentos e desfazer ilimitados.",
+      "alt": "Tabuleiro de peças do Jade Garden Mahjong"
+    },
+    "orakel": {
+      "desc": "Um jogo de cartas de vazas e profecias: preveja exatamente quantas vazas você vai fazer e depois prove. Jogue contra oponentes controlados pelo computador ou com amigos usando um código de sala.",
+      "alt": "Mesa de cartas do Orakel no meio de uma rodada"
+    },
+    "tuichess": {
+      "desc": "Xadrez em um tabuleiro 3D de madeira contra o motor tuichess — dez níveis, de primeiras partidas tranquilas a um adversário forte. Funciona offline, sem anúncios e sem contas.",
+      "alt": "Tabuleiro de xadrez 3D do tuichess"
     },
     "cta": {
       "title": "Construiu algo com a Bloom?",

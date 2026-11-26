@@ -8,7 +8,8 @@
     "docs": "문서",
     "blog": "블로그",
     "github": "GitHub",
-    "toggleMenu": "메뉴 열기/닫기"
+    "toggleMenu": "메뉴 열기/닫기",
+    "skip": "본문으로 건너뛰기"
   },
   "footer": {
     "tagline": "TypeScript로 만드는 네이티브 게임.",
@@ -28,6 +29,7 @@
     "heroDesc": "TypeScript로 작성하고 내장 브라우저나 C++ 없이 네이티브 게임으로 출시하세요. Bloom은 게임을 사전 컴파일(AOT)하여 Metal, DirectX 12, Vulkan, WebGPU에서 실행합니다 — 하나의 코드베이스로 9개의 타깃, 진짜 PBR 렌더링과 물리를 기본 제공합니다.",
     "getStarted": "시작하기",
     "viewOnGithub": "GitHub에서 보기",
+    "install": { "copy": "복사", "copied": "복사됨" },
     "proof": {
       "runtimeOverhead": "런타임 오버헤드",
       "targetPlatforms": "지원 플랫폼",
@@ -50,8 +52,17 @@
         "desc": "macOS, Windows, Linux, iOS, tvOS, watchOS, visionOS, Android, 웹까지 하나의 코드베이스로 지원합니다."
       }
     },
+    "pipeline": {
+      "items": [
+        { "title": "TypeScript", "desc": "단순한 함수와 데이터로 작성하는 여러분의 게임." },
+        { "title": "Perry", "desc": "미리 컴파일합니다. 게임에 JavaScript 런타임이 포함되지 않습니다." },
+        { "title": "Rust 코어", "desc": "안정적인 C ABI 뒤에 있는 wgpu 렌더러와 Jolt 물리 엔진." },
+        { "title": "네이티브 바이너리", "desc": "플랫폼마다 하나의 빌드, 웹에는 WebAssembly." }
+      ]
+    },
     "modules": {
       "title": "필요한 모든 것",
+      "reference": "전체 API 레퍼런스",
       "desc": "13개의 모듈형 서브시스템, 각각 독립적으로 임포트 가능합니다. 필요한 것만 골라 쓰세요.",
       "items": [
         { "id": "core", "title": "Core", "desc": "윈도우 생성, 게임 루프, 입력 처리, 타이밍, 프레임 제어." },
@@ -130,6 +141,22 @@
       "desc": "요나서를 가족과 성인을 위해 영화처럼 재구성한 게임 — 부르심에서 폭풍과 깊은 바다를 지나 니느웨까지. 내레이션 가이드가 어린 플레이어를 돕습니다.",
       "alt": "Jonah: The Deep — 폭풍 속에서 배 밖으로 던져지는 요나",
       "badge": "2027년 1분기 출시 예정"
+    },
+    "mills": {
+      "desc": "세계에서 가장 오래된 전략 게임 중 하나인 나인 멘스 모리스를 차분한 3D 테이블에서 즐기세요. 대리석과 오닉스 돌, 호두나무 보드, 그리고 촛불. 네 단계의 컴퓨터 상대 또는 한 기기에서 2인 대전. 무료이며 광고가 없습니다.",
+      "alt": "세 개가 나란히 완성된 밀스 보드"
+    },
+    "jadeGarden": {
+      "desc": "고요한 다원에서 즐기는 차분한 마작 솔리테어. 사계절에 걸친 60개의 수제 보드는 모두 풀 수 있으며, 힌트와 섞기, 실행 취소는 무제한입니다.",
+      "alt": "Jade Garden Mahjong 패 보드"
+    },
+    "orakel": {
+      "desc": "예언의 트릭테이킹 카드 게임. 몇 개의 트릭을 딸지 정확히 예언하고 그대로 증명하세요. 컴퓨터 상대와 겨루거나 방 코드로 친구들과 함께 플레이할 수 있습니다.",
+      "alt": "라운드 진행 중인 Orakel 카드 테이블"
+    },
+    "tuichess": {
+      "desc": "나무로 된 3D 보드에서 tuichess 엔진과 두는 체스. 가벼운 첫 대국부터 강한 상대까지 10단계. 오프라인에서 작동하며 광고도 계정도 없습니다.",
+      "alt": "tuichess 3D 체스 보드"
     },
     "cta": {
       "title": "Bloom으로 무언가를 만드셨나요?",

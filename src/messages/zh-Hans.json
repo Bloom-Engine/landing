@@ -8,7 +8,8 @@
     "docs": "文档",
     "blog": "博客",
     "github": "GitHub",
-    "toggleMenu": "切换菜单"
+    "toggleMenu": "切换菜单",
+    "skip": "跳到正文"
   },
   "footer": {
     "tagline": "使用 TypeScript 构建原生游戏。",
@@ -28,6 +29,7 @@
     "heroDesc": "编写 TypeScript,无需嵌入式浏览器或 C++ 即可发布原生游戏。Bloom 会提前编译你的游戏,并在 Metal、DirectX 12、Vulkan 和 WebGPU 上运行 —— 一套代码库,九个目标平台,开箱即用的真正 PBR 渲染与物理。",
     "getStarted": "立即开始",
     "viewOnGithub": "在 GitHub 上查看",
+    "install": { "copy": "复制", "copied": "已复制" },
     "proof": {
       "runtimeOverhead": "运行时开销",
       "targetPlatforms": "目标平台",
@@ -50,8 +52,17 @@
         "desc": "一套代码库即可覆盖 macOS、Windows、Linux、iOS、tvOS、watchOS、visionOS、Android 和 Web。"
       }
     },
+    "pipeline": {
+      "items": [
+        { "title": "TypeScript", "desc": "用简单的函数和数据编写你的游戏。" },
+        { "title": "Perry", "desc": "提前编译。你的游戏不附带任何 JavaScript 运行时。" },
+        { "title": "Rust 核心", "desc": "稳定的 C ABI 之后是 wgpu 渲染器和 Jolt 物理引擎。" },
+        { "title": "原生二进制", "desc": "每个平台一个构建，Web 端则输出 WebAssembly。" }
+      ]
+    },
     "modules": {
       "title": "你需要的一切",
+      "reference": "完整 API 参考",
       "desc": "十三个模块化子系统,均可独立导入。只用你需要的部分。",
       "items": [
         { "id": "core", "title": "Core", "desc": "窗口创建、游戏循环、输入处理、计时与帧控制。" },
@@ -130,6 +141,22 @@
       "desc": "以电影化方式为家庭和成人重述《约拿书》——从蒙召到风暴与深渊，再到尼尼微。旁白向导帮助年幼的玩家。",
       "alt": "Jonah: The Deep——约拿在风暴中被抛下船",
       "badge": "2027 年第一季度推出"
+    },
+    "mills": {
+      "desc": "九子棋是世界上最古老的策略游戏之一，如今呈现在宁静的 3D 桌面上——大理石与缟玛瑙棋子、胡桃木棋盘和烛光。四档电脑难度，或在同一台设备上双人对战。免费，无广告。",
+      "alt": "已连成三子的九子棋棋盘"
+    },
+    "jadeGarden": {
+      "desc": "在幽静茶园中的一款舒缓的麻将连连看——四季共 60 个手工关卡，每一关都有解，提示、洗牌和撤销均不限次数。",
+      "alt": "Jade Garden Mahjong 牌局"
+    },
+    "orakel": {
+      "desc": "一款关于预言的吃墩纸牌游戏：准确预言自己能赢下几墩，然后证明它。可与电脑对手对战，也可通过房间码与朋友一起玩。",
+      "alt": "进行中的 Orakel 牌桌"
+    },
+    "tuichess": {
+      "desc": "在木质 3D 棋盘上与 tuichess 引擎对弈——十个等级，从轻松的入门对局到强劲的对手。可离线运行，无广告，无需账号。",
+      "alt": "tuichess 3D 国际象棋棋盘"
     },
     "cta": {
       "title": "用 Bloom 做了点什么?",

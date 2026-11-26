@@ -8,7 +8,8 @@
     "docs": "Dokümanlar",
     "blog": "Blog",
     "github": "GitHub",
-    "toggleMenu": "Menüyü aç/kapat"
+    "toggleMenu": "Menüyü aç/kapat",
+    "skip": "İçeriğe geç"
   },
   "footer": {
     "tagline": "TypeScript ile native oyunlar.",
@@ -28,6 +29,7 @@
     "heroDesc": "TypeScript yaz ve gömülü tarayıcı ya da C++ olmadan native oyun yayınla. Bloom oyununu önceden derler ve Metal, DirectX 12, Vulkan ile WebGPU üzerinde çalıştırır — tek kod tabanı, dokuz hedef, kutudan çıkar çıkmaz gerçek PBR render ve fizik.",
     "getStarted": "Başla",
     "viewOnGithub": "GitHub'da Görüntüle",
+    "install": { "copy": "Kopyala", "copied": "Kopyalandı" },
     "proof": {
       "runtimeOverhead": "Çalışma zamanı yükü",
       "targetPlatforms": "Hedef platformlar",
@@ -50,8 +52,17 @@
         "desc": "Tek bir kod tabanından macOS, Windows, Linux, iOS, tvOS, watchOS, visionOS, Android ve Web."
       }
     },
+    "pipeline": {
+      "items": [
+        { "title": "TypeScript", "desc": "Düz fonksiyonlar ve verilerle yazılmış oyununuz." },
+        { "title": "Perry", "desc": "Önceden derler. Oyununuzla birlikte JavaScript çalışma zamanı gelmez." },
+        { "title": "Rust çekirdeği", "desc": "Kararlı bir C ABI'nin ardında wgpu işleyici ve Jolt fiziği." },
+        { "title": "Yerel ikili dosya", "desc": "Platform başına tek derleme ya da web için WebAssembly." }
+      ]
+    },
     "modules": {
       "title": "İhtiyacın olan her şey",
+      "reference": "Tam API referansı",
       "desc": "On üç modüler alt sistem, her biri bağımsız olarak içe aktarılabilir. Sadece ihtiyacın olanı kullan.",
       "items": [
         { "id": "core", "title": "Core", "desc": "Pencere oluşturma, oyun döngüsü, girdi yönetimi, zamanlama ve kare kontrolü." },
@@ -130,6 +141,22 @@
       "desc": "Yunus Kitabı'nın aileler ve yetişkinler için sinematik bir anlatımı — çağrıdan fırtınaya ve derinliklere, oradan Ninova'ya. Anlatıcı rehber küçük oyunculara yardım eder.",
       "alt": "Jonah: The Deep — Fırtınada gemiden atılan Yunus",
       "badge": "2027'nin ilk çeyreğinde geliyor"
+    },
+    "mills": {
+      "desc": "Dünyanın en eski strateji oyunlarından biri olan Dokuz Taş, sakin bir 3D masada — mermer ve oniks taşlar, ceviz bir tahta ve mum ışığı. Dört bilgisayar seviyesi ya da tek cihazda iki oyuncu. Ücretsiz ve reklamsız.",
+      "alt": "Üçlü sırası tamamlanmış Dokuz Taş tahtası"
+    },
+    "jadeGarden": {
+      "desc": "Sessiz bir çay bahçesinde sakin bir mahjong solitaire — dört mevsime yayılan 60 el yapımı tahta, hepsi çözülebilir; sınırsız ipucu, karıştırma ve geri alma.",
+      "alt": "Jade Garden Mahjong taş tahtası"
+    },
+    "orakel": {
+      "desc": "Kehanet üzerine bir el alma kart oyunu: kaç el alacağını tam olarak tahmin et, sonra kanıtla. Bilgisayar rakiplere karşı ya da oda koduyla arkadaşlarınla oyna.",
+      "alt": "Tur ortasında Orakel kart masası"
+    },
+    "tuichess": {
+      "desc": "Ahşap bir 3D tahtada tuichess motoruna karşı satranç — rahat ilk oyunlardan güçlü bir rakibe kadar on seviye. Çevrimdışı çalışır; reklam yok, hesap yok.",
+      "alt": "tuichess 3D satranç tahtası"
     },
     "cta": {
       "title": "Bloom ile bir şeyler mi yaptın?",

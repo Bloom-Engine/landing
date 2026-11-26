@@ -8,7 +8,8 @@
     "docs": "Documentazione",
     "blog": "Blog",
     "github": "GitHub",
-    "toggleMenu": "Apri/chiudi menu"
+    "toggleMenu": "Apri/chiudi menu",
+    "skip": "Vai al contenuto"
   },
   "footer": {
     "tagline": "Giochi nativi da TypeScript.",
@@ -28,6 +29,7 @@
     "heroDesc": "Scrivi TypeScript e pubblica giochi nativi senza browser incorporato né C++. Bloom compila il tuo gioco ahead-of-time e lo esegue su Metal, DirectX 12, Vulkan e WebGPU — un'unica codebase, nove target, rendering PBR reale e fisica pronti all'uso.",
     "getStarted": "Inizia subito",
     "viewOnGithub": "Guarda su GitHub",
+    "install": { "copy": "Copia", "copied": "Copiato" },
     "proof": {
       "runtimeOverhead": "Overhead a runtime",
       "targetPlatforms": "Piattaforme target",
@@ -50,8 +52,17 @@
         "desc": "macOS, Windows, Linux, iOS, tvOS, watchOS, visionOS, Android e Web da un'unica codebase."
       }
     },
+    "pipeline": {
+      "items": [
+        { "title": "TypeScript", "desc": "Il tuo gioco, scritto con funzioni e dati semplici." },
+        { "title": "Perry", "desc": "Lo compila in anticipo. Il tuo gioco non include alcun runtime JavaScript." },
+        { "title": "Core in Rust", "desc": "Un renderer wgpu e la fisica Jolt dietro una ABI C stabile." },
+        { "title": "Binario nativo", "desc": "Una build per piattaforma, oppure WebAssembly per il web." }
+      ]
+    },
     "modules": {
       "title": "Tutto ciò che ti serve",
+      "reference": "Riferimento API completo",
       "desc": "Tredici sottosistemi modulari, ciascuno importabile in modo indipendente. Usa solo ciò di cui hai bisogno.",
       "items": [
         { "id": "core", "title": "Core", "desc": "Creazione finestre, game loop, gestione input, timing e controllo dei frame." },
@@ -130,6 +141,22 @@
       "desc": "Una rivisitazione cinematografica del Libro di Giona per famiglie e adulti — dalla chiamata, attraverso la tempesta e gli abissi, fino a Ninive. Un narratore guida i giocatori più giovani.",
       "alt": "Jonah: The Deep — Giona gettato in mare durante la tempesta",
       "badge": "In arrivo nel primo trimestre 2027"
+    },
+    "mills": {
+      "desc": "Il mulino, uno dei giochi di strategia più antichi al mondo, su un tranquillo tavolo 3D — pedine di marmo e onice, una tavola in noce e luce di candela. Quattro livelli contro il computer o due giocatori sullo stesso dispositivo. Gratis e senza pubblicità.",
+      "alt": "Tavola del mulino con una fila di tre completata"
+    },
+    "jadeGarden": {
+      "desc": "Un solitario mahjong rilassante in un tranquillo giardino del tè — 60 tavole fatte a mano in quattro stagioni, tutte risolvibili, con suggerimenti, mescolate e annullamenti illimitati.",
+      "alt": "Tavola di tessere di Jade Garden Mahjong"
+    },
+    "orakel": {
+      "desc": "Un gioco di carte di prese e profezie: prevedi esattamente quante prese farai, poi dimostralo. Gioca contro avversari controllati dal computer o con gli amici tramite un codice stanza.",
+      "alt": "Tavolo da gioco di Orakel a metà round"
+    },
+    "tuichess": {
+      "desc": "Scacchi su una scacchiera 3D in legno contro il motore tuichess — dieci livelli, dalle prime partite rilassate a un avversario forte. Funziona offline, senza pubblicità e senza account.",
+      "alt": "Scacchiera 3D di tuichess"
     },
     "cta": {
       "title": "Hai costruito qualcosa con Bloom?",

@@ -1012,7 +1012,7 @@ closeWindow();</code></pre>
           <h2>Colors</h2>
           <p>Pre-defined colors available via <code>Colors.NAME</code>. Import from <code>@bloomengine/engine/core</code>.</p>
           <div class="color-grid">
-            <div class="color-swatch"><div class="swatch" style="background: rgb(255,255,255); border: 1px solid #ddd"></div><span>WHITE</span></div>
+            <div class="color-swatch"><div class="swatch" style="background: rgb(255,255,255); border: 1px solid var(--line-strong)"></div><span>WHITE</span></div>
             <div class="color-swatch"><div class="swatch" style="background: rgb(0,0,0)"></div><span>BLACK</span></div>
             <div class="color-swatch"><div class="swatch" style="background: rgb(230,41,55)"></div><span>RED</span></div>
             <div class="color-swatch"><div class="swatch" style="background: rgb(0,228,48)"></div><span>GREEN</span></div>
@@ -1034,7 +1034,7 @@ closeWindow();</code></pre>
             <div class="color-swatch"><div class="swatch" style="background: rgb(200,200,200)"></div><span>LIGHTGRAY</span></div>
             <div class="color-swatch"><div class="swatch" style="background: rgb(130,130,130)"></div><span>GRAY</span></div>
             <div class="color-swatch"><div class="swatch" style="background: rgb(80,80,80)"></div><span>DARKGRAY</span></div>
-            <div class="color-swatch"><div class="swatch" style="background: rgb(245,245,245); border: 1px solid #ddd"></div><span>SNOW</span></div>
+            <div class="color-swatch"><div class="swatch" style="background: rgb(245,245,245); border: 1px solid var(--line-strong)"></div><span>SNOW</span></div>
             <div class="color-swatch"><div class="swatch" style="background: repeating-conic-gradient(#ccc 0% 25%, transparent 0% 50%) 50%/8px 8px"></div><span>BLANK</span></div>
           </div>
           <p style="margin-top: 1rem">Custom colors are plain objects: <code>{"{"} r: 255, g: 100, b: 50, a: 255 {"}"}</code></p>
@@ -1343,34 +1343,23 @@ camera.target.y += (targetY - camera.target.y) * <span class="num">8</span> * dt
 </Layout>
 
 <style>
-  .page-hero {
-    padding: 4rem 0 3rem;
-    background: var(--bloom-light);
-    text-align: center;
-  }
-
-  .page-desc {
-    color: rgba(27, 42, 30, 0.6);
-    font-size: 1.125rem;
-    margin-top: 0.75rem;
-  }
 
   .language-notice {
     width: fit-content;
     max-width: 760px;
-    margin: 1rem auto 0;
+    margin: 1.25rem 0 0;
     padding: 0.65rem 0.9rem;
-    border: 1px solid rgba(76, 175, 80, 0.25);
+    border: 1px solid var(--accent-line);
     border-radius: 8px;
-    background: rgba(76, 175, 80, 0.07);
-    color: rgba(27, 42, 30, 0.75);
+    background: var(--accent-soft);
+    color: var(--text-2);
     font-size: 0.875rem;
   }
 
   .version-notice {
     max-width: 860px;
-    margin: 0.75rem auto 0;
-    color: rgba(27, 42, 30, 0.68);
+    margin: 0.75rem 0 0;
+    color: var(--text-2);
     font-size: 0.8125rem;
     line-height: 1.55;
   }
@@ -1400,7 +1389,7 @@ camera.target.y += (targetY - camera.target.y) * <span class="num">8</span> * dt
     font-size: 0.6875rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: rgba(27, 42, 30, 0.4);
+    color: var(--text-3);
     margin-bottom: 0.25rem;
   }
 
@@ -1409,13 +1398,27 @@ camera.target.y += (targetY - camera.target.y) * <span class="num">8</span> * dt
     padding: 0.2rem 0;
     font-size: 0.8125rem;
     font-weight: 600;
-    color: rgba(27, 42, 30, 0.6);
+    color: var(--text-2);
     text-decoration: none;
     transition: color 0.15s;
   }
 
   .sidebar-link:hover {
-    color: var(--bloom-green);
+    color: var(--text);
+  }
+
+  .docs-section :not(pre) > code {
+    padding: 0.1rem 0.35rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 5px;
+    background: var(--surface);
+    font-size: 0.8125rem;
+    color: var(--text);
+  }
+
+  .docs-section h2 {
+    font-size: 1.625rem;
+    margin-bottom: 0.75rem;
   }
 
   .docs-content {
@@ -1433,24 +1436,26 @@ camera.target.y += (targetY - camera.target.y) * <span class="num">8</span> * dt
     margin-top: 1.5rem;
     margin-bottom: 0.5rem;
     font-size: 1.0625rem;
-    color: rgba(27, 42, 30, 0.8);
+    color: var(--text);
   }
 
   .docs-section p {
-    color: rgba(27, 42, 30, 0.65);
+    color: var(--text-2);
     font-size: 0.9375rem;
     margin-bottom: 1rem;
   }
 
   .docs-divider {
     padding-top: 1rem;
-    border-top: 2px solid var(--bloom-green);
+    border-top: 1px solid var(--accent-line);
     scroll-margin-top: 80px;
   }
 
   .docs-divider h2 {
-    color: var(--bloom-green-dark);
-    font-size: 0.875rem;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 0.8125rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
   }
@@ -1468,14 +1473,15 @@ camera.target.y += (targetY - camera.target.y) * <span class="num">8</span> * dt
   .module-import {
     display: inline-block;
     padding: 0.2rem 0.5rem;
-    background: #0D1A10;
-    color: var(--bloom-green-light);
-    border-radius: 4px;
+    border: 1px solid var(--line-strong);
+    background: var(--code-bg);
+    color: var(--accent);
+    border-radius: 6px;
     font-size: 0.75rem;
   }
 
   .docs-module-desc {
-    color: rgba(27, 42, 30, 0.6);
+    color: var(--text-2);
     margin-bottom: 1rem;
     font-size: 0.9375rem;
   }
@@ -1492,76 +1498,36 @@ camera.target.y += (targetY - camera.target.y) * <span class="num">8</span> * dt
 
   .fn {
     padding: 0.5rem 0.75rem;
-    background: var(--bloom-light);
+    background: var(--surface);
+    border: 1px solid var(--line);
     border-radius: 6px;
-    border-left: 3px solid transparent;
+    border-left: 3px solid var(--line-strong);
     transition: border-color 0.15s;
   }
 
-  .fn:hover { border-left-color: var(--bloom-green); }
+  .fn:hover { border-left-color: var(--accent); }
 
   .fn-sig {
     font-family: var(--font-mono);
     font-size: 0.8125rem;
-    color: var(--bloom-dark);
+    color: var(--text);
   }
 
   .fn-sig .t {
-    color: var(--bloom-green-dark);
+    color: var(--accent);
     font-weight: 600;
   }
 
   .fn-desc {
     font-family: var(--font-body);
     font-size: 0.8125rem;
-    color: rgba(27, 42, 30, 0.55);
+    color: var(--text-3);
     margin-top: 0.15rem;
   }
 
-  /* Code window */
   .code-window {
-    background: #0D1A10;
-    border-radius: 12px;
-    overflow: hidden;
     margin-bottom: 1rem;
   }
-
-  .code-header {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 12px 16px;
-    background: rgba(255, 255, 255, 0.05);
-  }
-
-  .code-dot { width: 10px; height: 10px; border-radius: 50%; }
-  .code-dot.r { background: #FF5F57; }
-  .code-dot.y { background: #FEBC2E; }
-  .code-dot.g { background: #28C840; }
-
-  .code-title {
-    margin-left: auto;
-    font-size: 0.75rem;
-    color: rgba(255, 255, 255, 0.4);
-    font-family: var(--font-mono);
-  }
-
-  .code-window pre {
-    padding: 1.25rem 1.5rem;
-    overflow-x: auto;
-    line-height: 1.6;
-  }
-
-  .code-window code {
-    color: #E8F0E9;
-    font-size: 0.8125rem;
-  }
-
-  .code-window .kw { color: #B39DDB; }
-  .code-window .str { color: #66BB6A; }
-  .code-window .num { color: #FFD54F; }
-  .code-window .prop { color: #FF8A65; }
-  .code-window .cmt { color: #5A7A5E; }
 
   /* Colors */
   .color-grid {
@@ -1586,7 +1552,7 @@ camera.target.y += (targetY - camera.target.y) * <span class="num">8</span> * dt
   .color-swatch span {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
-    color: rgba(27, 42, 30, 0.6);
+    color: var(--text-2);
   }
 
   /* Keys */
@@ -1599,7 +1565,7 @@ camera.target.y += (targetY - camera.target.y) * <span class="num">8</span> * dt
 
   .key-group {
     padding: 0.75rem 1rem;
-    background: var(--bloom-light);
+    background: var(--surface);
     border-radius: 8px;
     font-size: 0.8125rem;
   }
@@ -1608,32 +1574,32 @@ camera.target.y += (targetY - camera.target.y) * <span class="num">8</span> * dt
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: rgba(27, 42, 30, 0.4);
+    color: var(--text-3);
     margin-bottom: 0.25rem;
   }
 
   .key-group code {
-    background: var(--bloom-white);
+    background: var(--surface-2);
     padding: 0.1rem 0.35rem;
     border-radius: 3px;
     font-size: 0.75rem;
-    border: 1px solid rgba(27, 42, 30, 0.08);
+    border: 1px solid var(--line-strong);
   }
 
   /* Examples */
   .example-meta {
     font-size: 0.8125rem !important;
-    color: rgba(27, 42, 30, 0.5) !important;
+    color: var(--text-3) !important;
     margin-bottom: 0.5rem !important;
   }
 
   .example-meta a {
-    color: var(--bloom-green);
+    color: var(--accent);
     font-weight: 600;
   }
 
   .example-teaches {
-    background: var(--bloom-light);
+    background: var(--surface);
     padding: 1.25rem 1.5rem;
     border-radius: 10px;
     margin-bottom: 1rem;
@@ -1643,7 +1609,7 @@ camera.target.y += (targetY - camera.target.y) * <span class="num">8</span> * dt
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: rgba(27, 42, 30, 0.4);
+    color: var(--text-3);
     margin-bottom: 0.5rem;
   }
 
@@ -1656,7 +1622,7 @@ camera.target.y += (targetY - camera.target.y) * <span class="num">8</span> * dt
 
   .example-teaches li {
     font-size: 0.875rem;
-    color: rgba(27, 42, 30, 0.7);
+    color: var(--text-2);
     padding-left: 1rem;
     position: relative;
   }
@@ -1669,11 +1635,11 @@ camera.target.y += (targetY - camera.target.y) * <span class="num">8</span> * dt
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--bloom-green);
+    background: var(--accent);
   }
 
   .example-teaches li code {
-    background: var(--bloom-white);
+    background: var(--surface-2);
     padding: 0.05rem 0.3rem;
     border-radius: 3px;
     font-size: 0.8125rem;
@@ -1692,7 +1658,7 @@ camera.target.y += (targetY - camera.target.y) * <span class="num">8</span> * dt
       gap: 1rem;
       overflow-x: auto;
       padding-bottom: 1rem;
-      border-bottom: 1px solid rgba(27, 42, 30, 0.08);
+      border-bottom: 1px solid var(--line-strong);
       max-height: none;
     }
 

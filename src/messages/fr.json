@@ -8,7 +8,8 @@
     "docs": "Docs",
     "blog": "Blog",
     "github": "GitHub",
-    "toggleMenu": "Ouvrir le menu"
+    "toggleMenu": "Ouvrir le menu",
+    "skip": "Aller au contenu"
   },
   "footer": {
     "tagline": "Des jeux natifs en TypeScript.",
@@ -28,6 +29,7 @@
     "heroDesc": "Écrivez du TypeScript et livrez des jeux natifs sans navigateur intégré ni C++. Bloom compile votre jeu en amont et l'exécute sur Metal, DirectX 12, Vulkan et WebGPU — un seul code, neuf cibles, du vrai rendu PBR et de la physique prêts à l'emploi.",
     "getStarted": "Commencer",
     "viewOnGithub": "Voir sur GitHub",
+    "install": { "copy": "Copier", "copied": "Copié" },
     "proof": {
       "runtimeOverhead": "Surcoût d'exécution",
       "targetPlatforms": "Plateformes cibles",
@@ -50,8 +52,17 @@
         "desc": "macOS, Windows, Linux, iOS, tvOS, watchOS, visionOS, Android et le Web depuis une seule base de code."
       }
     },
+    "pipeline": {
+      "items": [
+        { "title": "TypeScript", "desc": "Votre jeu, écrit avec des fonctions et des données simples." },
+        { "title": "Perry", "desc": "Le compile à l'avance. Aucun runtime JavaScript n'est livré avec votre jeu." },
+        { "title": "Cœur en Rust", "desc": "Un moteur de rendu wgpu et la physique Jolt derrière une ABI C stable." },
+        { "title": "Binaire natif", "desc": "Un build par plateforme, ou WebAssembly pour le web." }
+      ]
+    },
     "modules": {
       "title": "Tout ce dont vous avez besoin",
+      "reference": "Référence complète de l'API",
       "desc": "Treize sous-systèmes modulaires, chacun importable indépendamment. N'utilisez que ce dont vous avez besoin.",
       "items": [
         { "id": "core", "title": "Core", "desc": "Création de fenêtre, boucle de jeu, gestion des entrées, timing et contrôle des frames." },
@@ -130,6 +141,22 @@
       "desc": "Une adaptation cinématographique du Livre de Jonas pour les familles et les adultes — de l'appel à Ninive, en passant par la tempête et les profondeurs. Un narrateur guide les plus jeunes.",
       "alt": "Jonah: The Deep — Jonas jeté par-dessus bord dans la tempête",
       "badge": "Prévu au 1er trimestre 2027"
+    },
+    "mills": {
+      "desc": "Le jeu du moulin, l'un des plus anciens jeux de stratégie au monde, sur une table 3D paisible — pions de marbre et d'onyx, plateau en noyer et lueur de bougie. Quatre niveaux contre l'ordinateur ou deux joueurs sur un même appareil. Gratuit et sans publicité.",
+      "alt": "Plateau du jeu du moulin avec un alignement de trois"
+    },
+    "jadeGarden": {
+      "desc": "Un mahjong solitaire apaisant dans un jardin de thé tranquille — 60 plateaux faits main sur quatre saisons, tous solubles, avec indices, mélanges et annulations illimités.",
+      "alt": "Plateau de tuiles de Jade Garden Mahjong"
+    },
+    "orakel": {
+      "desc": "Un jeu de cartes à plis et à prophéties : annoncez exactement le nombre de plis que vous ferez, puis prouvez-le. Jouez contre l'ordinateur ou avec des amis grâce à un code de salon.",
+      "alt": "Table de cartes d'Orakel en pleine manche"
+    },
+    "tuichess": {
+      "desc": "Les échecs sur un plateau 3D en bois contre le moteur tuichess — dix niveaux, des premières parties détendues à un adversaire redoutable. Fonctionne hors ligne, sans publicité et sans compte.",
+      "alt": "Échiquier 3D de tuichess"
     },
     "cta": {
       "title": "Vous construisez quelque chose avec Bloom ?",

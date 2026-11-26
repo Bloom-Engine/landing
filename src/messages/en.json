@@ -8,7 +8,8 @@
     "docs": "Docs",
     "blog": "Blog",
     "github": "GitHub",
-    "toggleMenu": "Toggle menu"
+    "toggleMenu": "Toggle menu",
+    "skip": "Skip to content"
   },
   "footer": {
     "tagline": "Native games from TypeScript.",
@@ -28,6 +29,7 @@
     "heroDesc": "Write TypeScript. Ship native games without an embedded browser or C++. Bloom compiles your game ahead-of-time and runs it on Metal, DirectX 12, Vulkan and WebGPU — one codebase, nine targets, real PBR rendering and physics out of the box.",
     "getStarted": "Get Started",
     "viewOnGithub": "View on GitHub",
+    "install": { "copy": "Copy", "copied": "Copied" },
     "proof": {
       "runtimeOverhead": "Runtime overhead",
       "targetPlatforms": "Target platforms",
@@ -50,8 +52,17 @@
         "desc": "macOS, Windows, Linux, iOS, tvOS, watchOS, visionOS, Android and the Web from one codebase."
       }
     },
+    "pipeline": {
+      "items": [
+        { "title": "TypeScript", "desc": "Your game, written as plain functions and data." },
+        { "title": "Perry", "desc": "Compiles it ahead of time. No JavaScript runtime ships with your game." },
+        { "title": "Rust core", "desc": "A wgpu renderer and Jolt physics behind a stable C ABI." },
+        { "title": "Native binary", "desc": "One build per platform, or WebAssembly for the web." }
+      ]
+    },
     "modules": {
       "title": "Everything you need",
+      "reference": "Full API reference",
       "desc": "Thirteen modular subsystems, each independently importable. Use only what you need.",
       "items": [
         { "id": "core", "title": "Core", "desc": "Window creation, game loop, input handling, timing, and frame control." },
@@ -130,6 +141,22 @@
       "desc": "A cinematic retelling of the Book of Jonah for families and adults — from the call, through the storm and the deep, to Nineveh. A narrated guide helps younger players.",
       "alt": "Jonah: The Deep — Jonah thrown overboard in the storm",
       "badge": "Coming Q1 2027"
+    },
+    "mills": {
+      "desc": "Nine Men's Morris, one of the oldest strategy games in the world, on a calm 3D tabletop — marble and onyx stones, a walnut board and candlelight. Four computer levels or two players on one device. Free, with no ads.",
+      "alt": "Mills board with a completed row of three"
+    },
+    "jadeGarden": {
+      "desc": "A calm mahjong solitaire in a quiet tea garden — 60 hand-made boards across four seasons, every one solvable, with unlimited hints, shuffles and undo.",
+      "alt": "Jade Garden Mahjong tile board"
+    },
+    "orakel": {
+      "desc": "A trick-taking card game of prophecy: predict exactly how many tricks you will take, then prove it. Play against computer opponents or with friends through a room code.",
+      "alt": "Orakel card table mid-round"
+    },
+    "tuichess": {
+      "desc": "Chess on a wooden 3D board against the tuichess engine — ten levels, from relaxed first games to a strong opponent. Works offline, with no ads and no accounts.",
+      "alt": "tuichess 3D chess board"
     },
     "cta": {
       "title": "Build something with Bloom?",
