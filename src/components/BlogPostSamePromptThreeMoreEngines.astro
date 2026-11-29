@@ -1,0 +1,302 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { tFor, localePath, type Locale } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = tFor(locale);
+
+const slug = "same-prompt-three-more-engines";
+const k = (key: string) => t(`blog.posts.${slug}.${key}`);
+
+const title = `${k("title")} — Bloom Engine`;
+const description = k("excerpt");
+const repo = "https://github.com/Bloom-Engine/racer-experiment";
+const tree = `${repo}/tree/main`;
+const img = `/blog/${slug}`;
+const firstPost = localePath(locale, "/blog/one-racing-game-six-ways");
+---
+
+<Layout title={title} description={description} locale={locale} pathWithoutLocale={`/blog/${slug}`}>
+  <article class="post">
+    <header class="post-header">
+      <div class="container post-header-inner">
+        <a href={localePath(locale, "/blog")} class="back-link">{t("blog.back")}</a>
+        <div class="post-meta">
+          <span class="post-tag">{t("blog.tag.experiment")}</span>
+          <time datetime="2026-11-29">{k("dateLabel")}</time>
+          <span class="dot">&middot;</span>
+          <span>{k("author")}</span>
+        </div>
+        <h1>{k("title")}</h1>
+        <p class="lede">{k("lede")}</p>
+      </div>
+    </header>
+
+    <div class="container post-body">
+      <figure class="shots">
+        <div class="shot-trio">
+          <img src={`${img}/cpp-sdl3.jpg`} alt="The C++/SDL3 build mid-race: four cars into a corner, HUD with position 3/4 and minimap" loading="lazy" width="1000" height="563" />
+          <img src={`${img}/unity.jpg`} alt="The Unity build at 233 km/h on nitro, with three opponents ahead" loading="lazy" width="1000" height="563" />
+          <img src={`${img}/unreal.jpg`} alt="The Unreal build firing nitro: speed lines, exhaust flames, 229 km/h" loading="lazy" width="1000" height="563" />
+        </div>
+        <figcaption>Same prompt, same assets, same agent. Left to right: C++ on SDL3, Unity 6.3, Unreal Engine 5.7. Screenshots taken by each agent's own test runs.</figcaption>
+      </figure>
+
+      <h2>What this is, and what it is not</h2>
+      <p>
+        In <a href={firstPost}>the first post</a> we gave one spec for a small arcade racer to the same coding
+        agent and had it build the game with Three.js, Bloom and Bevy. Since then we have run the identical prompt
+        three more times on a Windows PC: in <strong>C++ on SDL3</strong>, in <strong>Unity 6.3</strong> and in
+        <strong>Unreal Engine 5.7</strong>.
+      </p>
+      <p>
+        One thing up front, because it changes how to read every number below. The point is not to optimize each
+        engine or framework down to its minimum. Nobody tuned a build setting, stripped a plugin or tried a second
+        run. We gave each stack the same prompt and let the LLM run. What comes out is what an agent produces with
+        that stack out of the box. A Unity or Unreal expert would ship something smaller and faster, and that is
+        not what we are measuring. <strong>This is more about the LLM than about the engines.</strong> How far does
+        the agent get on its own, how does it work with each tool, where does it lose time, and what does it cost?
+      </p>
+
+      <h2>The setup</h2>
+      <ul>
+        <li>
+          <strong>Same spec, same assets, same model.</strong> The three prompts carry the game spec and the
+          12-point Definition of Done of the Bevy prompt word for word. Only the engine section, the
+          language-specific quality-bar lines, the build metrics asked for and the friction-log name differ. The
+          model was Claude Opus 5.5 in Claude Code, and no human edited the code.
+        </li>
+        <li>
+          <strong>A different machine.</strong> A Windows 11 PC with an AMD Ryzen 5 7640HS, integrated Radeon 760M
+          graphics and 26 GB RAM. The first arms ran on an M1 Max Mac and an iPhone 16 Pro, so build times and
+          frame rates do not compare across the two posts.
+        </li>
+        <li>
+          <strong>Run as subagents, told not to ask.</strong> Each arm ran as a Claude Code subagent with its
+          prompt plus a short preface: work only in your own folder, don't look at the other arms, and record any
+          blocker instead of asking.
+        </li>
+        <li>
+          <strong>Everything is public</strong>, this time including the agents' full transcripts:
+          <a href={`${tree}/arms/f-cpp-sdl3`}>C++/SDL3</a>, <a href={`${tree}/arms/g-unity`}>Unity</a> and
+          <a href={`${tree}/arms/h-unreal`}>Unreal</a> in <a href={repo}>Bloom-Engine/racer-experiment</a>.
+        </li>
+      </ul>
+
+      <h2>All three finished, in about an hour, alone</h2>
+      <p>
+        Each arm reached a playable 3-lap race against three AI cars. It took <strong>63 minutes</strong> in
+        C++/SDL3, <strong>72</strong> in Unity and <strong>71</strong> in Unreal. Unreal's first attempt was stopped
+        by accident after 5.5 minutes and restarted from a clean folder; that attempt is not counted. The
+        transcripts contain exactly one message from outside each run: the task prompt. Unity also received one
+        automated notification that a background task had finished. No person stepped in.
+      </p>
+      <p>
+        That is partly the setup. The Mac arms ran as standalone sessions, and each of them got at least one
+        message from us mid-run, mostly a "continue" after we had interrupted it, or a note that we had unlocked an
+        iPhone. The Windows arms were
+        told to write blockers down instead of asking, and they never needed to.
+      </p>
+
+      <h2>The agent takes the text-shaped road through every engine</h2>
+      <p>
+        The most interesting pattern is how each agent dealt with tools that are built around a GUI:
+      </p>
+      <ul>
+        <li>
+          <strong>Unity:</strong> the agent never opened the editor. Scenes, prefabs, materials, the URP pipeline
+          asset and the player build all come from C# editor scripts run in batchmode.
+        </li>
+        <li>
+          <strong>Unreal:</strong> all game logic is C++, with no Blueprints, because Blueprints are binary files
+          the agent cannot write. The assets were imported by one headless editor Python script, and the map is
+          built at runtime.
+        </li>
+        <li>
+          <strong>C++/SDL3:</strong> the agent wrote most of the stack itself, including an OpenGL renderer with its
+          own loader for the ~60 GL functions it uses, an arcade vehicle model, an audio mixer and the HUD.
+        </li>
+      </ul>
+      <p>
+        Whatever an engine only offers through its editor UI, the agent routes around in code. That is worth
+        knowing if you build tools: for an agent, your headless and command-line paths are the product.
+      </p>
+
+      <h2>It tests its own work</h2>
+      <p>
+        Nobody asked for it, but every arm built a test mode into its own game. These modes inject real key and
+        touch events, drive the car with the AI as an autopilot, log pass or fail checks and save screenshots. The
+        Unity arm's final run logged 70 checks with zero failures. The Unreal arm re-ran every scenario on its
+        packaged Shipping build. The C++ arm ran a full race under AddressSanitizer with no reports. It also
+        recorded its own mixer output and measured the engine pitch against the RPM, with a correlation of 0.95.
+      </p>
+      <p>
+        Those tests caught real problems. The Unreal arm's wall test fired the car into the barriers ten times at
+        299 km/h, and Chaos's built-in continuous collision detection let it through in 1–2 of the 10 runs. The
+        agent's own test flagged it, a screenshot confirmed it, and the agent wrote its own per-frame wall sweep. That got it to 0 of 10 in every later
+        run.
+      </p>
+      <p>
+        The limits are the same as before. Multi-touch was tested with simulated touches, not a real screen.
+        No gamepad was connected, and nobody listened to the audio during the runs. A person played all three
+        builds afterwards, and they worked as they should.
+      </p>
+
+      <h2>Where the agent lost time</h2>
+      <p>
+        It was not API knowledge. All three agents checked APIs against the actual headers or package source before
+        writing code: SDL2-to-SDL3 renames, Unity 6's physics renames, Unreal 5.6/5.7 input and font API changes.
+        None of that cost an iteration. The time went to behaviour that is undocumented, especially when a tool
+        runs headless:
+      </p>
+      <ul>
+        <li>
+          <strong>Unreal:</strong> the glTF import crashed when run without the editor UI. A console variable
+          silently overrode the "don't touch the content browser" flag, and the code then asserted on a Slate UI
+          that did not exist. Fonts hit the same assertion. Imported glTF materials came out without parameters.
+          The agent's own estimate is that friction cost about 40 minutes of a roughly 75-minute run.
+        </li>
+        <li>
+          <strong>Unity:</strong> several URP settings look writable but are read-only from code, there is no public
+          way to create a complete URP renderer, and "Active Input Handling" has no scripting API. Windows paths
+          ignoring case meant Unity's <code>Assets/</code> folder and the read-only <code>assets/</code> folder
+          would have been the same folder, so the project moved into <code>game/</code>.
+        </li>
+        <li>
+          <strong>C++/SDL3:</strong> <code>SDL_MAIN_USE_CALLBACKS 0</code> still turns callbacks on, because SDL
+          checks it with <code>#ifdef</code>. CMake presets can't load the MSVC environment by themselves. The ASan
+          runtime DLL is only on the path inside a developer shell.
+        </li>
+      </ul>
+      <p>
+        The friction logs have 9 entries for C++/SDL3, 13 for Unity and 14 for Unreal, each with the agent's own
+        list of the five doc or API changes that would have helped most.
+      </p>
+
+      <h2>What it cost</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th></th><th>F: C++ / SDL3</th><th>G: Unity 6.3</th><th>H: Unreal 5.7</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Agent working time</th><td>1 h 03</td><td>1 h 12</td><td>1 h 11</td></tr>
+            <tr><th>Model calls</th><td>124</td><td>135</td><td>186</td></tr>
+            <tr><th>Input tokens</th><td>29.1M</td><td>32.3M</td><td>56.6M</td></tr>
+            <tr><th>Output tokens</th><td>218k</td><td>198k</td><td>268k</td></tr>
+            <tr><th>Clean build</th><td>38–40 s, dependencies included</td><td>105.1 s to a finished player</td><td>131.8 s full Shipping package incl. cook</td></tr>
+            <tr><th>One-line rebuild</th><td>2.2–2.4 s</td><td>15.1 s to a finished player</td><td>8.8 s editor module / 10.6 s Shipping exe</td></tr>
+            <tr><th>Windows build size</th><td>40.5 MB</td><td>152 MB</td><td>333.4 MiB</td></tr>
+            <tr><th>Uncapped fps, full race, 4 cars</th><td>~277 at 1920×1080</td><td>~445 at 1280×720</td><td>215.6 at 1920×1080</td></tr>
+            <tr><th>Friction-log entries</th><td>9</td><td>13</td><td>14</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        Untuned on purpose. For example, about 32 MiB of Unreal's package is machine-learning plugins
+        (NNE, DirectML, onnxruntime) that the engine enables by default and the game never uses. The agent noted
+        it and left it, and so did we. The C++ arm is small and quick to build partly because it is a library, not
+        an engine: a simpler renderer and no physics engine. Frame rates are on the PC's integrated GPU at the
+        resolution each arm reported; with a 60 fps cap the C++ and Unity arms measured 59.9 and 59.99 fps; the Unreal arm only measured uncapped.
+      </p>
+
+      <h2>All eight finished arms, from the LLM's side</h2>
+      <p>
+        Put the Windows arms next to the earlier ones and look only at the agent. That means how long it worked and
+        how much it read and wrote. Build times and frame rates are left out, because the machines differ.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Arm</th><th>Machine</th><th>Working time</th><th>Model calls</th><th>Input tokens</th><th>Output tokens</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>A1 Three.js, browser</th><td>Mac</td><td>33 min</td><td>62</td><td>12.0M</td><td>175k</td></tr>
+            <tr><th>A2 Three.js → native port</th><td>Mac + iPhone</td><td>2 h 38</td><td>165</td><td>36.3M</td><td>112k</td></tr>
+            <tr><th>B Bloom native</th><td>Mac + iPhone</td><td>1 h 13</td><td>186</td><td>61.7M</td><td>184k</td></tr>
+            <tr><th>C Three.js + Bloom hybrid</th><td>Mac + iPhone</td><td>2 h 12</td><td>138</td><td>37.4M</td><td>156k</td></tr>
+            <tr><th>E Bevy</th><td>Mac</td><td>2 h 25</td><td>163</td><td>≈44.2M</td><td>≈214k</td></tr>
+            <tr><th>F C++ / SDL3</th><td>Windows</td><td>1 h 03</td><td>124</td><td>29.1M</td><td>218k</td></tr>
+            <tr><th>G Unity 6.3</th><td>Windows</td><td>1 h 12</td><td>135</td><td>32.3M</td><td>198k</td></tr>
+            <tr><th>H Unreal 5.7</th><td>Windows</td><td>1 h 11</td><td>186</td><td>56.6M</td><td>268k</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        One pattern stands out. <strong>What the agent writes is fairly stable; what it reads is not.</strong>
+        Output ranges from 112k to 268k tokens, about 2.4× from smallest to largest. Input ranges from 12.0M to
+        61.7M, about 5×. Input grows with the number of turns and with how much code, documentation and engine
+        source the agent has to keep in context.
+      </p>
+      <p class="note">
+        Working time runs from the first prompt to the agent's last message before it was asked to log its effort,
+        minus time spent waiting for us; the Windows arms never waited. Token counts are summed per API call from
+        the transcripts. Arm D, the unfinished folio-2025 port, is left out. Arms A2, B and C also built for and ran on
+        an iPhone, and E built for iOS, which the Windows arms could not do, so working time does not compare
+        one-to-one either.
+      </p>
+
+      <h2>What this does not show</h2>
+      <ul>
+        <li><strong>One run per arm.</strong> A second run of the same prompt would make different choices.</li>
+        <li><strong>No phone numbers for F, G or H.</strong> The spec's ≥ 55 fps on an iPhone 12-class phone could not be measured: the PC had no Android SDK, NDK or JDK, and there was no Mac. Each arm's NOTES lists exactly what is missing.</li>
+        <li><strong>Different machines and setups.</strong> The Windows arms ran as subagents on a PC with a laptop-class CPU and integrated graphics. While F and H were starting, the Unity download and install was running on the same machine.</li>
+        <li><strong>It measures this model with these docs.</strong> A different model, or the same model with better docs, would move every number. That is exactly why we publish the prompts, logs and transcripts.</li>
+      </ul>
+      <p>
+        Clone <a href={repo}>the repository</a> and point your own agent at the same prompts. We would like to hear
+        what yours does differently.
+      </p>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .post-header {
+    padding: clamp(3rem, 6vw, 5rem) 0 2.5rem;
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(60rem 22rem at 15% -40%, rgba(76, 175, 80, 0.16), transparent 70%),
+      var(--bg-deep);
+  }
+  .post-header-inner > * { max-width: 820px; }
+  .back-link { display: inline-block; font-size: 0.875rem; font-weight: 700; color: var(--accent); margin-bottom: 1.5rem; }
+  .post-meta { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; font-size: 0.8125rem; color: var(--text-2); margin-bottom: 1rem; }
+  .post-tag { padding: 0.15rem 0.55rem; background: var(--accent-soft); color: var(--accent); border-radius: 999px; font-size: 0.6875rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+  .post-meta .dot { opacity: 0.5; }
+  .post-header h1 { font-size: clamp(2rem, 4vw, 2.875rem); margin-bottom: 1.25rem; line-height: 1.12; }
+  .lede { font-size: 1.1875rem; color: var(--text-2); line-height: 1.6; max-width: 640px; }
+  .post-body > * { max-width: 760px; }
+  .post-body { padding-top: 3rem; padding-bottom: 5rem; }
+  .post-body h2 { font-size: 1.375rem; margin: 2.5rem 0 0.75rem; }
+  .post-body p { color: var(--text); margin-bottom: 1.1rem; font-size: 1.0625rem; line-height: 1.75; }
+  .post-body ul { margin: 0 0 1.25rem 1.25rem; color: var(--text); }
+  .post-body li { margin-bottom: 0.6rem; line-height: 1.7; }
+  .post-body a { color: var(--accent); }
+  .post-body code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.875rem; }
+  .post-body strong { color: var(--text); }
+  .shots { margin: 0 0 2.5rem; }
+  .post-body > .shots { max-width: 1100px; }
+  .shot-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+  .shots img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line-strong); display: block; }
+  .shots figcaption { font-size: 0.875rem; color: var(--text-2); margin-top: 0.6rem; }
+  .table-wrap { overflow-x: auto; margin: 0.5rem 0 1rem; }
+  .post-body > .table-wrap { max-width: 900px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.875rem; min-width: 600px; }
+  th, td { padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  thead th { color: var(--text-2); font-weight: 700; border-bottom: 1px solid var(--line-strong); }
+  tbody th { color: var(--text-2); font-weight: 600; white-space: nowrap; }
+  td { color: var(--text); font-variant-numeric: tabular-nums; }
+  .note { font-size: 0.875rem !important; color: var(--text-2) !important; line-height: 1.6 !important; }
+  @media (max-width: 760px) {
+    .shot-trio { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .post-header h1 { font-size: 1.75rem; }
+    .lede { font-size: 1.0625rem; }
+  }
+</style>
