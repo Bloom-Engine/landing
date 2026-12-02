@@ -255,5 +255,15 @@
     "licence": "Engine licence",
     "race": "Agent working time for the native racer",
     "minutes": "73 min"
+  },
+  "templates": {
+    "title": "Game templates",
+    "intro": "Pick a game, open its source and give your coding agent a first change.",
+    "link": "Start from this game",
+    "clone": "Clone {repo}. {setup}",
+    "shooter": "Turn this arena shooter into a timed survival challenge.",
+    "racer": "Turn the circuit into a solo time trial with a best-lap clock.",
+    "chess": "Turn the board into a chess puzzle with a single winning move.",
+    "raceDesc": "An arcade racer with a three-lap circuit and rival cars."
   }
 }

@@ -240,5 +240,15 @@
     "licence": "Licence du moteur",
     "race": "Temps de travail de l’agent pour le jeu de course natif",
     "minutes": "73 min"
+  },
+  "templates": {
+    "title": "Modèles de jeux",
+    "intro": "Choisissez un jeu, ouvrez son code et confiez une première modification à votre agent.",
+    "link": "Partir de ce jeu",
+    "clone": "Clone {repo}. {setup}",
+    "shooter": "Transforme cette arène en épreuve de survie chronométrée.",
+    "racer": "Transforme le circuit en contre-la-montre avec un record au tour.",
+    "chess": "Transforme le plateau en problème d’échecs avec un seul coup gagnant.",
+    "raceDesc": "Une course d’arcade de trois tours face à des adversaires."
   }
 }

@@ -240,5 +240,15 @@
     "licence": "Licencia del motor",
     "race": "Tiempo de trabajo del agente para el juego de carreras nativo",
     "minutes": "73 min"
+  },
+  "templates": {
+    "title": "Plantillas de juegos",
+    "intro": "Elige un juego, abre su código y encarga a tu agente el primer cambio.",
+    "link": "Empezar con este juego",
+    "clone": "Clona {repo}. {setup}",
+    "shooter": "Convierte la arena en un desafío de supervivencia contrarreloj.",
+    "racer": "Convierte el circuito en una contrarreloj con récord de vuelta.",
+    "chess": "Convierte el tablero en un problema de ajedrez con una jugada ganadora.",
+    "raceDesc": "Un juego de carreras arcade de tres vueltas con coches rivales."
   }
 }

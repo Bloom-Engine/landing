@@ -240,5 +240,15 @@
     "licence": "Motor lisansı",
     "race": "Yerel yarış oyunu için ajanın çalışma süresi",
     "minutes": "73 dk."
+  },
+  "templates": {
+    "title": "Oyun şablonları",
+    "intro": "Bir oyun seçin, kaynak kodunu açın ve ilk değişikliği ajanınıza verin.",
+    "link": "Bu oyundan başlayın",
+    "clone": "{repo} deposunu klonla. {setup}",
+    "shooter": "Arenayı süreli bir hayatta kalma oyununa dönüştür.",
+    "racer": "Pisti en iyi turu kaydeden bir zamana karşı yarışa dönüştür.",
+    "chess": "Tahtayı tek kazandıran hamleli bir satranç bulmacasına dönüştür.",
+    "raceDesc": "Rakip araçlara karşı üç turluk bir arcade yarışı."
   }
 }

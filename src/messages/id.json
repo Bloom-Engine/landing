@@ -240,5 +240,15 @@
     "licence": "Lisensi engine",
     "race": "Waktu kerja agen untuk membuat game balap native",
     "minutes": "73 menit"
+  },
+  "templates": {
+    "title": "Templat game",
+    "intro": "Pilih game, buka kode sumbernya, lalu berikan tugas pertama kepada agen Anda.",
+    "link": "Mulai dari game ini",
+    "clone": "Klon {repo}. {setup}",
+    "shooter": "Ubah arena ini menjadi tantangan bertahan hidup berbatas waktu.",
+    "racer": "Ubah lintasan menjadi balapan solo dengan catatan waktu putaran terbaik.",
+    "chess": "Ubah papan menjadi teka-teki catur dengan satu langkah kemenangan.",
+    "raceDesc": "Balapan arcade tiga putaran melawan mobil lawan."
   }
 }

@@ -240,5 +240,15 @@
     "licence": "Giấy phép của engine",
     "race": "Thời gian tác nhân làm việc để tạo trò đua xe chạy native",
     "minutes": "73 phút"
+  },
+  "templates": {
+    "title": "Mẫu trò chơi",
+    "intro": "Chọn trò chơi, mở mã nguồn và giao thay đổi đầu tiên cho tác nhân lập trình.",
+    "link": "Bắt đầu từ trò chơi này",
+    "clone": "Sao chép kho {repo}. {setup}",
+    "shooter": "Biến đấu trường này thành thử thách sinh tồn tính giờ.",
+    "racer": "Biến đường đua thành cuộc đua tính giờ cá nhân có lưu kỷ lục vòng.",
+    "chess": "Biến bàn cờ thành câu đố có đúng một nước đi thắng.",
+    "raceDesc": "Trò đua xe arcade ba vòng với các xe đối thủ."
   }
 }

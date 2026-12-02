@@ -240,5 +240,15 @@
     "licence": "Engine-Lizenz",
     "race": "Arbeitszeit des Agenten für das native Rennspiel",
     "minutes": "73 Min."
+  },
+  "templates": {
+    "title": "Spielvorlagen",
+    "intro": "Wähle ein Spiel, öffne den Quellcode und gib deinem Coding-Agenten eine erste Aufgabe.",
+    "link": "Mit diesem Spiel starten",
+    "clone": "Klone {repo}. {setup}",
+    "shooter": "Mach aus dem Arena-Shooter eine Überlebensrunde auf Zeit.",
+    "racer": "Mach aus der Rennstrecke ein Zeitfahren mit Bestzeit.",
+    "chess": "Mach aus dem Brett ein Schachrätsel mit einem Gewinnzug.",
+    "raceDesc": "Ein Arcade-Rennen über drei Runden gegen andere Autos."
   }
 }
