@@ -32,11 +32,32 @@ Add `/templates` and its 12 localized routes using the showcase card styles. Lin
 | [Bloom native racer](https://github.com/Bloom-Engine/racer-experiment/tree/main/arms/b-bloom-native) | Turn the race into a solo time trial. | Clone the experiment and work in the native arm with its shared assets. |
 | [tuichess](https://github.com/skelpo/chess/tree/main/web3d/bloom) | Turn the board into a chess puzzle game. | The Bloom build documents sibling engine, web and three repos. |
 
-For both phases, write English first and add every new or changed UI string, prompt, metadata field, accessibility label and copy state to all 13 catalogs. Flag all 12 translations for native-speaker review in each phase's commit. Update the docs check that currently requires “nine” in the hero to verify the platform proof instead. Check key parity without English fallback, run `npm test`, and verify generated links, clipboard content, keyboard operation and narrow layouts. One local commit per implementation phase. No deployment.
+The showcase already renders store links from each game's record. Check them against the live listings, fill missing badges where verified, and add “Start from this game” on cards with a matching template. Link directly to that template in the visitor's language.
+
+## Phase 3 — Machine-readable site
+
+- At build time, enumerate canonical HTML pages for `/sitemap.xml`, group their actual language variants with reciprocal hreflang, and point `/robots.txt` at the sitemap. English-only docs and legal pages get their actual canonical entries.
+- Generate Markdown from the rendered main content of each docs and landing page, including later additions. Preserve headings, code fences, tables and links. Serve the literal `.md` paths with the same locale semantics as HTML. Generate `/llms.txt` as a short index and `/llms-full.txt` from the complete docs in source order. Test that changes to the docs appear in both the Markdown and the full text after a build.
+- Add localized `/for-agents` pages covering the engine, licence, tested install steps, targets and graphics APIs, versioned module list, templates and docs. Reuse the layout's canonical and Open Graph hooks, supply page-specific share images, add SoftwareApplication data for Bloom and derive FAQPage data from each page's visible, localized FAQ.
+
+## Phase 4 — Search landing pages
+
+- Build `/threejs-native`, `/typescript-game-engine`, `/apple-watch-game-engine` and `/raylib-typescript` with real code samples, current limitations and a short FAQ. Use the native racer's measured port, the released TypeScript API, the Watch draw loop and Bloom's raylib-inspired API respectively. Link the source beside each example. [Three.js integration and limits](https://github.com/Bloom-Engine/three#limits) · [Watch target](https://github.com/Bloom-Engine/engine/blob/main/docs/watchos-target.md) · [Relationship to raylib](https://github.com/Bloom-Engine/engine#how-bloom-relates-to-raylib)
+- Build `/compare/godot`, `/compare/summer-engine` and `/compare/threejs-webview`. Each gets a real example, current status, FAQ, and a table of language, licence, targets, agent workflow and pricing. Date and source each comparison from the projects' own documentation, and explain when the other option is the better choice. For the WebView comparison, use Three.js in Tauri as a named example so the wrapper's platforms and terms are explicit. Link all seven localized pages from the footer. [Godot documentation](https://docs.godotengine.org/en/stable/about/faq.html) · [Summer Engine source status](https://www.summerengine.com/source-status) · [Summer pricing](https://www.summerengine.com/pricing) · [Three.js](https://threejs.org/) · [Tauri](https://v2.tauri.app/)
+
+## Phase 5 — Community and signup
+
+Add a Discord invite and email signup to the footer and final homepage CTA, using localized placeholders until Ralph supplies the destinations. In the placeholder state, make their availability clear and keep submission disabled.
+
+## Verification and delivery
+
+Before Phase 1, record a local production-build Lighthouse baseline. In every phase, write English first, translate all new or changed strings in all 13 catalogs (including prompts, metadata and accessibility labels), and flag the 12 translations for review. In Phase 1, move the docs check that requires “nine” in the hero to the platform proof. Check key parity without fallback and run `npm test` before each phase commit.
+
+At finish, serve the production build locally, request every new localized route and Markdown counterpart, and validate the discovery files, hreflang, structured data and share images. Run a link and fragment checker, test clipboard and keyboard behavior and narrow layouts, and repeat homepage Lighthouse under the baseline conditions. Fix regressions and record outcomes, skips, reasons and outstanding items here. One local commit per implementation phase. No deployment.
 
 ## Needs Ralph
 
-- The brief ends mid-sentence after “list the others as candidates under ‘Needs…’”. Supply the rest of Phase 2 and any later phases, including intended discovery-file changes.
+- For live community signup, supply the Discord invite URL and the email provider, audience/list and public form endpoint. Placeholders are in scope for Phase 5.
 - Supply a documented Steam release or publishing path before mentioning Steam in the hero. An engine-specific starter command and MCP endpoint would also need public sources. The proposed prompt uses manual Bloom setup.
 - Bloom Jump has public source, but its README reserves all rights. Confirm remix terms before featuring it with a clone-and-adapt prompt. Bloom Garden also has public source and needs a verified build, screenshot and reuse terms. [Jump credits](https://github.com/Bloom-Engine/jump#-credits--license) · [Garden](https://github.com/Bloom-Engine/garden)
 - Candidate templates awaiting public game-source links: Chesslings, Jonah: The Deep, Mills Nine Men's Morris, Jade Garden Mahjong and Orakel: Card Prophecy.
