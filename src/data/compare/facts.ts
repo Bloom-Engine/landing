@@ -69,17 +69,17 @@ export const products: Product[] = [
   {id:"threejs", name:"Three.js", alternative:"threejs-native-app", race:"apple", refs:["three","bridge","firstPost","wrapper","context","webkit"], facts:{
     language:value("JavaScript / TypeScript","three","firstPost"), licence:value("MIT","threeRelease"), version:value("r187 (0.187.0)","threeRelease"),
     editor:value("Three.js Editor","threeEditor"), platform:copy("webTargets","three"), render:value("WebGL / WebGPU","three"),
-    physics:copy("threePhysics","rapier"), flow:copy("external","firstPost"), price:copy("priceNoFee","threeRelease"), mobile:copy("wrap","wrapper"),
+    physics:copy("threePhysics","rapier"), flow:copy("external","firstPost"), price:copy("priceNoFee","threeRelease"), mobile:copy("threeMobile","wrapper","bridge"),
   }},
   {id:"phaser", name:"Phaser", alternative:"phaser-native-mobile", refs:["phaser","phaserSite","phaserPrice","capacitor"], facts:{
     language:value("JavaScript / TypeScript","phaser"), licence:value("MIT","phaser"), version:value("4.2.1","phaserRelease"),
-    editor:copy("phaserEditor","phaserEditor"), platform:copy("webTargets","phaser"), render:value("WebGL / Canvas","phaser"),
+    editor:copy("phaserEditor","phaserEditor","phaserPrice"), platform:copy("webTargets","phaser"), render:value("WebGL / Canvas","phaser"),
     physics:value("Arcade / Matter.js","phaser"), flow:value("npm create @phaserjs/game@latest · MCP","phaser","phaserPrice"),
     price:copy("freeEditorPaid","phaserPrice","phaser"), mobile:copy("wrap","capacitor"),
   }},
   {id:"godot", name:"Godot", alternative:"godot-typescript", refs:["godot","godotLicense","console","godotCli"], facts:{
     language:value("GDScript · C# · C++","godot"), licence:value("MIT","godotLicense"), version:value("4.7.2","godot","godotRelease"),
-    editor:value("Godot Editor","godot"), platform:copy("consoleTargets","godot","console"), render:value("Forward+ · Mobile · Compatibility","godotRender"),
+    editor:value("Godot Editor","godot"), platform:copy("godotTargets","godot","console"), render:value("Forward+ · Mobile · Compatibility","godotRender"),
     physics:value("Jolt (3D)","godotJolt"), flow:value("godot --headless","godotCli"), price:copy("priceNoFee","godotLicense"), mobile:copy("native","godot"),
   }},
   {id:"raylib", name:"raylib", alternative:"raylib-typescript", refs:["raylib","raySite","engine"], facts:{
@@ -95,7 +95,7 @@ export const products: Product[] = [
   {id:"bevy", name:"Bevy", race:"apple", refs:["bevy","bevyRelease","bevyEditor","firstPost"], facts:{
     language:value("Rust","bevy"), licence:value("MIT / Apache-2.0","bevyRelease"), version:value("0.20.1","bevyRelease"),
     editor:copy("bevyEditor","bevyEditor"), platform:value("Windows · macOS · Linux · Web · iOS · Android","bevy"), render:value("wgpu · 2D / 3D","bevy","bevyRelease"),
-    physics:value("avian3d","firstPost"), flow:value("Cargo · Rust ECS","bevyRelease","firstPost"), price:copy("priceNoFee","bevyRelease"), mobile:copy("native","bevy"),
+    physics:copy("bevyPhysics","firstPost"), flow:value("Cargo · Rust ECS","bevyRelease","firstPost"), price:copy("priceNoFee","bevyRelease"), mobile:copy("native","bevy"),
   }},
   {id:"unity", name:"Unity", race:"windows", refs:["unityPrice","unityLicense","unityPlatforms","secondPost"], facts:{
     language:value("C#","secondPost"), licence:copy("proprietary","unityLicense"), version:value("6000.6.11f1","unityRelease"),
@@ -113,5 +113,25 @@ export const products: Product[] = [
     editor:copy("code","sdl","secondPost"), platform:value("Windows · macOS · Linux · iOS · Android · Emscripten","sdlPlatforms"),
     render:value("SDL_Renderer / SDL_GPU · OpenGL","sdl","secondPost"), physics:copy("sdlPhysics","secondPost"), flow:copy("external","secondPost"),
     price:copy("priceNoFee","sdl"), mobile:copy("native","sdlPlatforms"),
+  }},
+  {id:"babylonjs", name:"Babylon.js", compact:true, refs:["babylon","babylonNews","babylonNative","babylonInspect","babylonAgent"], facts:{
+    language:value("JavaScript / TypeScript","babylon","babylonNative"), licence:value("Apache-2.0","babylonRelease"), version:value("9.38.1","babylonRelease"),
+    editor:value("Inspector","babylonInspect"), platform:value("Web · Babylon Native (Windows, macOS, iOS, Android, Linux)","babylonNative","babylon"),
+    render:value("WebGPU / WebGL","babylonNews","babylon"), physics:value("Havok","havok"), flow:copy("babFlow","babylonAgent","babylon"),
+    price:copy("priceNoFee","babylonRelease"), mobile:copy("host","babylonNative"),
+  }},
+  {id:"playcanvas", name:"PlayCanvas", compact:true, refs:["play","playPrice","playMobile","playAgent"], facts:{
+    language:value("JavaScript / TypeScript","play"), licence:value("MIT","playRelease"), version:value("2.24.3","playRelease"),
+    editor:value("PlayCanvas Editor","playPrice"), platform:copy("webTargets","play"), render:value("WebGPU / WebGL2","play"),
+    physics:value("Ammo.js","play"), flow:value("PlayCanvas Editor MCP","playAgent"), price:copy("playPrice","playPrice"), mobile:copy("wrap","playMobile"),
+  }},
+  {id:"defold", name:"Defold", compact:true, refs:["defold","defLicense","defConsole","defAgent"], facts:{
+    language:value("Lua","defold"), licence:copy("sourceAvailable","defLicense"), version:value("1.14.1","defRelease"),
+    editor:value("Defold Editor","defold"), platform:copy("consoleTargets","defold","defConsole"), render:value("2D / 3D","defold"),
+    physics:value("Box2D / Bullet","defold"), flow:copy("defFlow","defAgent"), price:copy("priceNoFee","defLicense","defold"), mobile:copy("native","defold"),
+  }},
+  {id:"rosebud", name:"Rosebud", compact:true, refs:["rose","rosePrice","roseTerms"], facts:{
+    licence:copy("roseLicense","roseTerms"), editor:copy("managed","rose","rosePrice"),
+    platform:copy("rosePlatforms","rose","rosePrice"), flow:copy("roseFlow","rose"), price:copy("rosePrice","rosePrice"), mobile:copy("browser","rose"),
   }},
 ];

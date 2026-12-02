@@ -1,5 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { comparisonText } from "../data/compare/routes";
+import { bloomFacts, sources } from "../data/compare/facts";
 import { guideTitle, sourceUrl } from "../data/guides";
 import { platforms } from "../data/engine";
 import { localePath, tFor, type Locale } from "../i18n/ui";
@@ -9,7 +11,7 @@ const { guide, locale } = Astro.props;
 const t = tFor(locale);
 const msg = (field: string) => t(guide.key + "." + field);
 const heading = guideTitle(guide, t);
-const exampleSources = guide.other ? [["Bloom Engine", "https://github.com/Bloom-Engine/engine"], ...guide.sources] : guide.sources;
+const exampleSources = guide.other ? [["Bloom Engine", "https://github.com/Bloom-Engine/engine"], ["Bloom World Editor", sources.world], ...guide.sources] : guide.sources;
 const comparisonLinks: Record<string, [string, string]> = {
   threeNative: ["/alternatives/threejs-native-app", "compare.threejs.alt.title"],
   rayGame: ["/alternatives/raylib-typescript", "compare.raylib.alt.title"],
@@ -44,6 +46,7 @@ const labels = ["guides.language", "start.licence", "home.proof.targetPlatforms"
       <pre><code>{guide.sample}</code></pre>
     </div>
     <h2>{t("guides.now")}</h2><p>{msg("status")}</p>
+    {guide.other && <p>{comparisonText(t, "currentBloom").replace("{version}", bloomFacts.version!.value)}</p>}
     {guide.other && <><h2>{t("guides.better").replace("{other}", guide.other)}</h2><p>{msg("fit")}</p></>}
     <h2>{t("guides.faq")}</h2><h3>{question}</h3><p>{answer}</p>
     {related && <p><a href={localePath(locale, related[0])}>{t(related[1]).replace("{name}", "Three.js")}</a></p>}

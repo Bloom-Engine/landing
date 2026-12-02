@@ -17,6 +17,9 @@
 .compare-sources li { break-inside: avoid; margin-bottom: .35rem; }
 .compare-bar { display: block; width: var(--bar); background: var(--accent); height: .3rem; margin-top: .3rem; border-radius: .2rem; }
 @media (max-width: 48rem) {
+  .compare-facts-table { table-layout: fixed; overflow-wrap: anywhere; }
+  .compare-facts-table thead th:first-child { width: 25%; }
+  .compare-hub-table tr > :first-child { position: sticky; inset-inline-start: 0; background: var(--bg); }
   .compare-pair { grid-template-columns: minmax(0,1fr); gap: .25rem; }
   .compare-sources { columns: 1; }
   .comparison th, .comparison td { padding: .5rem; }

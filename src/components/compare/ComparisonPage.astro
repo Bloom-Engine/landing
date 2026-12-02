@@ -2,7 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import References from "./References.astro";
 import { checked, bloomFacts, fields, sources, products, type Field } from "../../data/compare/facts";
-import { comparisonTitle, comparisonRoutes, factText, fieldLabels, type ComparisonRoute } from "../../data/compare/routes";
+import { comparisonText, comparisonTitle, comparisonRoutes, factText, fieldLabels, type ComparisonRoute } from "../../data/compare/routes";
 import { samples, bloomSample } from "../../data/compare/samples";
 import { type Locale, localePath, tFor } from "../../i18n/ui";
 import Experiment from "./Experiment.astro";
@@ -11,14 +11,18 @@ import "./comparison.css";
 interface Props { page: ComparisonRoute; locale: Locale }
 const {page, locale} = Astro.props;
 const t = tFor(locale);
-const msg = (key: string) => t("compare." + key);
+const msg = (key: string) => comparisonText(t, key);
 const {product, alternative} = page;
 const own = (key: string) => msg(product!.id + "." + key);
 const title = comparisonTitle(t, page);
 const bloomLimits = msg("currentBloom").replace("{version}", bloomFacts.version!.value);
 const intro = !product ? msg("intro") : alternative ? own("alt.intro") : product.compact ? undefined : own("verdict");
+const hasExperimentVerdict = product?.race === "windows" || product?.id === "bevy";
 const bloomRefs = ["engine", "bloomRelease", "world", "watch"];
 const specificRefs = product?.refs ?? [];
+const verdictRefs = product ? [specificRefs[0], "engine"] : [];
+if (product?.id === "threejs") verdictRefs.push("firstPost", "bridge");
+if (product?.id === "godot") verdictRefs.push("console", "watch");
 const listed = product ? [product] : products;
 const allRefs = [...new Set([...bloomRefs, ...Object.values(bloomFacts).flatMap(f => f.refs),
   ...listed.flatMap(p => [...p.refs, ...Object.values(p.facts).flatMap(f => f.refs)])])];
@@ -35,9 +39,9 @@ const faq = {"@context":"https://schema.org","@type":"FAQPage",mainEntity:questi
   "@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a},
 }))};
 const hubFields: Field[] = ["language","licence","editor","mobile","flow","price"];
-const choices = product ? [{name:"Bloom", text:own("bloom"), refs:bloomRefs}, {name:product.name, text:own("other"), refs:specificRefs}] : [];
+const choices = product ? [{name:"Bloom", text:own("bloom"), refs:[...bloomRefs, ...(product.race === "apple" ? ["firstPost"] : [])]}, {name:product.name, text:own("other"), refs:specificRefs}] : [];
 const related = comparisonRoutes.filter(r => r.product === product && r.path !== page.path);
-const dataRows = fields.filter(f => f !== "mobile" && product?.facts[f]);
+const dataRows = fields.filter(f => f !== "mobile");
 const sample = product && samples[product.id];
 const sourceName = (url: string) => url.startsWith("/") ? url : new URL(url).hostname.replace(/^www\./, "") + " " + decodeURI(new URL(url).pathname).replace(/\/$/, "");
 ---
@@ -46,9 +50,8 @@ const sourceName = (url: string) => url.startsWith("/") ? url : new URL(url).hos
   <section class="page-hero"><div class="container">
     {product && <a class="comparison-back" href={local("/compare")}>{msg("hub")}</a>}
     <h1>{title}</h1>
-    {product && (product.race === "windows" || product.id === "bevy") &&
-      <Experiment locale={locale} product={product} lead />}
-    {intro && <p class="page-desc">{intro}{product && <References locale={locale} refs={[...specificRefs, "engine"]} list={allRefs}/>}</p>}
+    {hasExperimentVerdict && <Experiment locale={locale} product={product} verdict={intro}><References locale={locale} refs={verdictRefs} list={allRefs}/></Experiment>}
+    {intro && !hasExperimentVerdict && <p class="page-desc">{intro}{product && <References locale={locale} refs={verdictRefs} list={allRefs}/>}</p>}
   </div></section>
   <article class="container comparison">
     <p class="compare-date">{msg("checked")} <time datetime={checked}>{date}</time></p>
@@ -63,7 +66,7 @@ const sourceName = (url: string) => url.startsWith("/") ? url : new URL(url).hos
       <h2>{msg("guide")}</h2><ul>{comparisonRoutes.filter(p => p.alternative).map(p => <li><a href={local(p.path)}>{comparisonTitle(t,p)}</a></li>)}</ul>
       <h2>{msg("limits")}</h2><p>{bloomLimits}<References locale={locale} refs={bloomRefs} list={allRefs}/></p>
     </> : <>
-      <div class="compare-scroll" tabindex="0" role="region" aria-label={msg("facts")}><table>
+      <div class="compare-scroll" tabindex="0" role="region" aria-label={msg("facts")}><table class="compare-facts-table">
         <thead><tr><th scope="col">{msg("fact")}</th><th scope="col">Bloom Engine</th><th scope="col">{product.name}</th></tr></thead>
         <tbody>{dataRows.map(key => <tr><th scope="row">{t(fieldLabels[key])}</th>{[bloomFacts[key], product.facts[key]].map(f => <td>
           {factText(t,f)}{f && <References locale={locale} refs={f.refs} list={allRefs}/>}
@@ -81,10 +84,11 @@ const sourceName = (url: string) => url.startsWith("/") ? url : new URL(url).hos
             {name:"Bloom Engine", code:bloomSample, file:"main.ts", setup:msg("bloomSetup"), refs:bloomRefs},
             {name:product.name, ...sample, setup:own("setup"), refs:specificRefs},
           ].map(s => <section><h3>{s.name}</h3><p>{s.setup}<References locale={locale} refs={s.refs} list={allRefs}/></p>
+            {product.id === "threejs" && s.name === product.name && <p>{msg("spriteBridge")}<References locale={locale} refs={["bridge"]} list={allRefs}/></p>}
             <div class="code-window"><div class="code-header"><span class="code-title">{s.file}</span></div><pre><code>{s.code}</code></pre></div>
           </section>)}</div></>}
         <div class="compare-pair">{choices.map(c => <section><h2>{choose(c.name)}</h2><p>{c.text}<References locale={locale} refs={c.refs} list={allRefs}/></p></section>)}</div>
-        <h2>{msg("migration")}</h2><p>{own("migrate")}<References locale={locale} refs={[...specificRefs,"engine"]} list={allRefs}/></p>
+        <h2>{msg("migration")}</h2><p>{own(alternative ? "alt.migrate" : "migrate")}<References locale={locale} refs={[...specificRefs,"engine"]} list={allRefs}/></p>
         <h2>{msg("faq")}</h2>{questions.map(({q,a,refs}) => <section><h3>{q}</h3><p>{a}<References locale={locale} refs={refs} list={allRefs}/></p></section>)}
         {related.length > 0 && <p><a href={local(related[0].path)}>{comparisonTitle(t, related[0])}</a></p>}
       </>}
