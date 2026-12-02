@@ -1,0 +1,23 @@
+.comparison { padding-block: 1.5rem var(--section-y); }
+.comparison h2 { margin: 2.5rem 0 .85rem; }
+.comparison h3 { margin: 1.4rem 0 .5rem; }
+.comparison p { max-width: 76ch; margin: .6rem 0; color: var(--text-2); }
+.comparison-back { display: inline-block; margin-bottom: 1rem; }
+.comparison .compare-date { margin-bottom: 1rem; }
+.compare-scroll { width: 100%; overflow-x: auto; }
+.comparison table { width: 100%; border-collapse: collapse; }
+.compare-hub-table { min-width: 62rem; }
+.comparison th, .comparison td { text-align: start; vertical-align: top; border-bottom: 1px solid var(--line-strong); padding: .65rem; }
+.comparison thead th { color: var(--text); }
+.compare-pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem; }
+.compare-pair pre { overflow-x: auto; padding: 1rem; font-size: .86rem; }
+.compare-pair .code-window { margin: 1rem 0; }
+.comparison ul, .comparison ol { padding-inline-start: 1.5rem; }
+.compare-sources { overflow-wrap: anywhere; font-size: .92rem; columns: 2; column-gap: 3rem; }
+.compare-sources li { break-inside: avoid; margin-bottom: .35rem; }
+.compare-bar { display: block; width: var(--bar); background: var(--accent); height: .3rem; margin-top: .3rem; border-radius: .2rem; }
+@media (max-width: 48rem) {
+  .compare-pair { grid-template-columns: minmax(0,1fr); gap: .25rem; }
+  .compare-sources { columns: 1; }
+  .comparison th, .comparison td { padding: .5rem; }
+}

@@ -1,0 +1,14 @@
+---
+import { checked, sources } from "../../data/compare/facts";
+import { type Locale, localePath, tFor } from "../../i18n/ui";
+interface Props { refs: string[]; list: string[]; locale: Locale }
+const {refs, list, locale} = Astro.props;
+const t = tFor(locale);
+---
+<sup>{[...new Set(refs)].map(key => {
+  const num = String(list.indexOf(key) + 1);
+  const href = sources[key];
+  const label = t("compare.sourceLabel").replace("{number}", num) + " · " + t("compare.checked") + " " + checked;
+  return <a href={href.startsWith("/") ? localePath(locale, href) : href} aria-label={label} title={label}>[{num}]</a>;
+})}</sup>
+<style>sup { white-space: normal; font-size: .72em; margin-inline-start: .2em; } a { padding-inline: .12em; }</style>

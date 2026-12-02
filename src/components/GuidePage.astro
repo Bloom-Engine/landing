@@ -1,0 +1,66 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { guideTitle, sourceUrl } from "../data/guides";
+import { platforms } from "../data/engine";
+import { localePath, tFor, type Locale } from "../i18n/ui";
+
+interface Props { guide: import("../data/guides").Guide; locale: Locale }
+const { guide, locale } = Astro.props;
+const t = tFor(locale);
+const msg = (field: string) => t(guide.key + "." + field);
+const heading = guideTitle(guide, t);
+const exampleSources = guide.other ? [["Bloom Engine", "https://github.com/Bloom-Engine/engine"], ...guide.sources] : guide.sources;
+const comparisonLinks: Record<string, [string, string]> = {
+  threeNative: ["/alternatives/threejs-native-app", "compare.threejs.alt.title"],
+  rayGame: ["/alternatives/raylib-typescript", "compare.raylib.alt.title"],
+  webviewGuide: ["/compare/threejs", "compare.comparison"],
+};
+const related = comparisonLinks[guide.key];
+const question = msg("question");
+const answer = msg("answer");
+const faq = {
+  "@context": "https://schema.org", "@type": "FAQPage",
+  mainEntity: [{ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } }],
+};
+const comparisonRows: Record<string, string[]> = {
+  webviewGuide: ["JavaScript / TypeScript · Rust (Tauri)", "Three.js: MIT · Tauri: MIT / Apache-2.0", "Windows · macOS · Linux · Android · iOS", msg("flow"), t("guides.free")],
+};
+const comparison = guide.other ? comparisonRows[guide.key] : undefined;
+const bloom = ["TypeScript", "MIT", platforms.map((p) => p.name).join(" · "), t("guides.bloomFlow"), t("guides.free")];
+const labels = ["guides.language", "start.licence", "home.proof.targetPlatforms", "guides.workflow", "guides.pricing"];
+---
+<Layout locale={locale} title={heading + " — Bloom Engine"} description={msg("intro")} pathWithoutLocale={guide.path}>
+  <script type="application/ld+json" set:html={JSON.stringify(faq).replaceAll("<", "\\u003c")} />
+  <section class="page-hero"><div class="container">
+    <h1>{heading}</h1><p class="page-desc">{msg("intro")}</p>
+  </div></section>
+  <article class="container guide">
+    {comparison && <div class="table-wrap"><table>
+      <thead><tr><td></td><th scope="col">Bloom Engine</th><th scope="col">{guide.other}</th></tr></thead>
+      <tbody>{labels.map((label, i) => <tr><th scope="row">{t(label)}</th><td>{bloom[i]}</td><td>{comparison[i]}</td></tr>)}</tbody>
+    </table></div>}
+    <div class="code-window">
+      <div class="code-header"><span class="code-title">{guide.filename}</span></div>
+      <pre><code>{guide.sample}</code></pre>
+    </div>
+    <h2>{t("guides.now")}</h2><p>{msg("status")}</p>
+    {guide.other && <><h2>{t("guides.better").replace("{other}", guide.other)}</h2><p>{msg("fit")}</p></>}
+    <h2>{t("guides.faq")}</h2><h3>{question}</h3><p>{answer}</p>
+    {related && <p><a href={localePath(locale, related[0])}>{t(related[1]).replace("{name}", "Three.js")}</a></p>}
+    <h2>{t("guides.sources")}</h2>
+    <ul>{exampleSources.map(([name, url]) => <li><a href={sourceUrl(locale, url)}>{name}</a></li>)}</ul>
+    {guide.other && <time datetime="2026-12-02">{new Intl.DateTimeFormat(locale, {dateStyle:"long", timeZone:"UTC"}).format(new Date("2026-12-02"))}</time>}
+  </article>
+</Layout>
+<style>
+  .guide { max-width: 52rem; padding-block: 2rem var(--section-y); }
+  h2 { margin: 2.5rem 0 1rem; }
+  p, time { color: var(--text-2); }
+  h3 { margin-bottom: .4rem; }
+  ul { padding-inline-start: 1.25rem; }
+  time { display: block; margin-top: 1rem; }
+  pre { padding: 1.2rem; overflow-x: auto; }
+  .table-wrap { overflow-x: auto; margin-bottom: 2rem; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: .65rem; border-bottom: 1px solid var(--line-strong); text-align: start; vertical-align: top; }
+</style>

@@ -4,10 +4,8 @@ const engine = "https://github.com/Bloom-Engine/engine";
 const bridge = "https://github.com/Bloom-Engine/three";
 const docs = "/docs#quick-start";
 const originalRace = "/blog/one-racing-game-six-ways";
-const godot = "https://docs.godotengine.org/en/stable";
-const summer = "https://www.summerengine.com";
 
-interface Guide {
+export interface Guide {
   path: string;
   key: string;
   sample: string;
@@ -71,21 +69,6 @@ while (!windowShouldClose()) {
 }
 closeWindow();`,
     sources: [["Bloom API", engine + "#how-bloom-relates-to-raylib"], ["raylib", "https://www.raylib.com/cheatsheet/cheatsheet.html"]],
-  },
-  {
-    path: "/compare/godot", key: "godotGuide", other: "Godot", filename: "Godot CLI",
-    sample: "godot --headless --path . --import\ngodot --headless --path . --quit-after 60",
-    sources: [["Godot FAQ", godot + "/about/faq.html"], ["Godot CLI", godot + "/tutorials/editor/command_line_tutorial.html"], ["Godot Export", godot + "/tutorials/export/index.html"]],
-  },
-  {
-    path: "/compare/summer-engine", key: "summerGuide", other: "Summer Engine", filename: "GDScript",
-    sample: `extends Node2D
-
-@export var speed := 120.0
-
-func _process(delta: float) -> void:
-    position.x += speed * delta`,
-    sources: [["Summer Engine", summer + "/for-ai"], ["Summer MCP", "https://github.com/SummerEngine/summer"], ["Summer · $", summer + "/pricing"], ["Summer · ©", summer + "/source-status"]],
   },
   {
     path: "/compare/threejs-webview", key: "webviewGuide", other: "Three.js + Tauri", filename: "Three.js",

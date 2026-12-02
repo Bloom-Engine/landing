@@ -1,0 +1,59 @@
+---
+import { checked, firstPost, secondPost, experiment, type Product } from "../../data/compare/facts";
+import { localePath, tFor, type Locale } from "../../i18n/ui";
+
+interface Props { locale: Locale; product?: Product; lead?: boolean }
+const { locale, product, lead = false } = Astro.props;
+const t = tFor(locale);
+const msg = (key: string) => t("compare." + key);
+interface Arm { id: string; name: string; minutes: number; input: number; output: number; mac?: number; ios?: number; win?: number; approx?: boolean }
+const apple: Arm[] = [
+  {id:"web",name:msg("webArm"),minutes:33,input:12.0,output:175},
+  {id:"port",name:msg("portArm"),minutes:158,input:36.3,output:112,mac:94,ios:103},
+  {id:"bloom",name:msg("bloomArm"),minutes:73,input:61.7,output:184,mac:71,ios:76},
+  {id:"hybrid",name:msg("hybridArm"),minutes:132,input:37.4,output:156,ios:107},
+  {id:"bevy",name:"Bevy 0.20.1",minutes:145,input:44.2,output:214,mac:131,ios:130,approx:true},
+];
+const windows: Arm[] = [
+  {id:"cpp-sdl3",name:"C++/SDL3",minutes:63,input:29.1,output:218,win:40.5},
+  {id:"unity",name:"Unity 6.3",minutes:72,input:32.3,output:198,win:152},
+  {id:"unreal",name:"Unreal 5.7",minutes:71,input:56.6,output:268,win:333.4},
+];
+const groups = [
+  { id:"apple", arms:apple, title:msg("appleLabel"), post:firstPost },
+  { id:"windows", arms:windows, title:msg("windowsLabel"), post:secondPost },
+].filter(g => !product || g.id === product.race);
+const number = (n: number) => new Intl.NumberFormat(locale).format(n);
+const duration = (minutes: number) => new Intl.NumberFormat(locale,{style:"unit",unit:"minute",unitDisplay:"short"}).format(minutes);
+const size = (n: number | undefined, unit = "MB") => n === undefined ? "—" : number(n) + " " + unit;
+const tokens = (n: number, approximate = false) => (approximate ? "≈" : "") + new Intl.NumberFormat(locale,{notation:"compact",maximumFractionDigits:2}).format(n);
+const selected = windows.find(a => a.id === product?.id);
+const headline = selected ? msg("windowsResult").replace("{name}",selected.name).replace("{minutes}",duration(selected.minutes))
+  .replace("{size}",size(selected.win,selected.id === "unreal" ? "MiB":"MB")) : msg("bevyResult");
+---
+{groups.map(g => <section class="race-group">
+  {lead ? <p class="page-desc">{headline} {g.id === "windows" && msg("groupNote")}</p> : <h3>{g.title}</h3>}
+  <p>{msg("methods")} {msg(g.id)}</p>
+  {!lead && <>
+    <div class="compare-scroll" tabindex="0" role="region" aria-label={g.title}><table>
+      <thead><tr><th scope="col">{msg("engine")}</th><th scope="col">{msg("time")}</th>
+        {g.id === "windows" ? <th scope="col">{msg("win")}</th> : <><th scope="col">{msg("mac")}</th><th scope="col">{msg("ios")}</th></>}
+        <th scope="col">{msg("input")}</th><th scope="col">{msg("output")}</th></tr></thead>
+      <tbody>{g.arms.filter(a => product?.id !== "bevy" || ["bloom","bevy"].includes(a.id)).map(a => <tr>
+        <th scope="row">{a.name}</th>
+        <td>{duration(a.minutes)}<span aria-hidden="true" class="compare-bar" style={`--bar:${100*a.minutes/Math.max(...g.arms.map(arm=>arm.minutes))}%`}></span></td>
+        {g.id === "windows" ? <td>{size(a.win,a.id==="unreal"?"MiB":"MB")}<span aria-hidden="true" class="compare-bar" style={`--bar:${100*a.win!*(a.id==="unreal"?1.048576:1)/(333.4*1.048576)}%`}></span></td>
+          : (["mac","ios"] as const).map(key => <td>{key==="ios" && a.id==="hybrid" ? "≈":""}{size(a[key])}
+            {a[key] && <span aria-hidden="true" class="compare-bar" style={`--bar:${100*a[key]!/(key==="mac"?131:130)}%`}></span>}</td>)}
+        <td>{tokens(a.input*1000000,a.approx)}</td><td>{tokens(a.output*1000,a.approx)}</td>
+      </tr>)}</tbody>
+    </table></div>
+    {g.id === "apple" ? <>
+      <p>{msg("bloomResults")}</p>
+      {product?.id !== "bevy" && <><p>{msg("webResults")}</p><p>{msg("portResults")}</p></>}
+      {product?.id !== "threejs" && <p>{msg("bevyDetail")}</p>}
+      <p>{msg("chartNote")}</p>
+    </> : <><p>{msg("sdlDetail")}</p><p>{msg("groupNote")}</p></>}
+  </>}
+  <p class="experiment-sources"><a href={localePath(locale,g.post)}>{msg("readPost")}</a> · <a href={experiment}>{msg("logs")}</a> · {msg("checked")} <time datetime={checked}>{new Intl.DateTimeFormat(locale,{dateStyle:"medium",timeZone:"UTC"}).format(new Date(checked))}</time></p>
+</section>)}

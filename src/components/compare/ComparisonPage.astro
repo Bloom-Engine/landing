@@ -1,0 +1,96 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import References from "./References.astro";
+import { checked, bloomFacts, fields, sources, products, type Field } from "../../data/compare/facts";
+import { comparisonTitle, comparisonRoutes, factText, fieldLabels, type ComparisonRoute } from "../../data/compare/routes";
+import { samples, bloomSample } from "../../data/compare/samples";
+import { type Locale, localePath, tFor } from "../../i18n/ui";
+import Experiment from "./Experiment.astro";
+import "./comparison.css";
+
+interface Props { page: ComparisonRoute; locale: Locale }
+const {page, locale} = Astro.props;
+const t = tFor(locale);
+const msg = (key: string) => t("compare." + key);
+const {product, alternative} = page;
+const own = (key: string) => msg(product!.id + "." + key);
+const title = comparisonTitle(t, page);
+const bloomLimits = msg("currentBloom").replace("{version}", bloomFacts.version!.value);
+const intro = !product ? msg("intro") : alternative ? own("alt.intro") : product.compact ? undefined : own("verdict");
+const bloomRefs = ["engine", "bloomRelease", "world", "watch"];
+const specificRefs = product?.refs ?? [];
+const listed = product ? [product] : products;
+const allRefs = [...new Set([...bloomRefs, ...Object.values(bloomFacts).flatMap(f => f.refs),
+  ...listed.flatMap(p => [...p.refs, ...Object.values(p.facts).flatMap(f => f.refs)])])];
+const local = (url: string) => url.startsWith("/") ? localePath(locale, url) : url;
+const date = new Intl.DateTimeFormat(locale, {dateStyle:"long", timeZone:"UTC"}).format(new Date(checked));
+const choose = (name: string) => msg("choose").replace("{name}", name);
+const questions = product && !product.compact ? [
+  {q: own(alternative ? "alt.question" : "question"), a: own(alternative ? "alt.answer" : "answer"), refs: specificRefs},
+  {q: msg("faqPrice").replace("{name}", product.name), a: factText(t, product.facts.price), refs: product.facts.price!.refs},
+  {q: msg("faqMigrate"), a: own("migrate"), refs: [...specificRefs, "engine"]},
+  {q: msg("faqBloom"), a: bloomLimits, refs: bloomRefs},
+] : [];
+const faq = {"@context":"https://schema.org","@type":"FAQPage",mainEntity:questions.map(({q,a}) => ({
+  "@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a},
+}))};
+const hubFields: Field[] = ["language","licence","editor","mobile","flow","price"];
+const choices = product ? [{name:"Bloom", text:own("bloom"), refs:bloomRefs}, {name:product.name, text:own("other"), refs:specificRefs}] : [];
+const related = comparisonRoutes.filter(r => r.product === product && r.path !== page.path);
+const dataRows = fields.filter(f => f !== "mobile" && product?.facts[f]);
+const sample = product && samples[product.id];
+const sourceName = (url: string) => url.startsWith("/") ? url : new URL(url).hostname.replace(/^www\./, "") + " " + decodeURI(new URL(url).pathname).replace(/\/$/, "");
+---
+<Layout locale={locale} title={title + " — Bloom Engine"} description={intro ?? choices.map(c => c.text).join(" ")} pathWithoutLocale={page.path}>
+  {questions.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(faq).replaceAll("<", "\\u003c")} />}
+  <section class="page-hero"><div class="container">
+    {product && <a class="comparison-back" href={local("/compare")}>{msg("hub")}</a>}
+    <h1>{title}</h1>
+    {product && (product.race === "windows" || product.id === "bevy") &&
+      <Experiment locale={locale} product={product} lead />}
+    {intro && <p class="page-desc">{intro}{product && <References locale={locale} refs={[...specificRefs, "engine"]} list={allRefs}/>}</p>}
+  </div></section>
+  <article class="container comparison">
+    <p class="compare-date">{msg("checked")} <time datetime={checked}>{date}</time></p>
+    {!product ? <>
+      <div class="compare-scroll" tabindex="0" role="region" aria-label={msg("facts")}><table class="compare-hub-table">
+        <thead><tr><th scope="col">{msg("engine")}</th>{hubFields.map(key => <th scope="col">{t(fieldLabels[key])}</th>)}</tr></thead>
+        <tbody>{[{name:"Bloom Engine",id:"", facts:bloomFacts}, ...products].map(p => <tr>
+          <th scope="row">{p.id ? <a href={local("/compare/" + p.id)}>{p.name}</a> : <a href={local("/for-agents")}>{p.name}</a>}</th>
+          {hubFields.map(key => <td>{factText(t,p.facts[key])}{p.facts[key] && <References locale={locale} refs={p.facts[key]!.refs} list={allRefs}/>}</td>)}
+        </tr>)}</tbody></table></div>
+      <h2>{msg("chart")}</h2><Experiment locale={locale}/>
+      <h2>{msg("guide")}</h2><ul>{comparisonRoutes.filter(p => p.alternative).map(p => <li><a href={local(p.path)}>{comparisonTitle(t,p)}</a></li>)}</ul>
+      <h2>{msg("limits")}</h2><p>{bloomLimits}<References locale={locale} refs={bloomRefs} list={allRefs}/></p>
+    </> : <>
+      <div class="compare-scroll" tabindex="0" role="region" aria-label={msg("facts")}><table>
+        <thead><tr><th scope="col">{msg("fact")}</th><th scope="col">Bloom Engine</th><th scope="col">{product.name}</th></tr></thead>
+        <tbody>{dataRows.map(key => <tr><th scope="row">{t(fieldLabels[key])}</th>{[bloomFacts[key], product.facts[key]].map(f => <td>
+          {factText(t,f)}{f && <References locale={locale} refs={f.refs} list={allRefs}/>}
+        </td>)}</tr>)}
+        {product.compact && <><tr><th scope="row">{msg("choices")}</th>{choices.map(c => <td><strong>{choose(c.name)}</strong> {c.text}<References locale={locale} refs={c.refs} list={allRefs}/></td>)}</tr>
+          <tr><th scope="row">{msg("limits")}</th><td colspan="2">{bloomLimits}<References locale={locale} refs={bloomRefs} list={allRefs}/></td></tr></>}
+        </tbody></table></div>
+      {!product.compact && <>
+        {product.race ? <><h2>{msg("race")}</h2><Experiment locale={locale} product={product}/></> :
+          <p>{msg("noRun")} <a href={local(sources.firstPost)}>{msg("readPost")}</a> · <a href={sources.experiment}>{msg("logs")}</a></p>}
+        {product.id === "threejs" && <><h2>{msg("routeOptions")}</h2><p>{msg("routes")}<References locale={locale} refs={["bridge","firstPost","wrapper"]} list={allRefs}/></p>
+          <p>{msg("webview")}<References locale={locale} refs={["wrapper","context","webkit"]} list={allRefs}/></p></>}
+        {sample && <><h2>{msg("sample")}</h2><p>{msg("sampleHelp")} <a download href="/compare/sprite.png">{msg("asset")}</a></p>
+          <div class="compare-pair">{[
+            {name:"Bloom Engine", code:bloomSample, file:"main.ts", setup:msg("bloomSetup"), refs:bloomRefs},
+            {name:product.name, ...sample, setup:own("setup"), refs:specificRefs},
+          ].map(s => <section><h3>{s.name}</h3><p>{s.setup}<References locale={locale} refs={s.refs} list={allRefs}/></p>
+            <div class="code-window"><div class="code-header"><span class="code-title">{s.file}</span></div><pre><code>{s.code}</code></pre></div>
+          </section>)}</div></>}
+        <div class="compare-pair">{choices.map(c => <section><h2>{choose(c.name)}</h2><p>{c.text}<References locale={locale} refs={c.refs} list={allRefs}/></p></section>)}</div>
+        <h2>{msg("migration")}</h2><p>{own("migrate")}<References locale={locale} refs={[...specificRefs,"engine"]} list={allRefs}/></p>
+        <h2>{msg("faq")}</h2>{questions.map(({q,a,refs}) => <section><h3>{q}</h3><p>{a}<References locale={locale} refs={refs} list={allRefs}/></p></section>)}
+        {related.length > 0 && <p><a href={local(related[0].path)}>{comparisonTitle(t, related[0])}</a></p>}
+      </>}
+    </>}
+    <h2>{msg("sources")}</h2><p>{msg("checked")} <time datetime={checked}>{date}</time></p>
+    <ol class="compare-sources">{allRefs.map(key => <li><a href={local(sources[key])}>{sourceName(sources[key])}</a></li>)}</ol>
+    <p><a href={local(page.path) + ".md"}>{msg("markdown")}</a></p>
+  </article>
+</Layout>
