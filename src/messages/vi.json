@@ -258,5 +258,73 @@
     "targets": "Nền tảng và API đồ họa",
     "modules": "Mô-đun API",
     "docsIndex": "Mục lục tài liệu"
+  },
+  "guides": {
+    "nav": "Hướng dẫn và so sánh",
+    "now": "Tình trạng hiện tại",
+    "faq": "Câu hỏi thường gặp",
+    "better": "Khi nào nên chọn {other}",
+    "language": "Ngôn ngữ trò chơi",
+    "workflow": "Quy trình với tác nhân",
+    "pricing": "Giá",
+    "free": "Miễn phí",
+    "bloomFlow": "Sửa TypeScript và chạy Perry trên máy.",
+    "sources": "Nguồn",
+    "comparison": "Bloom hay {other}?"
+  },
+  "threeNative": {
+    "title": "Chạy trò chơi Three.js dưới dạng ứng dụng native",
+    "intro": "Giữ cảnh và logic trò chơi. Tạo điểm vào Bloom để nạp bộ điều hợp web trước khi nạp trò chơi.",
+    "status": "Cầu nối ánh xạ vật liệu và lưới được hỗ trợ sang Bloom. Shader tùy chỉnh, đích kết xuất và EffectComposer cần đường kết xuất riêng.",
+    "question": "Có giữ được HUD dùng DOM không?",
+    "answer": "Bản chuyển thể trò đua xe vẫn dùng DOM HUD. Trên điện thoại phải đơn giản hóa CSS và giảm tần suất cập nhật. Hãy thử trên thiết bị đích."
+  },
+  "tsGame": {
+    "title": "Engine TypeScript cho trò chơi native",
+    "intro": "Mở cửa sổ và vẽ một hình ở mỗi khung hình. Perry biên dịch trò chơi và liên kết thư viện native của Bloom.",
+    "status": "Bản desktop cần Rust cùng với Perry. Lần đầu sẽ biên dịch engine cho nền tảng đích.",
+    "question": "Vòng lặp này chạy được trên trình duyệt không?",
+    "answer": "Dùng runGame với hàm gọi lại. Bản dựng web trong tài liệu tạo WebAssembly và cần wasm-pack."
+  },
+  "watchGame": {
+    "title": "Tạo trò chơi cho Apple Watch",
+    "intro": "Dùng Digital Crown để di chuyển điểm đánh dấu. Đồng hồ cung cấp từng khung hình qua runGame.",
+    "status": "Trên watchOS, Canvas vẽ 2D và SceneKit vẽ 3D. Vật lý Jolt và bộ kết xuất trì hoãn của desktop chưa được hỗ trợ.",
+    "question": "Tôi có thể thử trò chơi đã phát hành trên đồng hồ không?",
+    "answer": "Bloom Jump Watch có trang riêng trên App Store."
+  },
+  "rayGame": {
+    "title": "Vòng lặp trò chơi kiểu raylib trong TypeScript",
+    "intro": "Gọi hàm vẽ giữa beginDrawing và endDrawing. Bloom cung cấp màu, hình và đầu vào qua TypeScript.",
+    "status": "Bloom tự triển khai bộ kết xuất và API. Khi chuyển lời gọi và cấu trúc C, hãy đối chiếu từng chữ ký hàm của Bloom.",
+    "question": "Có thể dùng trực tiếp phần mở rộng C của raylib không?",
+    "answer": "Bloom không liên kết raylib. Mã cần handle native của raylib đòi hỏi tích hợp riêng."
+  },
+  "godotGuide": {
+    "intro": "So sánh vòng lặp TypeScript với trình biên tập nút và cảnh của Godot.",
+    "status": "Godot chạy và xuất dự án qua dòng lệnh. Để xuất bản cần cấu hình xuất và mẫu tương ứng.",
+    "fit": "Chọn Godot khi nhóm thiết kế cần dựng cảnh, sửa hoạt ảnh và thử thay đổi trong cùng một trình biên tập trực quan.",
+    "question": "Tác nhân có thể làm việc mà không mở giao diện không?",
+    "answer": "Godot có chế độ không giao diện để nhập tài nguyên và chạy kiểm tra bằng mã. Perry biên dịch dự án Bloom trong terminal.",
+    "flow": "Sửa cảnh và mã rồi chạy CLI không giao diện."
+  },
+  "summerGuide": {
+    "intro": "So sánh việc dựng TypeScript cục bộ với tác nhân điều khiển trình biên tập Summer.",
+    "status": "Việc xuất bản phụ thuộc vào mẫu và bộ công cụ đã cài. Trình biên tập có trên macOS và Windows.",
+    "fit": "Chọn Summer khi muốn tác nhân điều khiển trình biên tập qua MCP và tạo tài nguyên bằng công cụ đám mây.",
+    "question": "Cần gói AI trả phí để kết nối tác nhân không?",
+    "answer": "Summer cho phép kết nối MCP cục bộ miễn phí. AI và dịch vụ đám mây có giá riêng.",
+    "flow": "Công cụ biên tập qua MCP hoặc CLI",
+    "price": "Trình biên tập và MCP miễn phí, AI đám mây tính phí",
+    "license": "Trình biên tập độc quyền, công cụ tác nhân theo MIT",
+    "targets": "Desktop, iOS, Android và web tùy mẫu xuất"
+  },
+  "webviewGuide": {
+    "intro": "Phát hành trò Three.js với WebView hệ thống của Tauri hoặc chuyển phần kết xuất sang Bloom native.",
+    "status": "Tauri chạy giao diện trong WebView của hệ điều hành. Hãy thử WebGL trên mỗi nền tảng. Cầu nối Bloom hỗ trợ một phần tính năng kết xuất của Three.js.",
+    "fit": "Chọn WebView nếu trò chơi cần CSS trình duyệt, shader WebGL riêng hoặc hậu kỳ và các tính năng đó chạy tốt trên thiết bị đích.",
+    "question": "Bloom có nhúng WebView giống vậy không?",
+    "answer": "Bản native dùng bộ kết xuất Bloom và bộ điều hợp API web. Bài viết về trò đua xe ghi lại các thay đổi HUD và ảnh hưởng trên điện thoại.",
+    "flow": "Sửa trò chơi web và chạy Tauri CLI."
   }
 }

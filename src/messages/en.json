@@ -273,5 +273,73 @@
     "targets": "Platforms and graphics APIs",
     "modules": "API modules",
     "docsIndex": "Documentation index"
+  },
+  "guides": {
+    "nav": "Guides and comparisons",
+    "now": "Where this stands today",
+    "faq": "Questions and answers",
+    "better": "When {other} is the better choice",
+    "language": "Game language",
+    "workflow": "Agent workflow",
+    "pricing": "Pricing",
+    "free": "Free",
+    "bloomFlow": "Edit TypeScript and run Perry locally.",
+    "sources": "Sources",
+    "comparison": "Bloom or {other}?"
+  },
+  "threeNative": {
+    "title": "Run a Three.js game as a native app",
+    "intro": "Keep your scene and game logic. Add a Bloom entry point that loads the web adapter before your game.",
+    "status": "The bridge maps supported materials and meshes to Bloom. Custom shaders, render targets and EffectComposer need a separate rendering path.",
+    "question": "Can I keep a DOM-based HUD?",
+    "answer": "The racer port kept its DOM HUD. Its phone build needed a simpler stylesheet and less frequent updates. Test your own HUD on the target device."
+  },
+  "tsGame": {
+    "title": "A TypeScript game engine for native games",
+    "intro": "Open a window and draw a shape on every frame. Perry compiles the game and links Bloom’s native library.",
+    "status": "A desktop build needs the Rust toolchain as well as Perry. The first build compiles the native engine for that target.",
+    "question": "Can the same loop run in a browser?",
+    "answer": "Use runGame for a callback-based loop. The documented web build produces WebAssembly and requires wasm-pack."
+  },
+  "watchGame": {
+    "title": "Build a game for Apple Watch",
+    "intro": "Use the Digital Crown to move a marker. The watch supplies each frame through runGame.",
+    "status": "On watchOS, Canvas draws 2D and SceneKit draws 3D. Jolt physics and the desktop deferred renderer are unavailable.",
+    "question": "Can I try a shipped game on my watch?",
+    "answer": "Bloom Jump Watch has its own App Store listing."
+  },
+  "rayGame": {
+    "title": "A raylib-style game loop in TypeScript",
+    "intro": "Call drawing functions directly between beginDrawing and endDrawing. Bloom exposes colors, shapes and input as TypeScript functions and values.",
+    "status": "Bloom implements its own renderer and API. Port C calls and data structures individually and check their Bloom signatures.",
+    "question": "Can I use a raylib C plug-in directly?",
+    "answer": "Bloom does not link raylib. Code that needs raylib’s native handles requires a separate integration."
+  },
+  "godotGuide": {
+    "intro": "Choose between a TypeScript game loop and Godot’s node-and-scene editor.",
+    "status": "Godot can run or export a project from its command line. An export preset and matching templates must exist before a release export.",
+    "fit": "Choose Godot when designers need to assemble scenes, edit animations and test changes in a shared visual editor.",
+    "question": "Can an agent work without opening the editor?",
+    "answer": "Godot’s headless mode can import project resources and run scripted checks. Bloom projects can be compiled with Perry in a terminal.",
+    "flow": "Edit scenes and scripts, then run the headless CLI."
+  },
+  "summerGuide": {
+    "intro": "Compare local TypeScript builds with an agent operating Summer’s game editor.",
+    "status": "Summer exports depend on installed templates and platform toolchains. Its desktop editor is available for macOS and Windows.",
+    "fit": "Choose Summer when you want an agent to operate the editor through MCP and generate assets using its hosted tools.",
+    "question": "Do I need a hosted AI plan to connect my agent?",
+    "answer": "Summer documents free local MCP connections. Hosted AI and cloud services have separate pricing.",
+    "flow": "Editor tools via MCP or CLI",
+    "price": "Free editor and MCP, paid hosted AI",
+    "license": "Proprietary editor, MIT agent tools",
+    "targets": "Desktop, iOS, Android and web, subject to export templates"
+  },
+  "webviewGuide": {
+    "intro": "Ship an existing Three.js game with Tauri’s system WebView or adapt its renderer for native Bloom.",
+    "status": "Tauri runs the web frontend in the operating system’s WebView. Test WebGL support on each target. Bloom’s bridge supports a subset of Three.js rendering features.",
+    "fit": "Choose the WebView when your game relies on browser CSS, custom WebGL shaders or post-processing and they work on the target WebViews.",
+    "question": "Does Bloom embed the same WebView?",
+    "answer": "The native port uses the Bloom renderer and a browser API adapter. The racer article documents changes to the HUD and its effect on phone performance.",
+    "flow": "Edit the web game and run the Tauri CLI."
   }
 }

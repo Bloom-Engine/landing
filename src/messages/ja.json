@@ -258,5 +258,73 @@
     "targets": "プラットフォームとグラフィックス API",
     "modules": "API モジュール",
     "docsIndex": "ドキュメント索引"
+  },
+  "guides": {
+    "nav": "ガイドと比較",
+    "now": "現在の対応状況",
+    "faq": "よくある質問",
+    "better": "{other} が適している場合",
+    "language": "ゲームの言語",
+    "workflow": "エージェントの作業手順",
+    "pricing": "料金",
+    "free": "無料",
+    "bloomFlow": "TypeScript を編集し、ローカルで Perry を実行。",
+    "sources": "出典",
+    "comparison": "Bloom と {other} の比較"
+  },
+  "threeNative": {
+    "title": "Three.js ゲームをネイティブアプリにする",
+    "intro": "シーンとゲームロジックを保ち、Bloom のエントリーポイントでゲームより先に Web アダプターを読み込みます。",
+    "status": "対応するマテリアルとメッシュは Bloom に変換されます。独自シェーダー、レンダーターゲット、EffectComposer には個別の描画処理が必要です。",
+    "question": "DOM の HUD は使えますか？",
+    "answer": "レースゲーム移植では DOM の HUD を維持しました。スマートフォンでは CSS を簡略化し、更新頻度を下げました。実機で確認してください。"
+  },
+  "tsGame": {
+    "title": "ネイティブゲーム向け TypeScript ゲームエンジン",
+    "intro": "ウィンドウを開き、毎フレーム図形を描きます。Perry がゲームをコンパイルし、Bloom のネイティブライブラリをリンクします。",
+    "status": "デスクトップ向けには Rust と Perry が必要です。初回ビルドで対象環境用のエンジンをコンパイルします。",
+    "question": "同じループをブラウザーで使えますか？",
+    "answer": "runGame にコールバックを渡してください。Web ビルドは WebAssembly を出力し、wasm-pack を使用します。"
+  },
+  "watchGame": {
+    "title": "Apple Watch 向けのゲームを作る",
+    "intro": "Digital Crown でマーカーを動かします。各フレームはウォッチの runGame コールバックで処理します。",
+    "status": "watchOS では 2D を Canvas、3D を SceneKit が描画します。Jolt 物理演算とデスクトップの遅延レンダラーは使えません。",
+    "question": "実機で遊べる公開作品はありますか？",
+    "answer": "App Store に Bloom Jump Watch 専用のページがあります。"
+  },
+  "rayGame": {
+    "title": "TypeScript で書く raylib 風ゲームループ",
+    "intro": "beginDrawing と endDrawing の間で描画関数を呼び出します。色、図形、入力は TypeScript で扱えます。",
+    "status": "Bloom は描画処理と API を独自に実装しています。C の呼び出しや構造体は Bloom のシグネチャを確認しながら移植します。",
+    "question": "raylib の C プラグインを直接使えますか？",
+    "answer": "Bloom は raylib をリンクしません。raylib のネイティブハンドルを使うコードには別途統合が必要です。"
+  },
+  "godotGuide": {
+    "intro": "TypeScript のゲームループと Godot のノード・シーンエディターを比較します。",
+    "status": "Godot は CLI で実行とエクスポートができます。リリースにはプリセットと対応するテンプレートが必要です。",
+    "fit": "デザイナーが同じビジュアルエディターでシーン構築、アニメーション編集、動作確認を行うなら Godot が適しています。",
+    "question": "エディター画面を開かずに作業できますか？",
+    "answer": "Godot のヘッドレスモードでリソースを読み込み、スクリプトで検査できます。Bloom は端末から Perry でコンパイルできます。",
+    "flow": "シーンとスクリプトを編集し、ヘッドレス CLI を実行。"
+  },
+  "summerGuide": {
+    "intro": "TypeScript のローカルビルドと、エージェントによる Summer エディターの操作を比較します。",
+    "status": "エクスポートには対象向けテンプレートとツールが必要です。エディターは macOS と Windows で使えます。",
+    "fit": "MCP でエディターを操作し、ホスト型ツールで素材を生成したい場合は Summer が適しています。",
+    "question": "エージェント接続に有料 AI プランは必要ですか？",
+    "answer": "Summer はローカル MCP 接続を無料で提供しています。ホスト型 AI とクラウドは別料金です。",
+    "flow": "MCP または CLI でエディターを操作",
+    "price": "エディターと MCP は無料、ホスト型 AI は有料",
+    "license": "エディターはプロプライエタリ、エージェントツールは MIT",
+    "targets": "テンプレートに応じてデスクトップ、iOS、Android、Web"
+  },
+  "webviewGuide": {
+    "intro": "既存の Three.js ゲームを Tauri のシステム WebView で配布する方法と、Bloom 向けに描画を移植する方法を比較します。",
+    "status": "Tauri は OS の WebView を使用します。対象ごとに WebGL を検証してください。Bloom ブリッジは Three.js の描画機能の一部に対応します。",
+    "fit": "ブラウザーの CSS、独自 WebGL シェーダー、後処理に依存し、対象の WebView で動く場合は WebView が適しています。",
+    "question": "Bloom も同じ WebView を組み込みますか？",
+    "answer": "ネイティブ移植では Bloom レンダラーと Web API アダプターを使います。レースゲームの記事で HUD の変更と実機性能への影響を紹介しています。",
+    "flow": "Web ゲームを編集し、Tauri CLI を実行。"
   }
 }

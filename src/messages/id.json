@@ -258,5 +258,73 @@
     "targets": "Platform dan API grafis",
     "modules": "Modul API",
     "docsIndex": "Indeks dokumentasi"
+  },
+  "guides": {
+    "nav": "Panduan dan perbandingan",
+    "now": "Status saat ini",
+    "faq": "Tanya jawab",
+    "better": "Kapan memilih {other}",
+    "language": "Bahasa game",
+    "workflow": "Alur kerja agen",
+    "pricing": "Harga",
+    "free": "Gratis",
+    "bloomFlow": "Edit TypeScript dan jalankan Perry secara lokal.",
+    "sources": "Sumber",
+    "comparison": "Bloom atau {other}?"
+  },
+  "threeNative": {
+    "title": "Jalankan game Three.js sebagai aplikasi native",
+    "intro": "Pertahankan adegan dan logika game. Muat adaptor web sebelum game melalui titik masuk Bloom.",
+    "status": "Penghubung memetakan material dan mesh yang didukung ke Bloom. Shader khusus, render target, dan EffectComposer memerlukan jalur render tersendiri.",
+    "question": "Bisakah saya mempertahankan HUD berbasis DOM?",
+    "answer": "Port game balap mempertahankan HUD DOM. Di ponsel, CSS perlu disederhanakan dan frekuensi pembaruan dikurangi. Uji pada perangkat sasaran."
+  },
+  "tsGame": {
+    "title": "Engine TypeScript untuk game native",
+    "intro": "Buka jendela dan gambar bentuk pada setiap frame. Perry mengompilasi game dan menautkan pustaka native Bloom.",
+    "status": "Build desktop memerlukan Rust dan Perry. Build pertama mengompilasi engine untuk target tersebut.",
+    "question": "Bisakah loop yang sama berjalan di browser?",
+    "answer": "Gunakan runGame dengan callback. Build web menghasilkan WebAssembly dan memerlukan wasm-pack."
+  },
+  "watchGame": {
+    "title": "Buat game untuk Apple Watch",
+    "intro": "Gerakkan penanda menggunakan Digital Crown. Jam mengirimkan setiap frame melalui runGame.",
+    "status": "Pada watchOS, Canvas menggambar 2D dan SceneKit menggambar 3D. Fisika Jolt dan deferred renderer desktop tidak tersedia.",
+    "question": "Bisakah saya mencoba game yang sudah dirilis di jam saya?",
+    "answer": "Bloom Jump Watch memiliki halaman tersendiri di App Store."
+  },
+  "rayGame": {
+    "title": "Loop game bergaya raylib di TypeScript",
+    "intro": "Panggil fungsi gambar di antara beginDrawing dan endDrawing. Bloom menyediakan warna, bentuk, dan input melalui TypeScript.",
+    "status": "Bloom mengimplementasikan renderer dan API sendiri. Saat memindahkan panggilan dan struktur C, periksa tanda tangan fungsi Bloom satu per satu.",
+    "question": "Bisakah saya langsung memakai plugin C raylib?",
+    "answer": "Bloom tidak menautkan raylib. Kode yang membutuhkan handle native raylib memerlukan integrasi terpisah."
+  },
+  "godotGuide": {
+    "intro": "Bandingkan loop TypeScript dengan editor simpul dan adegan Godot.",
+    "status": "Godot menjalankan dan mengekspor proyek lewat CLI. Ekspor memerlukan preset dan templat yang sesuai.",
+    "fit": "Pilih Godot jika desainer perlu menyusun adegan, mengedit animasi, dan menguji perubahan dalam editor visual bersama.",
+    "question": "Bisakah agen bekerja tanpa membuka editor?",
+    "answer": "Mode headless Godot mengimpor sumber daya dan menjalankan pemeriksaan skrip. Perry mengompilasi proyek Bloom di terminal.",
+    "flow": "Edit adegan dan skrip, lalu jalankan CLI headless."
+  },
+  "summerGuide": {
+    "intro": "Bandingkan build TypeScript lokal dengan agen yang mengoperasikan editor Summer.",
+    "status": "Ekspor bergantung pada templat dan toolchain terpasang. Editor tersedia untuk macOS dan Windows.",
+    "fit": "Pilih Summer jika agen perlu mengendalikan editor lewat MCP dan membuat aset dengan layanan terkelola.",
+    "question": "Perlukah paket AI untuk menghubungkan agen saya?",
+    "answer": "Summer menyediakan koneksi MCP lokal gratis. Layanan AI terkelola dan cloud memiliki harga tersendiri.",
+    "flow": "Alat editor lewat MCP atau CLI",
+    "price": "Editor dan MCP gratis, AI terkelola berbayar",
+    "license": "Editor proprieter, alat agen berlisensi MIT",
+    "targets": "Desktop, iOS, Android, dan web sesuai templat"
+  },
+  "webviewGuide": {
+    "intro": "Rilis game Three.js dengan WebView sistem Tauri atau sesuaikan renderer untuk Bloom native.",
+    "status": "Tauri memakai WebView sistem operasi. Uji WebGL pada tiap target. Penghubung Bloom mendukung sebagian fitur render Three.js.",
+    "fit": "Pilih WebView jika game mengandalkan CSS browser, shader WebGL khusus, atau pascaproses yang berfungsi di WebView sasaran.",
+    "question": "Apakah Bloom menyematkan WebView yang sama?",
+    "answer": "Port native memakai renderer Bloom dan adaptor API web. Artikel game balap mencatat perubahan HUD dan pengaruhnya pada kinerja ponsel.",
+    "flow": "Edit game web dan jalankan CLI Tauri."
   }
 }

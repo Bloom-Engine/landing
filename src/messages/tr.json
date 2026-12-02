@@ -258,5 +258,73 @@
     "targets": "Platformlar ve grafik API’leri",
     "modules": "API modülleri",
     "docsIndex": "Belge dizini"
+  },
+  "guides": {
+    "nav": "Kılavuzlar ve karşılaştırmalar",
+    "now": "Bugünkü durum",
+    "faq": "Sorular ve yanıtlar",
+    "better": "{other} hangi durumda tercih edilmeli?",
+    "language": "Oyun dili",
+    "workflow": "Ajan iş akışı",
+    "pricing": "Fiyat",
+    "free": "Ücretsiz",
+    "bloomFlow": "TypeScript kodunu düzenleyip Perry’yi yerel olarak çalıştırın.",
+    "sources": "Kaynaklar",
+    "comparison": "Bloom mu {other} mi?"
+  },
+  "threeNative": {
+    "title": "Three.js oyununu yerel uygulama olarak çalıştırın",
+    "intro": "Sahneyi ve oyun mantığını koruyun. Bloom giriş noktasında önce web bağdaştırıcısını, sonra oyunu yükleyin.",
+    "status": "Köprü desteklenen malzeme ve ağları Bloom’a aktarır. Özel gölgelendiriciler, render hedefleri ve EffectComposer ayrı bir çizim yolu gerektirir.",
+    "question": "DOM tabanlı HUD kalabilir mi?",
+    "answer": "Yarış oyununda DOM HUD korundu. Telefonda daha sade CSS ve daha seyrek güncelleme gerekti. Hedef cihazda deneyin."
+  },
+  "tsGame": {
+    "title": "Yerel oyunlar için TypeScript oyun motoru",
+    "intro": "Bir pencere açıp her karede bir şekil çizin. Perry oyunu derler ve Bloom’un yerel kütüphanesini bağlar.",
+    "status": "Masaüstü için Rust ve Perry gerekir. İlk derleme hedefe uygun yerel motoru oluşturur.",
+    "question": "Aynı döngü tarayıcıda çalışır mı?",
+    "answer": "runGame ile bir geri çağırım kullanın. Belgelenen web derlemesi WebAssembly üretir ve wasm-pack gerektirir."
+  },
+  "watchGame": {
+    "title": "Apple Watch için oyun geliştirin",
+    "intro": "Digital Crown ile bir işaretçiyi hareket ettirin. Saat her kareyi runGame ile iletir.",
+    "status": "watchOS’te Canvas 2B, SceneKit 3B çizer. Jolt fiziği ve masaüstü ertelenmiş işleyicisi kullanılamaz.",
+    "question": "Saatimde yayımlanmış bir oyunu deneyebilir miyim?",
+    "answer": "Bloom Jump Watch’un App Store’da kendi sayfası var."
+  },
+  "rayGame": {
+    "title": "TypeScript ile raylib tarzı oyun döngüsü",
+    "intro": "Çizim işlevlerini beginDrawing ile endDrawing arasında çağırın. Renkleri, şekilleri ve girdileri TypeScript ile kullanın.",
+    "status": "Bloom kendi çizicisini ve API’sini uygular. C çağrılarını ve veri yapılarını taşırken Bloom imzalarını tek tek kontrol edin.",
+    "question": "Bir raylib C eklentisini doğrudan kullanabilir miyim?",
+    "answer": "Bloom raylib’i bağlamaz. Yerel raylib tanıtıcılarına bağlı kod ayrı entegrasyon gerektirir."
+  },
+  "godotGuide": {
+    "intro": "TypeScript oyun döngüsünü Godot’nun düğüm ve sahne düzenleyicisiyle karşılaştırın.",
+    "status": "Godot projeleri komut satırından çalıştırıp dışa aktarır. Dışa aktarma için ön ayar ve uygun şablonlar gerekir.",
+    "fit": "Tasarımcılar sahne kurmak, animasyon düzenlemek ve değişiklikleri aynı görsel editörde denemek istiyorsa Godot’yu seçin.",
+    "question": "Ajan editörü açmadan çalışabilir mi?",
+    "answer": "Godot başsız modda kaynakları içe aktarır ve betik denetimleri çalıştırır. Bloom projeleri terminalde Perry ile derlenir.",
+    "flow": "Sahne ve betikleri düzenleyip başsız CLI çalıştırın."
+  },
+  "summerGuide": {
+    "intro": "Yerel TypeScript derlemelerini Summer editörünü yöneten bir ajanla karşılaştırın.",
+    "status": "Dışa aktarma kurulu şablonlara ve araçlara bağlıdır. Editör macOS ve Windows’ta kullanılabilir.",
+    "fit": "Ajanın editörü MCP ile yönetmesini ve barındırılan araçlarla varlık üretmesini istiyorsanız Summer’ı seçin.",
+    "question": "Ajanımı bağlamak için bir yapay zekâ planı gerekir mi?",
+    "answer": "Summer yerel MCP bağlantılarını ücretsiz sunar. Barındırılan yapay zekâ ve bulut ayrı ücretlendirilir.",
+    "flow": "MCP veya CLI ile editör araçları",
+    "price": "Editör ve MCP ücretsiz, barındırılan yapay zekâ ücretli",
+    "license": "Kapalı kaynak editör, MIT ajan araçları",
+    "targets": "Şablonlara bağlı olarak masaüstü, iOS, Android ve web"
+  },
+  "webviewGuide": {
+    "intro": "Three.js oyununuzu Tauri’nin sistem WebView’ında yayımlayın veya çiziciyi yerel Bloom’a uyarlayın.",
+    "status": "Tauri işletim sisteminin WebView’ını kullanır. Her hedefte WebGL’i sınayın. Bloom köprüsü Three.js çizim özelliklerinin bir bölümünü destekler.",
+    "fit": "Oyun tarayıcı CSS’i, özel WebGL gölgelendiricileri veya son işlem gerektiriyorsa ve bunlar hedef WebView’da çalışıyorsa WebView’ı seçin.",
+    "question": "Bloom aynı WebView’ı gömüyor mu?",
+    "answer": "Yerel sürüm Bloom çizicisini ve web API bağdaştırıcısını kullanır. Yarış oyunu makalesi HUD değişikliklerini ve telefon performansına etkisini anlatır.",
+    "flow": "Web oyununu düzenleyip Tauri CLI çalıştırın."
   }
 }

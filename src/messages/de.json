@@ -258,5 +258,73 @@
     "targets": "Plattformen und Grafik-APIs",
     "modules": "API-Module",
     "docsIndex": "Dokumentationsverzeichnis"
+  },
+  "guides": {
+    "nav": "Leitfäden und Vergleiche",
+    "now": "Aktueller Stand",
+    "faq": "Fragen und Antworten",
+    "better": "Wann {other} die bessere Wahl ist",
+    "language": "Spielsprache",
+    "workflow": "Ablauf mit Agenten",
+    "pricing": "Preis",
+    "free": "Kostenlos",
+    "bloomFlow": "TypeScript bearbeiten und Perry lokal ausführen.",
+    "sources": "Quellen",
+    "comparison": "Bloom oder {other}?"
+  },
+  "threeNative": {
+    "title": "Ein Three.js-Spiel als native App ausführen",
+    "intro": "Behalte Szene und Spiellogik. Lade im Bloom-Einstiegspunkt den Webadapter vor dem Spiel.",
+    "status": "Die Brücke bildet unterstützte Materialien und Meshes auf Bloom ab. Eigene Shader, Renderziele und EffectComposer benötigen einen eigenen Renderpfad.",
+    "question": "Kann ich mein DOM-HUD behalten?",
+    "answer": "Der Racer behielt sein DOM-HUD. Auf dem Handy waren einfacheres CSS und seltenere Updates nötig. Teste auf dem Zielgerät."
+  },
+  "tsGame": {
+    "title": "Eine TypeScript-Engine für native Spiele",
+    "intro": "Öffne ein Fenster und zeichne in jedem Frame eine Form. Perry kompiliert das Spiel und bindet Blooms native Bibliothek ein.",
+    "status": "Für Desktop-Builds brauchst du Rust und Perry. Beim ersten Build wird die native Engine für das Ziel kompiliert.",
+    "question": "Läuft dieselbe Schleife im Browser?",
+    "answer": "Verwende runGame mit einem Callback. Der dokumentierte Web-Build erzeugt WebAssembly und benötigt wasm-pack."
+  },
+  "watchGame": {
+    "title": "Ein Spiel für die Apple Watch bauen",
+    "intro": "Bewege einen Marker mit der Digital Crown. Die Uhr ruft für jeden Frame runGame auf.",
+    "status": "Auf watchOS zeichnet Canvas in 2D und SceneKit in 3D. Jolt-Physik und der Deferred Renderer vom Desktop fehlen.",
+    "question": "Gibt es ein fertiges Spiel für meine Uhr?",
+    "answer": "Bloom Jump Watch hat einen eigenen Eintrag im App Store."
+  },
+  "rayGame": {
+    "title": "Eine Spielschleife wie in raylib mit TypeScript",
+    "intro": "Rufe Zeichenfunktionen direkt zwischen beginDrawing und endDrawing auf. Farben, Formen und Eingaben stehen in TypeScript bereit.",
+    "status": "Bloom implementiert Renderer und API selbst. Übertrage C-Aufrufe und Datenstrukturen einzeln und prüfe die Bloom-Signaturen.",
+    "question": "Kann ich ein raylib-C-Plug-in direkt verwenden?",
+    "answer": "Bloom bindet raylib nicht ein. Code mit nativen raylib-Handles braucht eine eigene Integration."
+  },
+  "godotGuide": {
+    "intro": "Vergleiche eine TypeScript-Spielschleife mit Godots Szeneneditor und Knoten.",
+    "status": "Godot kann Projekte über die Kommandozeile starten und exportieren. Für den Export sind ein Preset und passende Vorlagen nötig.",
+    "fit": "Wähle Godot, wenn Designer Szenen zusammenstellen, Animationen bearbeiten und Änderungen im selben visuellen Editor testen sollen.",
+    "question": "Kann ein Agent ohne Editorfenster arbeiten?",
+    "answer": "Godot kann im Headless-Modus Ressourcen importieren und Skripttests ausführen. Bloom lässt sich im Terminal mit Perry kompilieren.",
+    "flow": "Szenen und Skripte bearbeiten, dann die Headless-CLI ausführen."
+  },
+  "summerGuide": {
+    "intro": "Vergleiche lokale TypeScript-Builds mit einem Agenten im Summer-Editor.",
+    "status": "Summer-Exporte hängen von Vorlagen und Plattformwerkzeugen ab. Den Desktop-Editor gibt es für macOS und Windows.",
+    "fit": "Wähle Summer, wenn ein Agent den Editor über MCP bedienen und Assets mit gehosteten Werkzeugen erstellen soll.",
+    "question": "Braucht mein Agent einen gehosteten KI-Tarif?",
+    "answer": "Lokale MCP-Verbindungen sind laut Summer kostenlos. Gehostete KI und Cloud-Dienste werden separat berechnet.",
+    "flow": "Editorwerkzeuge über MCP oder CLI",
+    "price": "Editor und MCP kostenlos, gehostete KI kostenpflichtig",
+    "license": "Proprietärer Editor, Agentenwerkzeuge unter MIT",
+    "targets": "Desktop, iOS, Android und Web je nach Exportvorlagen"
+  },
+  "webviewGuide": {
+    "intro": "Liefere ein Three.js-Spiel mit Tauri in der System-WebView aus oder passe den Renderer für Bloom an.",
+    "status": "Tauri nutzt die WebView des Betriebssystems. Teste WebGL auf jedem Zielgerät. Blooms Brücke unterstützt einen Teil der Three.js-Renderfunktionen.",
+    "fit": "Wähle die WebView, wenn dein Spiel Browser-CSS, eigene WebGL-Shader oder Nachbearbeitung braucht und diese auf den Zielgeräten funktionieren.",
+    "question": "Bettet Bloom dieselbe WebView ein?",
+    "answer": "Der native Port nutzt Blooms Renderer und einen Browser-API-Adapter. Der Racer-Artikel beschreibt HUD-Änderungen und deren Wirkung auf dem Handy.",
+    "flow": "Webspiel bearbeiten und die Tauri-CLI ausführen."
   }
 }

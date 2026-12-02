@@ -258,5 +258,73 @@
     "targets": "平台和图形 API",
     "modules": "API 模块",
     "docsIndex": "文档索引"
+  },
+  "guides": {
+    "nav": "指南与比较",
+    "now": "当前支持情况",
+    "faq": "常见问题",
+    "better": "何时更适合选择 {other}",
+    "language": "游戏开发语言",
+    "workflow": "智能体工作方式",
+    "pricing": "价格",
+    "free": "免费",
+    "bloomFlow": "编辑 TypeScript 后在本地运行 Perry。",
+    "sources": "资料来源",
+    "comparison": "Bloom 和 {other} 如何选择？"
+  },
+  "threeNative": {
+    "title": "将 Three.js 游戏作为原生应用运行",
+    "intro": "保留场景和游戏逻辑，添加 Bloom 入口，在游戏之前加载 Web 适配器。",
+    "status": "桥接层将支持的材质和网格映射到 Bloom。自定义着色器、渲染目标及 EffectComposer 需要单独实现渲染路径。",
+    "question": "能保留基于 DOM 的 HUD 吗？",
+    "answer": "赛车移植保留了 DOM HUD。手机版简化了样式表并降低了更新频率。请在目标设备上测试。"
+  },
+  "tsGame": {
+    "title": "用于原生游戏的 TypeScript 引擎",
+    "intro": "打开窗口，每帧绘制一个形状。Perry 编译游戏并链接 Bloom 原生库。",
+    "status": "桌面构建需要 Rust 工具链和 Perry。首次构建会为目标平台编译原生引擎。",
+    "question": "同一套循环能在浏览器中运行吗？",
+    "answer": "使用 runGame 传入回调。文档中的 Web 构建会生成 WebAssembly，需要 wasm-pack。"
+  },
+  "watchGame": {
+    "title": "为 Apple Watch 开发游戏",
+    "intro": "用数码表冠移动标记。手表通过 runGame 回调提供每一帧。",
+    "status": "在 watchOS 上，Canvas 绘制 2D，SceneKit 绘制 3D。目前不支持 Jolt 物理或桌面延迟渲染管线。",
+    "question": "有已经发布的游戏可以在手表上试玩吗？",
+    "answer": "Bloom Jump Watch 在 App Store 上有独立的产品页面。"
+  },
+  "rayGame": {
+    "title": "用 TypeScript 编写 raylib 风格的游戏循环",
+    "intro": "在 beginDrawing 和 endDrawing 之间直接调用绘图函数。在 TypeScript 中处理颜色、形状和输入。",
+    "status": "Bloom 独立实现渲染器和 API。移植 C 函数和数据结构时，请逐一核对 Bloom 的函数签名。",
+    "question": "能直接使用 raylib 的 C 插件吗？",
+    "answer": "Bloom 不链接 raylib。依赖 raylib 原生句柄的代码需要单独集成。"
+  },
+  "godotGuide": {
+    "intro": "比较 TypeScript 游戏循环与 Godot 的节点和场景编辑器。",
+    "status": "Godot 支持从命令行运行和导出项目。发布导出前需要配置预设并安装相应的导出模板。",
+    "fit": "如果设计师需要在同一可视化编辑器中搭建场景、编辑动画和测试修改，可以选择 Godot。",
+    "question": "智能体能在不开编辑器窗口的情况下工作吗？",
+    "answer": "Godot 无头模式可以导入资源、运行脚本检查。Bloom 项目可以在终端用 Perry 编译。",
+    "flow": "编辑场景和脚本，然后运行无头 CLI。"
+  },
+  "summerGuide": {
+    "intro": "比较本地 TypeScript 构建与智能体操作 Summer 编辑器的方式。",
+    "status": "导出取决于已安装的模板和目标工具链。桌面编辑器支持 macOS 和 Windows。",
+    "fit": "想让智能体通过 MCP 操作编辑器，并用托管工具生成素材时，可以选择 Summer。",
+    "question": "连接自己的智能体需要购买托管 AI 套餐吗？",
+    "answer": "Summer 提供免费的本地 MCP 连接。托管 AI 和云服务单独计费。",
+    "flow": "通过 MCP 或 CLI 使用编辑器工具",
+    "price": "编辑器和 MCP 免费，托管 AI 收费",
+    "license": "编辑器为专有软件，智能体工具使用 MIT 许可证",
+    "targets": "视导出模板而定，支持桌面、iOS、Android 和 Web"
+  },
+  "webviewGuide": {
+    "intro": "通过 Tauri 的系统 WebView 分发 Three.js 游戏，或为原生 Bloom 适配渲染层。",
+    "status": "Tauri 在操作系统 WebView 中运行前端。请在每个目标上测试 WebGL。Bloom 桥接层支持部分 Three.js 渲染功能。",
+    "fit": "若游戏依赖浏览器 CSS、自定义 WebGL 着色器或后期处理，并且这些功能在目标 WebView 上运行良好，可选择 WebView。",
+    "question": "Bloom 会嵌入相同的 WebView 吗？",
+    "answer": "原生移植使用 Bloom 渲染器和 Web API 适配层。赛车实验记录了 HUD 修改及其对手机性能的影响。",
+    "flow": "编辑 Web 游戏并运行 Tauri CLI。"
   }
 }

@@ -2,6 +2,7 @@
 import "@fontsource-variable/nunito";
 import "@fontsource-variable/jetbrains-mono";
 import "../styles/global.css";
+import { guides, guideTitle } from "../data/guides";
 import {
   defaultLocale,
   locales,
@@ -170,6 +171,10 @@ const githubIcon = "M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.1
             <a href={localePath(locale, "/for-agents")}>{t("facts.title")}</a>
             <a href={localePath(locale, "/blog")}>{t("nav.blog")}</a>
             <a href="https://www.npmjs.com/package/@bloomengine/engine" target="_blank" rel="noopener">npm</a>
+          </div>
+          <div class="footer-col">
+            <h4>{t("guides.nav")}</h4>
+            {guides.map((guide) => <a href={localePath(locale, guide.path)}>{guideTitle(guide, t)}</a>)}
           </div>
           <div class="footer-col">
             <h4>{t("footer.community")}</h4>
