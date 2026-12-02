@@ -230,5 +230,15 @@
         "p.try2": "Her durumda: göz attığın için teşekkürler. Daha büyük parçalar geldikçe burada paylaşmaya devam edeceğiz."
       }
     }
+  },
+  "start": {
+    "title": "Kodlama ajanınızla ",
+    "accent": "yerel bir oyun geliştirin.",
+    "summary": "TypeScript ile yazın. iPhone’dan Apple Watch’a kadar oyununuzu App Store’da yayınlayın.",
+    "prompt": "Mac’imde Node.js, Rust ve Xcode komut satırı araçlarını kontrol et. Yeni bir klasörde {setup} çalıştır. {docs} içindeki döngüyü kullanarak main.ts yaz. Ok tuşlarıyla hareket ettirebileceğim bir daire çiz. {run} ile derle ve başlat.",
+    "games": "App Store’daki oyunlar",
+    "licence": "Motor lisansı",
+    "race": "Yerel yarış oyunu için ajanın çalışma süresi",
+    "minutes": "73 dk."
   }
 }

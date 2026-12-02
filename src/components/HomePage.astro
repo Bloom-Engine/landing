@@ -1,4 +1,5 @@
 ---
+import { games } from "../data/games";
 import Layout from "../layouts/Layout.astro";
 import { localePath, tFor, tListFor, type Locale } from "../i18n/ui";
 
@@ -41,6 +42,14 @@ const pipeline = tList<{ title: string; desc: string }>("home.pipeline.items");
 const backends = ["Metal", "DirectX 12", "Vulkan", "WebGPU"];
 const github = "https://github.com/Bloom-Engine/engine";
 const installCmd = "npm install @bloomengine/engine";
+const storeGames = games.flatMap((game) => {
+  const listing = game.stores.find((store) => store.kind === "apple");
+  return listing ? [{ name: game.name, url: listing.url }] : [];
+});
+const starterPrompt = t("start.prompt")
+  .replace("{setup}", "npm init -y && npm install -D @perryts/perry@0.5.1665 && npm install @bloomengine/engine@0.4.19 && npm pkg set 'perry.allow.nativeLibrary[0]=@bloomengine/*'")
+  .replace("{docs}", "https://bloomengine.dev/docs#quick-start")
+  .replace("{run}", "npx perry compile main.ts -o game && ./game");
 const heroShot = gallery[0];
 
 const githubIcon = "M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z";
@@ -70,8 +79,8 @@ const moduleIcons: Record<string, string> = {
     <div class="container hero-inner">
       <div class="hero-content">
         <p class="hero-badge"><span class="pulse" aria-hidden="true"></span>{t("home.heroBadge")} · 0.5 preview</p>
-        <h1>{t("home.heroTitlePrefix")}<span class="highlight">{t("home.heroTitleHighlight")}</span></h1>
-        <p class="hero-desc">{t("home.heroDesc")}</p>
+        <h1>{t("start.title")}<span class="highlight">{t("start.accent")}</span></h1>
+        <p class="hero-desc">{t("start.summary")}</p>
         <div class="hero-actions">
           <a href="/docs#quick-start" class="btn btn-primary">
             {t("home.getStarted")}
@@ -82,6 +91,7 @@ const moduleIcons: Record<string, string> = {
             {t("home.viewOnGithub")}
           </a>
         </div>
+        <div class="start-options">
         <div class="install">
           <span class="install-prompt" aria-hidden="true">$</span>
           <code>{installCmd}</code>
@@ -89,6 +99,16 @@ const moduleIcons: Record<string, string> = {
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
             <span data-copy-label>{t("home.install.copy")}</span>
           </button>
+        </div>
+        <div class="agent-install">
+          <details>
+            <summary>Claude Code · Codex · Cursor <small>(macOS)</small></summary>
+            <p>{starterPrompt}</p>
+          </details>
+          <button type="button" class="install-copy" data-copy={starterPrompt} data-copied={t("home.install.copied")}>
+            <span data-copy-label>{t("home.install.copy")}</span>
+          </button>
+        </div>
         </div>
       </div>
 
@@ -123,20 +143,22 @@ runGame((dt) => {"{"}
     <div class="container">
       <dl class="proof-cards">
         <div class="proof-card">
-          <dd><span class="proof-number">9</span></dd>
+          <dt class="proof-label">{t("start.games")}</dt>
+          <dd><details><summary class="proof-number">{storeGames.length}</summary>
+            <ul>{storeGames.map((g) => <li><a href={g.url}>{g.name}</a></li>)}</ul>
+          </details></dd>
+        </div>
+        <div class="proof-card">
           <dt class="proof-label">{t("home.proof.targetPlatforms")}</dt>
+          <dd><a class="proof-number" href={github + "#platforms"}>{platforms.length}</a></dd>
         </div>
         <div class="proof-card">
-          <dd><span class="proof-number">13</span></dd>
-          <dt class="proof-label">{t("home.proof.modules")}</dt>
+          <dt class="proof-label">{t("start.licence")}</dt>
+          <dd><a class="proof-number" href={github + "/blob/main/LICENSE"}>MIT</a></dd>
         </div>
         <div class="proof-card">
-          <dd><span class="proof-number">1</span></dd>
-          <dt class="proof-label">{t("home.proof.codebase")}</dt>
-        </div>
-        <div class="proof-card">
-          <dd><span class="proof-number">0</span></dd>
-          <dt class="proof-label">{t("home.proof.runtimeOverhead")}</dt>
+          <dt class="proof-label">{t("start.race")}</dt>
+          <dd><a class="proof-number" href={localePath(locale, "/blog/one-racing-game-six-ways")}>{t("start.minutes")}</a></dd>
         </div>
       </dl>
     </div>
@@ -242,7 +264,6 @@ runGame((dt) => {"{"}
     <div class="container">
       <div class="section-head" data-reveal>
         <h2>{t("home.whatsnew.title")}</h2>
-        <p>{t("home.whatsnew.desc")}</p>
       </div>
       <div class="whatsnew-grid" data-reveal>
         {whatsnew.map((c) => (
@@ -457,12 +478,20 @@ endMode3D();</code></pre>
     flex-wrap: wrap;
   }
 
+  .start-options { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem; margin-top: 1.25rem; }
+  .agent-install { display: flex; align-items: flex-start; gap: .6rem; padding: .35rem .4rem .35rem 1rem; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--code-bg); }
+  .agent-install summary { padding-block: .3rem; font-size: .85rem; }
+  summary { cursor: pointer; }
+  .agent-install p { max-width: 46ch; overflow-wrap: anywhere; margin-block: .5rem; color: var(--text-2); }
+  .proof-card dt { order: 1; }
+  .proof-card summary { display: list-item; }
+  .proof-card ul { list-style: none; margin-block: .5rem; }
+  .proof-card a:hover { color: var(--accent); }
   .install {
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
     max-width: 100%;
-    margin-top: 1.25rem;
     padding: 0.35rem 0.4rem 0.35rem 1rem;
     border: 1px solid var(--line-strong);
     border-radius: 10px;

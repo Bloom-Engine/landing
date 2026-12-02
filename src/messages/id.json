@@ -230,5 +230,15 @@
         "p.try2": "Apa pun pilihanmu: terima kasih sudah menengok. Kami akan terus posting di sini saat bagian-bagian besar mendarat."
       }
     }
+  },
+  "start": {
+    "title": "Buat game native ",
+    "accent": "bersama agen pemrograman Anda.",
+    "summary": "Tulis dalam TypeScript dan rilis di App Store, dari iPhone hingga Apple Watch.",
+    "prompt": "Di Mac saya, periksa Node.js, Rust, dan alat baris perintah Xcode. Jalankan {setup} di folder baru. Tulis main.ts dengan loop dari {docs}. Buat lingkaran yang bisa saya gerakkan dengan tombol panah. Kompilasi dan jalankan dengan {run}.",
+    "games": "Game di App Store",
+    "licence": "Lisensi engine",
+    "race": "Waktu kerja agen untuk membuat game balap native",
+    "minutes": "73 menit"
   }
 }

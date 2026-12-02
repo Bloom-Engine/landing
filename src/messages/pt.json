@@ -230,5 +230,15 @@
         "p.try2": "De qualquer forma: obrigado por dar uma olhada. Continuaremos postando aqui à medida que peças maiores forem chegando."
       }
     }
+  },
+  "start": {
+    "title": "Crie um jogo nativo ",
+    "accent": "com seu agente de programação.",
+    "summary": "Escreva em TypeScript e publique na App Store, do iPhone ao Apple Watch.",
+    "prompt": "No meu Mac, verifique Node.js, Rust e as ferramentas de linha de comando do Xcode. Em uma pasta nova, execute {setup}. Escreva main.ts com o laço de {docs}. Crie um círculo que eu possa mover com as setas. Compile e execute com {run}.",
+    "games": "Jogos na App Store",
+    "licence": "Licença do motor",
+    "race": "Tempo de trabalho do agente no jogo de corrida nativo",
+    "minutes": "73 min"
   }
 }

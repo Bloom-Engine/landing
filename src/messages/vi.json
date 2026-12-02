@@ -230,5 +230,15 @@
         "p.try2": "Dù sao đi nữa: cảm ơn vì đã ghé xem. Chúng tôi sẽ tiếp tục đăng ở đây khi các mảnh lớn hơn được hoàn thành."
       }
     }
+  },
+  "start": {
+    "title": "Tạo trò chơi chạy trực tiếp trên thiết bị ",
+    "accent": "cùng tác nhân lập trình.",
+    "summary": "Viết bằng TypeScript rồi phát hành trên App Store, từ iPhone đến Apple Watch.",
+    "prompt": "Trên máy Mac của tôi, kiểm tra Node.js, Rust và công cụ dòng lệnh Xcode. Trong thư mục mới, chạy {setup}. Viết main.ts theo vòng lặp ở {docs}. Tạo một hình tròn di chuyển được bằng phím mũi tên. Biên dịch và chạy bằng {run}.",
+    "games": "Trò chơi trên App Store",
+    "licence": "Giấy phép của engine",
+    "race": "Thời gian tác nhân làm việc để tạo trò đua xe chạy native",
+    "minutes": "73 phút"
   }
 }

@@ -230,5 +230,15 @@
         "p.try2": "어느 쪽이든: 살펴봐 주셔서 감사합니다. 더 큰 조각들이 자리잡으면 이곳에 계속 글을 올리겠습니다."
       }
     }
+  },
+  "start": {
+    "title": "코딩 에이전트와 함께 ",
+    "accent": "네이티브 게임을 만드세요.",
+    "summary": "TypeScript로 작성하고 App Store에 출시하세요. iPhone부터 Apple Watch까지 지원합니다.",
+    "prompt": "내 Mac에서 Node.js, Rust, Xcode 명령줄 도구를 확인해 줘. 새 폴더에서 {setup}을 실행해 줘. {docs}의 루프로 main.ts를 작성하고 방향키로 원을 움직이게 해 줘. {run}으로 컴파일하고 실행해 줘.",
+    "games": "App Store 출시 게임",
+    "licence": "엔진 라이선스",
+    "race": "네이티브 레이싱 게임 제작에 걸린 에이전트 작업 시간",
+    "minutes": "73분"
   }
 }

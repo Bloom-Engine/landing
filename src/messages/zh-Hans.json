@@ -230,5 +230,15 @@
         "p.try2": "无论怎样:感谢你来看一眼。随着更大的部分落地,我们会继续在这里更新。"
       }
     }
+  },
+  "start": {
+    "title": "和编程智能体一起",
+    "accent": "打造原生游戏。",
+    "summary": "用 TypeScript 编写，在 App Store 发布，让玩家在 iPhone 和 Apple Watch 上畅玩。",
+    "prompt": "在我的 Mac 上检查 Node.js、Rust 和 Xcode 命令行工具。在新目录中运行 {setup}。参照 {docs} 的游戏循环编写 main.ts，让我能用方向键移动一个圆。用 {run} 编译并启动游戏。",
+    "games": "App Store 已上线游戏",
+    "licence": "引擎许可证",
+    "race": "智能体制作原生赛车游戏的工作时间",
+    "minutes": "73 分钟"
   }
 }

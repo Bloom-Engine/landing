@@ -41,9 +41,12 @@ for (const file of messageFiles) {
   if (JSON.stringify(ids) !== JSON.stringify(expectedModules)) {
     fail(`${file}: expected ${expectedModules.length} modules, got ${ids.join(", ")}`);
   }
-  const [nine, thirteen] = numberWords[locale];
-  if (!messages.home.heroDesc.toLocaleLowerCase(locale).includes(nine)) {
-    fail(`${file}: hero does not state the nine-target platform count`);
+  const [, thirteen] = numberWords[locale];
+  for (const key of ["title", "accent", "summary", "games", "licence", "race", "minutes"]) {
+    if (!messages.start?.[key]) fail(`${file}: missing start.${key}`);
+  }
+  for (const token of ["{setup}", "{docs}", "{run}"]) {
+    if (!messages.start?.prompt.includes(token)) fail(`${file}: missing prompt token ${token}`);
   }
   if (!messages.home.modules.desc.toLocaleLowerCase(locale).includes(thirteen)) {
     fail(`${file}: module copy does not state the thirteen-module count`);
@@ -88,8 +91,9 @@ for (const required of [
 }
 
 const home = read("src/components/HomePage.astro");
-if (!home.includes('<span class="proof-number">9</span>')) fail("home platform count is not 9");
-if (!home.includes('<span class="proof-number">13</span>')) fail("home module count is not 13");
+if (!home.includes("{platforms.length}") || (home.match(/\{ name: "[^"]+", api:/g) ?? []).length !== 9) {
+  fail("platform proof must reflect the nine targets in the platform list");
+}
 
 const layout = read("src/layouts/Layout.astro");
 if (!layout.includes("alternateLocales") || !layout.includes("languageMenuPath")) {

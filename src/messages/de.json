@@ -230,5 +230,15 @@
         "p.try2": "So oder so: Danke fürs Reinschauen. Wir posten hier weiter, sobald größere Stücke landen."
       }
     }
+  },
+  "start": {
+    "title": "Baue ein natives Spiel ",
+    "accent": "mit deinem Coding-Agenten.",
+    "summary": "Schreib es in TypeScript. Bring es in den App Store, vom iPhone bis zur Apple Watch.",
+    "prompt": "Prüfe auf meinem Mac Node.js, Rust und die Xcode-Kommandozeilentools. Führe in einem neuen Ordner {setup} aus. Schreibe main.ts mit der Spielschleife aus {docs}. Erstelle einen Kreis, den ich mit den Pfeiltasten bewegen kann. Kompiliere und starte das Spiel mit {run}.",
+    "games": "Spiele im App Store",
+    "licence": "Engine-Lizenz",
+    "race": "Arbeitszeit des Agenten für das native Rennspiel",
+    "minutes": "73 Min."
   }
 }

@@ -245,5 +245,15 @@
         "p.try2": "Either way: thanks for taking a look. We will keep posting here as bigger pieces land."
       }
     }
+  },
+  "start": {
+    "title": "Build a native game ",
+    "accent": "with your coding agent.",
+    "summary": "Write it in TypeScript. Bring it to the App Store, from iPhone to Apple Watch.",
+    "prompt": "On my Mac, check Node.js, Rust and the Xcode command line tools. In a new folder run {setup}. Write main.ts using the loop in {docs}. Make a circle I can move with the arrow keys. Compile and launch it with {run}.",
+    "games": "Games on the App Store",
+    "licence": "Engine licence",
+    "race": "Agent working time for the native racer",
+    "minutes": "73 min"
   }
 }
