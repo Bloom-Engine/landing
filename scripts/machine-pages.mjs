@@ -68,7 +68,7 @@ export async function buildMachinePages({ dir }) {
     });
     const body = markdown.turndown(main.html()).trim() + "\n";
     await writeFile(path.join(dist, route + ".md"), body);
-    pages.set(route, { heading, canonical, body, sections });
+    pages.set(route, { heading, canonical, body, sections, locale: $("html").attr("lang") });
   }
 
   const docs = pages.get("/docs");
@@ -82,7 +82,19 @@ export async function buildMachinePages({ dir }) {
     const page = pages.get(route);
     return `- [${page.heading}](${page.canonical}.md)`;
   });
-  const index = ["# Bloom Engine", "", ...links, "- [llms-full.txt](" + home.canonical + "llms-full.txt)", "", "## " + docs.heading, "", ...docs.sections.map((s) => `- [${s.title}](${s.url})`), ""];
+  const comparisons = new Map();
+  for (const [route, page] of pages) {
+    const family = page.locale === "en" ? route : route.slice(page.locale.length + 1);
+    if (!/^\/(compare(?:\/|$)|alternatives\/)/.test(family)) continue;
+    if (!comparisons.has(family)) comparisons.set(family, []);
+    comparisons.get(family).push(page);
+  }
+  const comparisonLinks = [...comparisons].sort(([a],[b]) => a.localeCompare(b)).map(([family, variants]) => {
+    const links = variants.filter(page => page.locale !== "en").map(page => `[${page.locale}](${page.canonical}.md)`);
+    const english = pages.get(family);
+    return `- [${english.heading}](${english.canonical}.md) · ${links.join(" · ")}`;
+  });
+  const index = ["# Bloom Engine", "", ...links, "- [llms-full.txt](" + home.canonical + "llms-full.txt)", "", "## " + pages.get("/compare").heading, "", ...comparisonLinks, "", "## " + docs.heading, "", ...docs.sections.map((s) => `- [${s.title}](${s.url})`), ""];
   await writeFile(path.join(dist, "llms.txt"), index.join("\n"));
   await writeFile(path.join(dist, "llms-full.txt"), docs.body);
 }
