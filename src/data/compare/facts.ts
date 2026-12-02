@@ -30,6 +30,7 @@ export const sources: Record<string, string> = {
   unityPrice: "https://unity.com/products", unityLicense: "https://unity.com/legal/editor-terms-of-service/software",
   unityRelease: "https://services.api.unity.com/unity/editor/release/v1/releases?limit=20",
   unityPlatforms: "https://docs.unity3d.com/6000.0/Documentation/Manual/system-requirements.html",
+  unityPhysics: "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Rigidbody.html",
   unityRender: "https://docs.unity3d.com/6000.1/Documentation/Manual/srp-setting-render-pipeline-asset.html",
   ue: "https://www.unrealengine.com/news/unreal-engine-5-8-is-now-available", ueLicense: "https://www.unrealengine.com/en-US/license",
   ueRelease: "https://forums.unrealengine.com/t/5-8-4-hotfix-released/2842775",
@@ -90,5 +91,27 @@ export const products: Product[] = [
     language:value("GDScript","summer"), licence:copy("summerLicense","summer"), version:copy("summerVersion","summerDownload","summerAgent"),
     editor:value("Summer Engine (macOS / Windows)","summerDownload"), platform:copy("summerTargets","summerPublish","summerIndex"),
     flow:copy("summerFlow","summer","summerAgent"), price:copy("summerPrice","summerPrice","summer"), mobile:value("iOS / Android","summerIndex","summerPublish"),
+  }},
+  {id:"bevy", name:"Bevy", race:"apple", refs:["bevy","bevyRelease","bevyEditor","firstPost"], facts:{
+    language:value("Rust","bevy"), licence:value("MIT / Apache-2.0","bevyRelease"), version:value("0.20.1","bevyRelease"),
+    editor:copy("bevyEditor","bevyEditor"), platform:value("Windows · macOS · Linux · Web · iOS · Android","bevy"), render:value("wgpu · 2D / 3D","bevy","bevyRelease"),
+    physics:value("avian3d","firstPost"), flow:value("Cargo · Rust ECS","bevyRelease","firstPost"), price:copy("priceNoFee","bevyRelease"), mobile:copy("native","bevy"),
+  }},
+  {id:"unity", name:"Unity", race:"windows", refs:["unityPrice","unityLicense","unityPlatforms","secondPost"], facts:{
+    language:value("C#","secondPost"), licence:copy("proprietary","unityLicense"), version:value("6000.6.11f1","unityRelease"),
+    editor:value("Unity Editor","unityPrice"), platform:copy("consoleTargets","unityPlatforms","unityPrice"), render:value("URP / HDRP","unityRender"),
+    physics:value("Rigidbody","unityPhysics"), flow:copy("unityFlow","secondPost"), price:copy("unityPrice","unityLicense","unityPrice"),
+    mobile:copy("native","unityPlatforms"),
+  }},
+  {id:"unreal", name:"Unreal Engine", race:"windows", refs:["ue","ueLicense","uePlatform","secondPost"], facts:{
+    language:value("C++ / Blueprint","ue","secondPost"), licence:copy("proprietary","ueLicense"), version:value("5.8.4","ueRelease"),
+    editor:value("Unreal Editor","ue"), platform:copy("ueTargets","uePlatform"), render:value("Lumen","ue"), physics:value("Chaos","ue"),
+    flow:copy("unrealFlow","secondPost"), price:copy("unrealPrice","ueLicense"), mobile:copy("native","uePlatform"),
+  }},
+  {id:"cpp-sdl3", name:"C++/SDL3", race:"windows", refs:["sdl","sdlPlatforms","secondPost"], facts:{
+    language:value("C / C++","sdl"), licence:value("zlib","sdl"), version:value("3.4.22","sdlRelease"),
+    editor:copy("code","sdl","secondPost"), platform:value("Windows · macOS · Linux · iOS · Android · Emscripten","sdlPlatforms"),
+    render:value("SDL_Renderer / SDL_GPU · OpenGL","sdl","secondPost"), physics:copy("sdlPhysics","secondPost"), flow:copy("external","secondPost"),
+    price:copy("priceNoFee","sdl"), mobile:copy("native","sdlPlatforms"),
   }},
 ];
