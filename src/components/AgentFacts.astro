@@ -1,0 +1,34 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { platforms, starterSetup, starterRun } from "../data/engine";
+import { tFor, tListFor, localePath, type Locale } from "../i18n/ui";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = tFor(locale);
+const modules = tListFor(locale)<{id: string; desc: string}>("home.modules.items");
+---
+<Layout locale={locale} title={t("facts.title")} description={t("facts.desc")} pathWithoutLocale="/for-agents">
+  <section class="page-hero"><div class="container">
+    <h1>{t("facts.title")}</h1><p class="page-desc">{t("facts.desc")}</p>
+  </div></section>
+  <article class="container reference">
+    <p>{t("start.licence")} · <a href="https://github.com/Bloom-Engine/engine/blob/main/LICENSE">MIT</a></p>
+    <h2>{t("facts.install")}</h2><p>Node.js · Rust · Xcode Command Line Tools</p>
+    <pre><code>{starterSetup.split(" && ").join("\n")}</code></pre>
+    <a href="/docs#quick-start">main.ts</a>
+    <pre><code>{starterRun}</code></pre>
+    <h2>{t("facts.targets")}</h2>
+    <dl>{platforms.map((p) => <div><dt>{p.name}</dt><dd>{p.api}</dd></div>)}</dl>
+    <h2>{t("facts.modules")} · 0.4.19</h2>
+    <dl>{modules.map((m) => <div><dt><a href={`/docs#${m.id}`}><code>{m.id}</code></a></dt><dd>{m.desc}</dd></div>)}</dl>
+    <h2>{t("facts.docsIndex")}</h2>
+    <p><a href="/docs">{t("nav.docs")}</a> · <a href={localePath(locale, "/templates")}>{t("templates.title")}</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+  </article>
+</Layout>
+<style>
+  .reference { max-width: 52rem; padding-block: 2rem var(--section-y); }
+  h2 { margin: 2.5rem 0 1rem; }
+  dl div { display: grid; grid-template-columns: minmax(6rem, 1fr) 3fr; gap: .75rem; border-bottom: 1px solid var(--line); padding-block: .5rem; }
+  pre { background: var(--code-bg); padding: 1rem; margin-block: 1rem; overflow-x: auto; }
+</style>

@@ -250,5 +250,13 @@
     "racer": "把赛道改成单人计时赛，并记录最快圈速。",
     "chess": "把棋盘改成只有一步胜招的国际象棋谜题。",
     "raceDesc": "与对手竞速三圈的街机赛车游戏。"
+  },
+  "facts": {
+    "title": "面向编程智能体的 Bloom Engine",
+    "desc": "Bloom 是 TypeScript 游戏引擎。Perry 编译原生版本，Web 目标使用 WebAssembly。",
+    "install": "在 macOS 上安装",
+    "targets": "平台和图形 API",
+    "modules": "API 模块",
+    "docsIndex": "文档索引"
   }
 }

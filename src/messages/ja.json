@@ -250,5 +250,13 @@
     "racer": "サーキットをベストラップ計測付きのタイムトライアルにしてください。",
     "chess": "チェス盤を勝ち手が一つだけのパズルにしてください。",
     "raceDesc": "ライバル車と3周を競うアーケードレース。"
+  },
+  "facts": {
+    "title": "コーディングエージェント向け Bloom Engine",
+    "desc": "Bloom は TypeScript のゲームエンジンです。ネイティブ版のコンパイルには Perry、Web 版には WebAssembly を使用します。",
+    "install": "macOS でのインストール",
+    "targets": "プラットフォームとグラフィックス API",
+    "modules": "API モジュール",
+    "docsIndex": "ドキュメント索引"
   }
 }

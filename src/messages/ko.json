@@ -250,5 +250,13 @@
     "racer": "서킷을 최고 랩 기록이 있는 타임 트라이얼로 바꿔 줘.",
     "chess": "체스판을 승리 수가 하나뿐인 퍼즐로 바꿔 줘.",
     "raceDesc": "라이벌 자동차와 세 바퀴를 겨루는 아케이드 레이싱 게임."
+  },
+  "facts": {
+    "title": "코딩 에이전트를 위한 Bloom Engine",
+    "desc": "Bloom은 TypeScript 게임 엔진입니다. Perry가 네이티브 빌드를 컴파일하며 웹 대상은 WebAssembly를 사용합니다.",
+    "install": "macOS 설치",
+    "targets": "플랫폼 및 그래픽 API",
+    "modules": "API 모듈",
+    "docsIndex": "문서 색인"
   }
 }

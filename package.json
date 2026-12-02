@@ -17,6 +17,10 @@
   },
   "devDependencies": {
     "@bloomengine/engine": "^0.4.16",
+    "cheerio": "^1.2.0",
+    "sharp": "^0.35.6",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2",
     "typescript": "^5.9.3"
   }
 }

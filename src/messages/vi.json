@@ -250,5 +250,13 @@
     "racer": "Biến đường đua thành cuộc đua tính giờ cá nhân có lưu kỷ lục vòng.",
     "chess": "Biến bàn cờ thành câu đố có đúng một nước đi thắng.",
     "raceDesc": "Trò đua xe arcade ba vòng với các xe đối thủ."
+  },
+  "facts": {
+    "title": "Bloom Engine dành cho tác nhân lập trình",
+    "desc": "Bloom là engine trò chơi TypeScript. Perry biên dịch bản chạy native. Bản web dùng WebAssembly.",
+    "install": "Cài đặt trên macOS",
+    "targets": "Nền tảng và API đồ họa",
+    "modules": "Mô-đun API",
+    "docsIndex": "Mục lục tài liệu"
   }
 }

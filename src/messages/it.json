@@ -250,5 +250,13 @@
     "racer": "Trasforma il circuito in una prova a cronometro con il miglior giro.",
     "chess": "Trasforma la scacchiera in un problema con una sola mossa vincente.",
     "raceDesc": "Una gara arcade di tre giri contro auto rivali."
+  },
+  "facts": {
+    "title": "Bloom Engine per agenti di programmazione",
+    "desc": "Bloom è un motore di gioco TypeScript. Perry compila le versioni native. Il target web usa WebAssembly.",
+    "install": "Installazione su macOS",
+    "targets": "Piattaforme e API grafiche",
+    "modules": "Moduli API",
+    "docsIndex": "Indice della documentazione"
   }
 }

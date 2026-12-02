@@ -250,5 +250,13 @@
     "racer": "Mach aus der Rennstrecke ein Zeitfahren mit Bestzeit.",
     "chess": "Mach aus dem Brett ein Schachrätsel mit einem Gewinnzug.",
     "raceDesc": "Ein Arcade-Rennen über drei Runden gegen andere Autos."
+  },
+  "facts": {
+    "title": "Bloom Engine für Coding-Agenten",
+    "desc": "Bloom ist eine TypeScript-Spiele-Engine. Perry kompiliert native Builds. Das Web-Ziel verwendet WebAssembly.",
+    "install": "Installation unter macOS",
+    "targets": "Plattformen und Grafik-APIs",
+    "modules": "API-Module",
+    "docsIndex": "Dokumentationsverzeichnis"
   }
 }

@@ -91,7 +91,7 @@ for (const required of [
 }
 
 const home = read("src/components/HomePage.astro");
-if (!home.includes("{platforms.length}") || (home.match(/\{ name: "[^"]+", api:/g) ?? []).length !== 9) {
+if (!home.includes("{platforms.length}") || (read("src/data/engine.ts").match(/\{ name: "[^"]+", api:/g) ?? []).length !== 9) {
   fail("platform proof must reflect the nine targets in the platform list");
 }
 

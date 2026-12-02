@@ -1,6 +1,9 @@
 import { defineConfig } from "astro/config";
 
+import { buildMachinePages } from "./scripts/machine-pages.mjs";
+
 export default defineConfig({
+  integrations: [{ name: "machine-pages", hooks: { "astro:build:done": buildMachinePages } }],
   i18n: {
     defaultLocale: "en",
     locales: [

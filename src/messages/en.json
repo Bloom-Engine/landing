@@ -265,5 +265,13 @@
     "racer": "Turn the circuit into a solo time trial with a best-lap clock.",
     "chess": "Turn the board into a chess puzzle with a single winning move.",
     "raceDesc": "An arcade racer with a three-lap circuit and rival cars."
+  },
+  "facts": {
+    "title": "Bloom Engine for coding agents",
+    "desc": "Bloom is a TypeScript game engine. Perry compiles native builds. The web target uses WebAssembly.",
+    "install": "Installation on macOS",
+    "targets": "Platforms and graphics APIs",
+    "modules": "API modules",
+    "docsIndex": "Documentation index"
   }
 }

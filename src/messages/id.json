@@ -250,5 +250,13 @@
     "racer": "Ubah lintasan menjadi balapan solo dengan catatan waktu putaran terbaik.",
     "chess": "Ubah papan menjadi teka-teki catur dengan satu langkah kemenangan.",
     "raceDesc": "Balapan arcade tiga putaran melawan mobil lawan."
+  },
+  "facts": {
+    "title": "Bloom Engine untuk agen pemrograman",
+    "desc": "Bloom adalah engine game TypeScript. Perry mengompilasi build native. Target web menggunakan WebAssembly.",
+    "install": "Instalasi di macOS",
+    "targets": "Platform dan API grafis",
+    "modules": "Modul API",
+    "docsIndex": "Indeks dokumentasi"
   }
 }
