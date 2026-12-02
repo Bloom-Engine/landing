@@ -21,11 +21,12 @@ const faq = {
   "@context": "https://schema.org", "@type": "FAQPage",
   mainEntity: [{ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } }],
 };
-const comparison = guide.other && {
+const comparisonRows: Record<string, string[]> = {
   godotGuide: ["GDScript · C# · C++ (GDExtension)", "MIT", "Windows · macOS · Linux · Android · iOS · Web", msg("flow"), t("guides.free")],
   summerGuide: ["GDScript", msg("license"), msg("targets"), msg("flow"), msg("price")],
   webviewGuide: ["JavaScript / TypeScript · Rust (Tauri)", "Three.js: MIT · Tauri: MIT / Apache-2.0", "Windows · macOS · Linux · Android · iOS", msg("flow"), t("guides.free")],
-}[guide.key];
+};
+const comparison = guide.other ? comparisonRows[guide.key] : undefined;
 const bloom = ["TypeScript", "MIT", platforms.map((p) => p.name).join(" · "), t("guides.bloomFlow"), t("guides.free")];
 const labels = ["guides.language", "start.licence", "home.proof.targetPlatforms", "guides.workflow", "guides.pricing"];
 ---

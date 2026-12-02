@@ -239,13 +239,14 @@
     "games": "Jeux sur l’App Store",
     "licence": "Licence du moteur",
     "race": "Temps de travail de l’agent pour le jeu de course natif",
+    "followup": "Essai complémentaire sur Windows",
     "minutes": "73 min"
   },
   "templates": {
     "title": "Modèles de jeux",
     "intro": "Choisissez un jeu, ouvrez son code et confiez une première modification à votre agent.",
     "link": "Partir de ce jeu",
-    "clone": "Clone {repo}. {setup}",
+    "clone": "Clone {repo}. Suis {guide} pour compiler le jeu. {goal} Lance le jeu modifié et teste le changement.",
     "shooter": "Transforme cette arène en épreuve de survie chronométrée.",
     "racer": "Transforme le circuit en contre-la-montre avec un record au tour.",
     "chess": "Transforme le plateau en problème d’échecs avec un seul coup gagnant.",
@@ -257,6 +258,7 @@
     "install": "Installation sur macOS",
     "targets": "Plateformes et API graphiques",
     "modules": "Modules de l’API",
+    "versionNote": "Dans la version 0.4.16 utilisée pour vérifier les types du démarrage rapide, Texture utilise id. Le projet de départ utilise 0.4.19, qui exporte VFX et Quality. La référence 0.5 utilise Texture.handle.",
     "docsIndex": "Index de la documentation"
   },
   "guides": {
@@ -326,5 +328,17 @@
     "question": "Bloom embarque-t-il la même WebView ?",
     "answer": "Le port natif utilise le rendu Bloom et un adaptateur d’API web. L’article sur le jeu de course détaille les changements de HUD et leurs effets sur téléphone.",
     "flow": "Modifier le jeu web et lancer la CLI Tauri."
+  },
+  "community": {
+    "discord": "Rejoindre Discord",
+    "email": "Adresse e-mail",
+    "subscribe": "Recevoir les actualités",
+    "pending": "Discord et l’inscription par e-mail seront bientôt disponibles."
+  },
+  "gamePrompts": {
+    "copy": "Copier la consigne",
+    "shooter": "Un jeu de tir à la troisième personne avec des vagues d’ennemis en arène.",
+    "chess": "Un échiquier en bois en 3D avec un adversaire informatique hors ligne.",
+    "racerAlt": "Écran d’arrivée et temps au tour dans Bloom Racer"
   }
 }

@@ -239,13 +239,14 @@
     "games": "Game di App Store",
     "licence": "Lisensi engine",
     "race": "Waktu kerja agen untuk membuat game balap native",
+    "followup": "Eksperimen lanjutan di Windows",
     "minutes": "73 menit"
   },
   "templates": {
     "title": "Templat game",
     "intro": "Pilih game, buka kode sumbernya, lalu berikan tugas pertama kepada agen Anda.",
     "link": "Mulai dari game ini",
-    "clone": "Klon {repo}. {setup}",
+    "clone": "Klon {repo}. Ikuti {guide} untuk membangun game. {goal} Jalankan game yang dimodifikasi dan uji perubahannya.",
     "shooter": "Ubah arena ini menjadi tantangan bertahan hidup berbatas waktu.",
     "racer": "Ubah lintasan menjadi balapan solo dengan catatan waktu putaran terbaik.",
     "chess": "Ubah papan menjadi teka-teki catur dengan satu langkah kemenangan.",
@@ -257,6 +258,7 @@
     "install": "Instalasi di macOS",
     "targets": "Platform dan API grafis",
     "modules": "Modul API",
+    "versionNote": "Pada 0.4.16 yang dipakai untuk pemeriksaan tipe panduan awal, Texture memakai id. Proyek awal memakai 0.4.19 yang mengekspor VFX dan Quality. Referensi 0.5 memakai Texture.handle.",
     "docsIndex": "Indeks dokumentasi"
   },
   "guides": {
@@ -326,5 +328,17 @@
     "question": "Apakah Bloom menyematkan WebView yang sama?",
     "answer": "Port native memakai renderer Bloom dan adaptor API web. Artikel game balap mencatat perubahan HUD dan pengaruhnya pada kinerja ponsel.",
     "flow": "Edit game web dan jalankan CLI Tauri."
+  },
+  "community": {
+    "discord": "Gabung Discord",
+    "email": "Alamat email",
+    "subscribe": "Daftar untuk kabar terbaru",
+    "pending": "Discord dan pendaftaran email akan segera tersedia."
+  },
+  "gamePrompts": {
+    "copy": "Salin prompt",
+    "shooter": "Game tembak-menembak orang ketiga dengan gelombang musuh dalam arena tertutup.",
+    "chess": "Papan catur kayu 3D dengan lawan komputer yang bisa dimainkan secara luring.",
+    "racerAlt": "Layar finis dan waktu putaran di Bloom Racer"
   }
 }

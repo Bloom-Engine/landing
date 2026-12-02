@@ -2,6 +2,24 @@
 
 Audit date: 2 December 2026. Branch `landing/agent-start-and-templates` starts at `29a5f27`, the checked-out revision containing both live racer articles. Engine evidence comes from public `main` at `3cde278`.
 
+## Delivery on the local branch
+
+| Phase | Result |
+| --- | --- |
+| 1 | Implemented hero variant 1, the copyable macOS prompt and four linked proof cards. In an empty project, installed released Perry 0.5.1665 and Bloom 0.4.19 with npm, compiled an arrow-key-controlled game and launched the native executable. The renderer initialized and the process stayed running until the test stopped it. |
+| 2 | Added Bloom Shooter, the native racer and tuichess to the templates page. Prompts point agents to each game's own build instructions and request a specific playable change. Checked those instructions and entry points in fresh public checkouts. Verification covered the clone paths and clipboard payloads. Full native builds of the three remix projects were outside this test. The showcase now links to matching templates. Its existing live store badges resolved during the link check. |
+| 3 | The build produces a hreflang sitemap, robots file, LLM index, full docs, Markdown counterparts and localized share images. The facts page lists installation, the released module set, graphics APIs and targets. Localized docs Markdown serves the English reference, consistent with the HTML docs redirects. |
+| 4 | Added all four guides and three comparisons, including source links, code, current limitations, FAQ markup and localized footer navigation. The WebView comparison uses Tauri. |
+| 5 | Added Discord and email placeholders in the footer and final CTA. The controls explain their pending status. No signup data is collected. |
+
+## Verification results
+
+- The nine new page types have 117 localized HTML routes. The production build includes their Markdown and social images. The CI test now checks catalog keys and prompt substitutions, route language, canonicals, sitemap alternates, Markdown, image dimensions and structured data.
+- Checked 198 canonical pages, 381 distinct local HTTP paths and 68 external or live-only destinations. Every local link and fragment resolved. The npm package page declined automated requests (403). Verified the package through the npm registry and installed it in the starter test.
+- Keyboard and clipboard checks covered both start options and the template prompts. Browser checks caught a narrow-screen overflow in the homepage code samples. The example cards now shrink to the available width and retain horizontal scrolling inside each code sample.
+- Mobile Lighthouse 13.6.0 on the local Astro production preview scored **99 performance, 100 accessibility, 100 best practices and 100 SEO**. The original checkout scored 98–99, 98, 100 and 100 on the same preview setup. The final homepage measured 2.0 s largest contentful paint, 0 ms total blocking time and zero layout shift. Responsive hero images reduce the mobile download, and the footer now has a sequential heading order.
+- All five implementation commits are local. Production still serves the pre-change site.
+
 ## What exists
 
 - Astro 5 builds static HTML into `dist/`. English routes live at the root. Mirrored `src/pages/[lang]` routes use `getStaticPaths()` for the other 12 locales. Shared components read `src/messages/*.json` through `tFor` and `tListFor`, which fall back to English. `localePath` builds links. `Layout.astro` supplies canonical URLs, hreflang, social metadata, the language switcher and clipboard handling.
@@ -56,6 +74,8 @@ Before Phase 1, record a local production-build Lighthouse baseline. In every ph
 At finish, serve the production build locally, request every new localized route and Markdown counterpart, and validate the discovery files, hreflang, structured data and share images. Run a link and fragment checker, test clipboard and keyboard behavior and narrow layouts, and repeat homepage Lighthouse under the baseline conditions. Fix regressions and record outcomes, skips, reasons and outstanding items here. One local commit per implementation phase. No deployment.
 
 ## Needs Ralph
+
+- Review the translations in de, es, fr, it, ja, ko, pt, th, tr, vi, id and zh-Hans before publication. English is the source.
 
 - For live community signup, supply the Discord invite URL and the email provider, audience/list and public form endpoint. Placeholders are in scope for Phase 5.
 - Supply a documented Steam release or publishing path before mentioning Steam in the hero. An engine-specific starter command and MCP endpoint would also need public sources. The proposed prompt uses manual Bloom setup.

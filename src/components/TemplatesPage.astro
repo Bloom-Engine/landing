@@ -14,7 +14,10 @@ const t = tFor(locale);
   </div></section>
   <section class="showcase container"><div class="showcase-grid">
     {templates.map((game) => {
-      const prompt = t("templates.clone").replace("{repo}", game.repo).replace("{setup}", t("templates." + game.id)) + "\n\n" + game.setup;
+      const prompt = t("templates.clone")
+        .replace("{repo}", game.repo)
+        .replace("{guide}", game.buildGuide)
+        .replace("{goal}", t("templates." + game.id));
       return <article class="showcase-card" id={game.id}>
         <a href={game.repo} class="showcase-preview"><img src={game.image} width="1200" height="675" alt={t(game.alt)} loading="lazy" /></a>
         <div class="showcase-info">
@@ -22,7 +25,7 @@ const t = tFor(locale);
           <a href={game.repo}>{t("home.viewOnGithub")}</a>
           <p>{t("templates." + game.id)}</p>
           <button type="button" class="btn btn-secondary btn-sm" data-copy={prompt} data-copied={t("home.install.copied")}>
-            <span data-copy-label>{t("home.install.copy")}</span>
+            <span data-copy-label>{t("gamePrompts.copy")}</span>
           </button>
         </div>
       </article>

@@ -1,6 +1,9 @@
 ---
+import { Image } from "astro:assets";
+import heroImage from "../../public/games/jonah/throw.webp";
 import { games } from "../data/games";
 import { platforms, installCmd, starterSetup, starterRun, docsQuickStart } from "../data/engine";
+import CommunitySignup from "./CommunitySignup.astro";
 import Layout from "../layouts/Layout.astro";
 import { localePath, tFor, tListFor, type Locale } from "../i18n/ui";
 
@@ -93,7 +96,7 @@ const moduleIcons: Record<string, string> = {
             <p>{starterPrompt}</p>
           </details>
           <button type="button" class="install-copy" data-copy={starterPrompt} data-copied={t("home.install.copied")}>
-            <span data-copy-label>{t("home.install.copy")}</span>
+            <span data-copy-label>{t("gamePrompts.copy")}</span>
           </button>
         </div>
         </div>
@@ -101,7 +104,8 @@ const moduleIcons: Record<string, string> = {
 
       <div class="hero-stage">
         <a href={localePath(locale, "/showcase")} class="hero-shot">
-          <img src={heroShot.image} alt={t(heroShot.altKey)} width={heroShot.width} height={heroShot.height} fetchpriority="high" />
+          <Image src={heroImage} alt={t(heroShot.altKey)} widths={[480, 800, 1200, 1600]}
+            sizes="(max-width: 1024px) 95vw, 600px" format="webp" loading="eager" fetchpriority="high" />
           <span class="hero-shot-caption">
             <span class="tag">{t("home.game.badge")}</span>
             <span class="hero-shot-name">{heroShot.name}</span>
@@ -146,6 +150,7 @@ runGame((dt) => {"{"}
         <div class="proof-card">
           <dt class="proof-label">{t("start.race")}</dt>
           <dd><a class="proof-number" href={localePath(locale, "/blog/one-racing-game-six-ways")}>{t("start.minutes")}</a></dd>
+          <dd class="follow-up"><a href={localePath(locale, "/blog/same-prompt-three-more-engines")}>{t("start.followup")}</a></dd>
         </div>
       </dl>
     </div>
@@ -361,6 +366,7 @@ endMode3D();</code></pre>
             {t("home.cta.button")}
           </a>
         </div>
+        <CommunitySignup locale={locale} location="cta" />
       </div>
     </div>
   </section>
@@ -471,6 +477,7 @@ endMode3D();</code></pre>
   summary { cursor: pointer; }
   .agent-install p { max-width: 46ch; overflow-wrap: anywhere; margin-block: .5rem; color: var(--text-2); }
   .proof-card dt { order: 1; }
+  .follow-up { order: 2; margin-top: .5rem; font-size: .85rem; }
   .proof-card summary { display: list-item; }
   .proof-card ul { list-style: none; margin-block: .5rem; }
   .proof-card a:hover { color: var(--accent); }
@@ -1020,6 +1027,8 @@ endMode3D();</code></pre>
   }
 
   /* Examples */
+  .example-card { min-width: 0; }
+
   .examples-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

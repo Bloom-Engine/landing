@@ -1,0 +1,27 @@
+---
+import { tFor, type Locale } from "../i18n/ui";
+
+interface Props { locale: Locale; location: "footer" | "cta" }
+const { locale, location } = Astro.props;
+const t = tFor(locale);
+const notice = location + "-community-status";
+---
+<div class="community-signup">
+  <a role="link" aria-disabled="true" aria-describedby={notice}>{t("community.discord")}</a>
+  <div class="email-signup">
+    <label for={location + "-email"}>{t("community.email")}</label>
+    <div class="controls">
+      <input id={location + "-email"} type="email" autocomplete="email" disabled aria-describedby={notice} />
+      <button type="button" class="btn btn-secondary btn-sm" disabled>{t("community.subscribe")}</button>
+    </div>
+  </div>
+  <small id={notice}>{t("community.pending")}</small>
+</div>
+<style>
+  .community-signup { display: grid; gap: .55rem; margin-block: 1rem; text-align: start; max-width: 24rem; }
+  .community-signup a, small { color: var(--text-3); }
+  label { display: block; font-size: .9rem; }
+  .controls { display: flex; flex-wrap: wrap; gap: .5rem; }
+  input { min-width: 0; width: 10rem; padding: .5rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--code-bg); color: var(--text); }
+  button:disabled { cursor: default; color: var(--text-3); }
+</style>

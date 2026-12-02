@@ -239,13 +239,14 @@
     "games": "Juegos en el App Store",
     "licence": "Licencia del motor",
     "race": "Tiempo de trabajo del agente para el juego de carreras nativo",
+    "followup": "Segunda prueba en Windows",
     "minutes": "73 min"
   },
   "templates": {
     "title": "Plantillas de juegos",
     "intro": "Elige un juego, abre su código y encarga a tu agente el primer cambio.",
     "link": "Empezar con este juego",
-    "clone": "Clona {repo}. {setup}",
+    "clone": "Clona {repo}. Sigue {guide} para compilar el juego. {goal} Ejecuta el juego modificado y prueba el cambio.",
     "shooter": "Convierte la arena en un desafío de supervivencia contrarreloj.",
     "racer": "Convierte el circuito en una contrarreloj con récord de vuelta.",
     "chess": "Convierte el tablero en un problema de ajedrez con una jugada ganadora.",
@@ -257,6 +258,7 @@
     "install": "Instalación en macOS",
     "targets": "Plataformas y API gráficas",
     "modules": "Módulos de la API",
+    "versionNote": "En 0.4.16, la versión usada para comprobar los tipos del inicio rápido, Texture usa id. El proyecto inicial usa 0.4.19, que exporta VFX y Quality. La referencia de 0.5 usa Texture.handle.",
     "docsIndex": "Índice de documentación"
   },
   "guides": {
@@ -326,5 +328,17 @@
     "question": "¿Bloom integra la misma WebView?",
     "answer": "El port nativo usa el motor gráfico de Bloom y un adaptador de API web. El artículo del juego de carreras explica los cambios del HUD y su efecto en móviles.",
     "flow": "Editar el juego web y ejecutar la CLI de Tauri."
+  },
+  "community": {
+    "discord": "Únete a Discord",
+    "email": "Correo electrónico",
+    "subscribe": "Suscribirse a las novedades",
+    "pending": "Discord y la suscripción por correo estarán disponibles próximamente."
+  },
+  "gamePrompts": {
+    "copy": "Copiar prompt",
+    "shooter": "Un juego de disparos en tercera persona con oleadas de enemigos en arenas cerradas.",
+    "chess": "Un tablero de ajedrez de madera en 3D con rival sin conexión.",
+    "racerAlt": "Pantalla de llegada y tiempos de vuelta en Bloom Racer"
   }
 }

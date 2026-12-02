@@ -239,13 +239,14 @@
     "games": "Giochi sull’App Store",
     "licence": "Licenza del motore",
     "race": "Tempo di lavoro dell’agente per il gioco di corse nativo",
+    "followup": "Seconda prova su Windows",
     "minutes": "73 min"
   },
   "templates": {
     "title": "Modelli di gioco",
     "intro": "Scegli un gioco, apri il codice e affida la prima modifica al tuo agente.",
     "link": "Inizia da questo gioco",
-    "clone": "Clona {repo}. {setup}",
+    "clone": "Clona {repo}. Segui {guide} per compilare il gioco. {goal} Avvia il gioco modificato e verifica il cambiamento.",
     "shooter": "Trasforma l’arena in una sfida di sopravvivenza a tempo.",
     "racer": "Trasforma il circuito in una prova a cronometro con il miglior giro.",
     "chess": "Trasforma la scacchiera in un problema con una sola mossa vincente.",
@@ -257,6 +258,7 @@
     "install": "Installazione su macOS",
     "targets": "Piattaforme e API grafiche",
     "modules": "Moduli API",
+    "versionNote": "Nella versione 0.4.16 usata per verificare i tipi della guida rapida, Texture usa id. Il progetto iniziale usa 0.4.19, che esporta VFX e Quality. Il riferimento 0.5 usa Texture.handle.",
     "docsIndex": "Indice della documentazione"
   },
   "guides": {
@@ -326,5 +328,17 @@
     "question": "Bloom incorpora la stessa WebView?",
     "answer": "Il port nativo usa il renderer Bloom e un adattatore per le API web. L’articolo sul gioco di corse descrive le modifiche all’HUD e gli effetti su telefono.",
     "flow": "Modificare il gioco web ed eseguire la CLI Tauri."
+  },
+  "community": {
+    "discord": "Unisciti a Discord",
+    "email": "Indirizzo e-mail",
+    "subscribe": "Iscriviti agli aggiornamenti",
+    "pending": "Discord e le iscrizioni via e-mail saranno disponibili a breve."
+  },
+  "gamePrompts": {
+    "copy": "Copia il prompt",
+    "shooter": "Uno sparatutto in terza persona con ondate di nemici nelle arene.",
+    "chess": "Una scacchiera di legno in 3D con un avversario controllato dal computer offline.",
+    "racerAlt": "Schermata di arrivo e tempi sul giro in Bloom Racer"
   }
 }

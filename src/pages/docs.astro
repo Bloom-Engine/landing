@@ -1,5 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { defaultLocale, tFor } from "../i18n/ui";
+const t = tFor(defaultLocale);
 ---
 
 <Layout
@@ -13,7 +15,7 @@ import Layout from "../layouts/Layout.astro";
       <h1>Documentation</h1>
       <p class="page-desc">A quick-start guide and overview of Bloom's public modules.</p>
       <p class="language-notice"><strong>Language:</strong> The technical reference is maintained in English. The language menu opens localized marketing pages.</p>
-      <p class="version-notice"><strong>Version:</strong> The quick-start is type-checked against npm 0.4.16. The complete 13-module inventory and <code>Texture.handle</code> reflect the active 0.5 development branch; stable 0.4 uses <code>Texture.id</code> and does not yet export VFX or Quality. See the <a href="https://github.com/Bloom-Engine/engine/blob/main/docs/migration-0.5.md">0.5 migration guide</a>.</p>
+      <p class="version-notice"><strong>Version:</strong> {t("facts.versionNote")} <a href="https://github.com/Bloom-Engine/engine/blob/main/docs/migration-0.5.md">0.5 migration guide</a>.</p>
     </div>
   </section>
 

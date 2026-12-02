@@ -2,6 +2,7 @@
 import "@fontsource-variable/nunito";
 import "@fontsource-variable/jetbrains-mono";
 import "../styles/global.css";
+import CommunitySignup from "../components/CommunitySignup.astro";
 import { guides, guideTitle } from "../data/guides";
 import {
   defaultLocale,
@@ -20,8 +21,6 @@ interface Props {
   pathWithoutLocale?: string;
   /** False for English-only pages such as technical and legal documentation. */
   localizedPathAvailable?: boolean;
-  /** Absolute path of the social share image. */
-  image?: string;
 }
 
 const {
@@ -162,10 +161,11 @@ const githubIcon = "M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.1
           </a>
           <p class="footer-tagline">{t("footer.tagline")}</p>
           <code class="footer-install">npm install @bloomengine/engine</code>
+          <CommunitySignup locale={locale} location="footer" />
         </div>
         <div class="footer-links">
           <div class="footer-col">
-            <h4>{t("footer.project")}</h4>
+            <h2>{t("footer.project")}</h2>
             <a href={localePath(locale, "/showcase")}>{t("nav.showcase")}</a>
             <a href="/docs">{t("nav.docs")}</a>
             <a href={localePath(locale, "/for-agents")}>{t("facts.title")}</a>
@@ -173,11 +173,11 @@ const githubIcon = "M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.1
             <a href="https://www.npmjs.com/package/@bloomengine/engine" target="_blank" rel="noopener">npm</a>
           </div>
           <div class="footer-col">
-            <h4>{t("guides.nav")}</h4>
+            <h2>{t("guides.nav")}</h2>
             {guides.map((guide) => <a href={localePath(locale, guide.path)}>{guideTitle(guide, t)}</a>)}
           </div>
           <div class="footer-col">
-            <h4>{t("footer.community")}</h4>
+            <h2>{t("footer.community")}</h2>
             <a href={github} target="_blank" rel="noopener">{t("nav.github")}</a>
             <a href={`${github}/issues`} target="_blank" rel="noopener">Issues</a>
             <a href={`${github}/pulls`} target="_blank" rel="noopener">{t("footer.contributing")}</a>
@@ -247,17 +247,19 @@ const githubIcon = "M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.1
 
       // Copy-to-clipboard buttons
       document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+        const label = btn.querySelector<HTMLElement>('[data-copy-label]');
+        const original = label?.textContent ?? '';
+        let resetTimer: ReturnType<typeof setTimeout>;
         btn.addEventListener('click', async () => {
           try {
             await navigator.clipboard.writeText(btn.dataset.copy ?? '');
           } catch {
             return;
           }
-          const label = btn.querySelector<HTMLElement>('[data-copy-label]');
-          const original = label?.textContent ?? '';
+          clearTimeout(resetTimer);
           btn.classList.add('copied');
           if (label) label.textContent = btn.dataset.copied ?? original;
-          setTimeout(() => {
+          resetTimer = setTimeout(() => {
             btn.classList.remove('copied');
             if (label) label.textContent = original;
           }, 1600);
@@ -551,7 +553,8 @@ const githubIcon = "M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.1
 
   .footer-links {
     display: flex;
-    gap: 5rem;
+    gap: clamp(1rem, 3vw, 3rem);
+    flex-wrap: wrap;
   }
 
   .footer-col {
@@ -561,7 +564,7 @@ const githubIcon = "M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.1
     min-width: 120px;
   }
 
-  .footer-col h4 {
+  .footer-col h2 {
     margin-bottom: 0.4rem;
     font-family: var(--font-mono);
     font-size: 0.75rem;

@@ -239,13 +239,14 @@
     "games": "App Store 公開作品",
     "licence": "エンジンのライセンス",
     "race": "ネイティブレースゲームにかかったエージェントの作業時間",
+    "followup": "Windows での追加実験",
     "minutes": "73分"
   },
   "templates": {
     "title": "ゲームテンプレート",
     "intro": "ゲームを選んでソースを開き、最初の変更をエージェントに依頼しましょう。",
     "link": "このゲームから始める",
-    "clone": "{repo} をクローンしてください。{setup}",
+    "clone": "{repo} をクローンし、{guide} に従ってゲームをビルドしてください。{goal} 変更したゲームを起動して動作を確認してください。",
     "shooter": "アリーナを制限時間付きのサバイバルゲームにしてください。",
     "racer": "サーキットをベストラップ計測付きのタイムトライアルにしてください。",
     "chess": "チェス盤を勝ち手が一つだけのパズルにしてください。",
@@ -257,6 +258,7 @@
     "install": "macOS でのインストール",
     "targets": "プラットフォームとグラフィックス API",
     "modules": "API モジュール",
+    "versionNote": "クイックスタートの型検査に使う 0.4.16 では Texture のフィールドは id です。スターターは VFX と Quality を公開する 0.4.19 を使用します。0.5 のリファレンスでは Texture.handle を使用します。",
     "docsIndex": "ドキュメント索引"
   },
   "guides": {
@@ -326,5 +328,17 @@
     "question": "Bloom も同じ WebView を組み込みますか？",
     "answer": "ネイティブ移植では Bloom レンダラーと Web API アダプターを使います。レースゲームの記事で HUD の変更と実機性能への影響を紹介しています。",
     "flow": "Web ゲームを編集し、Tauri CLI を実行。"
+  },
+  "community": {
+    "discord": "Discord に参加",
+    "email": "メールアドレス",
+    "subscribe": "更新情報を購読",
+    "pending": "Discord とメール登録は準備中です。"
+  },
+  "gamePrompts": {
+    "copy": "プロンプトをコピー",
+    "shooter": "閉じたアリーナで次々と敵を迎え撃つ三人称シューティング。",
+    "chess": "オフラインでコンピューターと対戦できる木製の 3D チェス盤。",
+    "racerAlt": "Bloom Racer のゴール画面とラップタイム"
   }
 }

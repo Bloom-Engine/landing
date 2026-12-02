@@ -239,13 +239,14 @@
     "games": "App Store’daki oyunlar",
     "licence": "Motor lisansı",
     "race": "Yerel yarış oyunu için ajanın çalışma süresi",
+    "followup": "Windows’ta devam deneyi",
     "minutes": "73 dk."
   },
   "templates": {
     "title": "Oyun şablonları",
     "intro": "Bir oyun seçin, kaynak kodunu açın ve ilk değişikliği ajanınıza verin.",
     "link": "Bu oyundan başlayın",
-    "clone": "{repo} deposunu klonla. {setup}",
+    "clone": "{repo} deposunu klonla. Oyunu {guide} dosyasına göre derle. {goal} Değiştirilen oyunu çalıştırıp sonucu dene.",
     "shooter": "Arenayı süreli bir hayatta kalma oyununa dönüştür.",
     "racer": "Pisti en iyi turu kaydeden bir zamana karşı yarışa dönüştür.",
     "chess": "Tahtayı tek kazandıran hamleli bir satranç bulmacasına dönüştür.",
@@ -257,6 +258,7 @@
     "install": "macOS kurulumu",
     "targets": "Platformlar ve grafik API’leri",
     "modules": "API modülleri",
+    "versionNote": "Hızlı başlangıç tür denetimlerinde kullanılan 0.4.16 sürümünde Texture, id kullanır. Başlangıç projesi VFX ve Quality modüllerini dışa aktaran 0.4.19 sürümünü kullanır. 0.5 başvurusunda Texture.handle kullanılır.",
     "docsIndex": "Belge dizini"
   },
   "guides": {
@@ -326,5 +328,17 @@
     "question": "Bloom aynı WebView’ı gömüyor mu?",
     "answer": "Yerel sürüm Bloom çizicisini ve web API bağdaştırıcısını kullanır. Yarış oyunu makalesi HUD değişikliklerini ve telefon performansına etkisini anlatır.",
     "flow": "Web oyununu düzenleyip Tauri CLI çalıştırın."
+  },
+  "community": {
+    "discord": "Discord’a katıl",
+    "email": "E-posta adresi",
+    "subscribe": "Güncellemelere abone ol",
+    "pending": "Discord ve e-posta kaydı yakında açılacak."
+  },
+  "gamePrompts": {
+    "copy": "İstemi kopyala",
+    "shooter": "Kapalı arenalarda düşman dalgalarına karşı üçüncü şahıs nişancı oyunu.",
+    "chess": "Çevrimdışı bilgisayar rakipli üç boyutlu ahşap satranç tahtası.",
+    "racerAlt": "Bloom Racer bitiş ekranı ve tur süreleri"
   }
 }

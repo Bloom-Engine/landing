@@ -254,13 +254,14 @@
     "games": "Games on the App Store",
     "licence": "Engine licence",
     "race": "Agent working time for the native racer",
+    "followup": "Windows follow-up",
     "minutes": "73 min"
   },
   "templates": {
     "title": "Game templates",
     "intro": "Pick a game, open its source and give your coding agent a first change.",
     "link": "Start from this game",
-    "clone": "Clone {repo}. {setup}",
+    "clone": "Clone {repo}. Follow {guide} to build the game. {goal} Run the modified game and test the change.",
     "shooter": "Turn this arena shooter into a timed survival challenge.",
     "racer": "Turn the circuit into a solo time trial with a best-lap clock.",
     "chess": "Turn the board into a chess puzzle with a single winning move.",
@@ -272,6 +273,7 @@
     "install": "Installation on macOS",
     "targets": "Platforms and graphics APIs",
     "modules": "API modules",
+    "versionNote": "In 0.4.16, the version used for the quick-start type checks, Texture uses id. The starter uses 0.4.19, which exports the VFX and Quality modules. The 0.5 reference uses Texture.handle.",
     "docsIndex": "Documentation index"
   },
   "guides": {
@@ -341,5 +343,17 @@
     "question": "Does Bloom embed the same WebView?",
     "answer": "The native port uses the Bloom renderer and a browser API adapter. The racer article documents changes to the HUD and its effect on phone performance.",
     "flow": "Edit the web game and run the Tauri CLI."
+  },
+  "community": {
+    "discord": "Join Discord",
+    "email": "Email address",
+    "subscribe": "Sign up for updates",
+    "pending": "Discord and email signup are coming soon."
+  },
+  "gamePrompts": {
+    "copy": "Copy prompt",
+    "shooter": "A third-person shooter with waves of enemies in enclosed arenas.",
+    "chess": "A wooden 3D chessboard with an offline computer opponent.",
+    "racerAlt": "Finish screen and lap times in Bloom Racer"
   }
 }

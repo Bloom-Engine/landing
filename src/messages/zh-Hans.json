@@ -239,13 +239,14 @@
     "games": "App Store 已上线游戏",
     "licence": "引擎许可证",
     "race": "智能体制作原生赛车游戏的工作时间",
+    "followup": "Windows 后续实验",
     "minutes": "73 分钟"
   },
   "templates": {
     "title": "游戏模板",
     "intro": "选一个游戏，打开源码，让编程智能体完成第一次修改。",
     "link": "从这个游戏开始",
-    "clone": "克隆 {repo}。{setup}",
+    "clone": "克隆 {repo}，按照 {guide} 构建游戏。{goal} 运行修改后的游戏并测试改动。",
     "shooter": "把竞技场改成限时生存挑战。",
     "racer": "把赛道改成单人计时赛，并记录最快圈速。",
     "chess": "把棋盘改成只有一步胜招的国际象棋谜题。",
@@ -257,6 +258,7 @@
     "install": "在 macOS 上安装",
     "targets": "平台和图形 API",
     "modules": "API 模块",
+    "versionNote": "快速入门示例基于 0.4.16 进行类型检查，其中 Texture 使用 id。起始项目使用 0.4.19，该版本导出了 VFX 和 Quality 模块。0.5 参考文档使用 Texture.handle。",
     "docsIndex": "文档索引"
   },
   "guides": {
@@ -326,5 +328,17 @@
     "question": "Bloom 会嵌入相同的 WebView 吗？",
     "answer": "原生移植使用 Bloom 渲染器和 Web API 适配层。赛车实验记录了 HUD 修改及其对手机性能的影响。",
     "flow": "编辑 Web 游戏并运行 Tauri CLI。"
+  },
+  "community": {
+    "discord": "加入 Discord",
+    "email": "电子邮箱",
+    "subscribe": "订阅更新",
+    "pending": "Discord 和邮件订阅即将开放。"
+  },
+  "gamePrompts": {
+    "copy": "复制提示词",
+    "shooter": "在封闭竞技场中迎战多轮敌人的第三人称射击游戏。",
+    "chess": "木质 3D 棋盘，可离线与电脑对弈。",
+    "racerAlt": "Bloom Racer 的终点画面和单圈用时"
   }
 }

@@ -239,13 +239,14 @@
     "games": "Jogos na App Store",
     "licence": "Licença do motor",
     "race": "Tempo de trabalho do agente no jogo de corrida nativo",
+    "followup": "Experimento seguinte no Windows",
     "minutes": "73 min"
   },
   "templates": {
     "title": "Modelos de jogos",
     "intro": "Escolha um jogo, abra o código e peça a primeira alteração ao seu agente.",
     "link": "Começar com este jogo",
-    "clone": "Clone {repo}. {setup}",
+    "clone": "Clone {repo}. Siga {guide} para compilar o jogo. {goal} Execute o jogo modificado e teste a mudança.",
     "shooter": "Transforme a arena em um desafio de sobrevivência cronometrado.",
     "racer": "Transforme o circuito em uma prova de tempo com recorde de volta.",
     "chess": "Transforme o tabuleiro em um problema de xadrez com um lance vencedor.",
@@ -257,6 +258,7 @@
     "install": "Instalação no macOS",
     "targets": "Plataformas e APIs gráficas",
     "modules": "Módulos da API",
+    "versionNote": "Na versão 0.4.16 usada para verificar os tipos do início rápido, Texture usa id. O projeto inicial usa 0.4.19, que exporta VFX e Quality. A referência 0.5 usa Texture.handle.",
     "docsIndex": "Índice da documentação"
   },
   "guides": {
@@ -326,5 +328,17 @@
     "question": "Bloom incorpora a mesma WebView?",
     "answer": "O port nativo usa o renderizador Bloom e um adaptador de APIs web. O artigo sobre o jogo de corrida descreve as mudanças no HUD e o efeito no celular.",
     "flow": "Editar o jogo web e executar a CLI do Tauri."
+  },
+  "community": {
+    "discord": "Entrar no Discord",
+    "email": "Endereço de e-mail",
+    "subscribe": "Receber novidades",
+    "pending": "O Discord e a inscrição por e-mail estarão disponíveis em breve."
+  },
+  "gamePrompts": {
+    "copy": "Copiar prompt",
+    "shooter": "Um jogo de tiro em terceira pessoa com ondas de inimigos em arenas fechadas.",
+    "chess": "Um tabuleiro de xadrez de madeira em 3D com oponente offline.",
+    "racerAlt": "Tela de chegada e tempos por volta em Bloom Racer"
   }
 }
