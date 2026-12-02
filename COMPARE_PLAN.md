@@ -16,7 +16,11 @@
 - Requested all 247 localized comparison and alternative HTML URLs, including the hubs, and all 247 Markdown twins over HTTP. Each matched its built file. The link checker examined 33,968 page/link pairs and found zero broken internal links or fragments. The external pass covered 131 external or production-only destinations, with the vendor responses noted above.
 - Checked the hub, a detailed comparison, an alternative guide and a compact table in Chrome, including German, Japanese and Thai pages, at viewport widths from 320 to 1,280 pixels. Wide hub tables scroll within their container. Mobile Lighthouse on the local production homepage scored **99 performance, 100 accessibility, 100 best practices and 100 SEO**.
 - Built and launched the shared moving-sprite example with the published Bloom 0.4.19 and Perry 0.5.1665 on macOS. Three.js r187 and Phaser 4.2.1 displayed changing frames in a browser. Godot 4.7.2 ran the sample for 80 headless frames. The raylib 6.2 and SDL 3.4.22 samples compiled and ran on macOS. Bevy 0.20.1 compiled and opened its window using Metal.
-- Summer uses the Godot-tested GDScript. Direct execution in Summer, Unity and Unreal is still awaiting a reviewer with the corresponding editor. No release or deployment was performed.
+- Summer uses the Godot-tested GDScript. Direct execution in Summer, Unity and Unreal is still awaiting a reviewer with the corresponding editor.
+
+## Production release on 2 December 2026
+
+Deployed the tested build of `a21a4ff` from `landing/compare-research` to [bloomengine.dev](https://bloomengine.dev/compare/). Verified that all 247 live HTML pages and all 247 Markdown twins matched the build byte for byte. The homepage, sitemap, robots file, LLM indexes, templates and agent guide also matched. Both playable games and their Windows download links returned HTTP 200 after deployment. The production web server serves the Markdown bodies with the generic `application/octet-stream` media type.
 
 ## What we can say about Bloom
 
@@ -128,5 +132,3 @@ These four pages use the requested table-only format. Include equally specific â
 - A matched **Godot racer run** would fill the most prominent evidence gap. No runs were found for Phaser, raylib, Summer or Tier 3. A timed WebView wrapper arm and a current embedded-WKWebView ProMotion device test would answer different questions. Until then use the scoped shipping account and issue status.
 - If chat entitlement is important to the Phaser decision, obtain current vendor confirmation for the $12 plan. For Rosebud, obtain a public version or clarification of rights on Indie Dev before publishing either detail. These gaps do not block the rest of the pages.
 - Arrange native-speaker review for the 12 translated catalogs, particularly the pricing and licensing copy. Run the three remaining samples in Summer, Unity and Unreal with the corresponding editors.
-
-The release branch is for review and merge. Deployment remains a separate action.

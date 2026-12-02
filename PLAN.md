@@ -18,7 +18,7 @@ Audit date: 2 December 2026. Branch `landing/agent-start-and-templates` starts a
 - Checked 198 canonical pages, 381 distinct local HTTP paths and 68 external or live-only destinations. Every local link and fragment resolved. The npm package page declined automated requests (403). Verified the package through the npm registry and installed it in the starter test.
 - Keyboard and clipboard checks covered both start options and the template prompts. Browser checks caught a narrow-screen overflow in the homepage code samples. The example cards now shrink to the available width and retain horizontal scrolling inside each code sample.
 - Mobile Lighthouse 13.6.0 on the local Astro production preview scored **99 performance, 100 accessibility, 100 best practices and 100 SEO**. The original checkout scored 98–99, 98, 100 and 100 on the same preview setup. The final homepage measured 2.0 s largest contentful paint, 0 ms total blocking time and zero layout shift. Responsive hero images reduce the mobile download, and the footer now has a sequential heading order.
-- All five implementation commits are local. Production still serves the pre-change site.
+- All five phases reached production on 2 December 2026 with the comparison release at `a21a4ff`. The production checks and remaining review items are recorded in [the comparison release notes](COMPARE_PLAN.md).
 
 ## What exists
 
